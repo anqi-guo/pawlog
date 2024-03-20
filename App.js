@@ -22,14 +22,23 @@ const Drawer = createDrawerNavigator();
 function OverviewTabs() {
   return (
     <BottomTabs.Navigator>
-      <BottomTabs.Screen name="Home" component={Home} />
-      <BottomTabs.Screen name="Walk" component={Walk} />
+      <BottomTabs.Screen
+        name="Home"
+        component={Home}
+        options={{ headerShown: false }}
+      />
+      <BottomTabs.Screen
+        name="Walk"
+        component={Walk}
+        options={{ headerShown: false }}
+      />
       <BottomTabs.Screen name="Spend" component={Spend} />
       <BottomTabs.Screen name="Notification" component={Notification} />
     </BottomTabs.Navigator>
   );
 }
 
+// Later change to custom drawer icon without header text.
 function DrawerNavigation() {
   return (
     <Drawer.Navigator>
@@ -47,7 +56,11 @@ export default function App() {
       <NavigationContainer>
         <Stack.Navigator>
           {/* <Stack.Screen name="Start" component={Start} /> */}
-          <Stack.Screen name="Main" component={DrawerNavigation} />
+          <Stack.Screen
+            name="Main"
+            component={DrawerNavigation}
+            options={{ headerShown: false }} // Hide the header for the Main screen
+          />
           <Stack.Screen name="MyWalks" component={MyWalks} />
           <Stack.Screen name="MySpending" component={MySpending} />
           <Stack.Screen name="AddItem" component={AddItem} />
