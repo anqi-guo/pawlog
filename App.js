@@ -1,3 +1,7 @@
+// To do:
+// 1, Add styles(colors and fonts from GlobalStyles) to the screens.
+// 2, Add icons to the bottom tabs.
+
 import { StatusBar } from "expo-status-bar";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
@@ -14,6 +18,8 @@ import Spend from "./screens/Spend";
 import Notification from "./screens/Notification";
 import MyProfile from "./screens/MyProfile";
 import MyPhotos from "./screens/MyPhotos";
+
+import { GlobalStyles } from "./constants/styles";
 
 const Stack = createNativeStackNavigator();
 const BottomTabs = createBottomTabNavigator();
