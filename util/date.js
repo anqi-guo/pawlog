@@ -1,4 +1,7 @@
 export function getFormattedDate(date) {
+  if (!(date instanceof Date)) {
+    return "Invalid date";
+  }
   return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
 }
 
