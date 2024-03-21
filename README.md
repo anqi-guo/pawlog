@@ -35,5 +35,6 @@ Experience Pawlog, where every step is cherished, and managing your dog's needs 
 
 1. Add/edit content and style on home page, spend page and MySpending page.
 2. On Add/edit item page, make the TextInput areas work so user can make correct input, just like assignment 2.
-3. In the drawer navigator, there is a profile page and a photos page, we can also add some basic stuff on them.
-4. The spend collection is created, we still need to decide three collections.
+3. Now the 'spending report' aka MySpending screen is displaying spending within a week, we need to change the content into displaying some reports.
+4. In the drawer navigator, there is a profile page and a photos page, we can also add some basic stuff on them.
+5. The spend collection is created, we still need to decide three collections.
