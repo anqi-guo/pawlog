@@ -20,6 +20,7 @@ import MyProfile from "./screens/MyProfile";
 import MyPhotos from "./screens/MyPhotos";
 
 import { GlobalStyles } from "./constants/styles";
+import ItemsProvider from "./store/items-contex";
 
 const Stack = createNativeStackNavigator();
 const BottomTabs = createBottomTabNavigator();
@@ -59,23 +60,25 @@ export default function App() {
   return (
     <>
       <StatusBar style="auto" />
-      <NavigationContainer>
-        <Stack.Navigator>
-          {/* <Stack.Screen name="Start" component={Start} /> */}
-          <Stack.Screen
-            name="Main"
-            component={DrawerNavigation}
-            options={{ headerShown: false }} // Hide the header for the Main screen
-          />
-          <Stack.Screen name="MyWalks" component={MyWalks} />
-          <Stack.Screen name="MySpending" component={MySpending} />
-          <Stack.Screen
-            name="AddItem"
-            component={AddItem}
-            options={{ presentation: "modal" }}
-          />
-        </Stack.Navigator>
-      </NavigationContainer>
+      <ItemsProvider>
+        <NavigationContainer>
+          <Stack.Navigator>
+            {/* <Stack.Screen name="Start" component={Start} /> */}
+            <Stack.Screen
+              name="Main"
+              component={DrawerNavigation}
+              options={{ headerShown: false }} // Hide the header for the Main screen
+            />
+            <Stack.Screen name="MyWalks" component={MyWalks} />
+            <Stack.Screen name="MySpending" component={MySpending} />
+            <Stack.Screen
+              name="AddItem"
+              component={AddItem}
+              options={{ presentation: "modal" }}
+            />
+          </Stack.Navigator>
+        </NavigationContainer>
+      </ItemsProvider>
     </>
   );
 }

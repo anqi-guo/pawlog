@@ -8,7 +8,7 @@ export default function Home() {
     <View>
       <Text>Home</Text>
       <Button
-        title="Go to My Spending"
+        title="Spending Report"
         onPress={() => navigation.navigate("MySpending")}
       />
     </View>
