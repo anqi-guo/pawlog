@@ -13,7 +13,25 @@ Experience Pawlog, where every step is cherished, and managing your dog's needs 
 ### Chen Zhou
 
 - Set up the three Navigators.
+- Made the Spend feature work.
 
 ### Anqi Guo
 
 ### Chaoyi Shi
+
+## Progress
+
+- The Spend feature is working:
+
+1. On the home page, a button can lead to the MySpending page.
+2. On MySpending page, it displays dummy spendings of last 7 days, which can later be changed to real data.
+3. Press the bottom tab "Spend", user can go to Spend page.
+4. On Spend page, it displays dummy spending records, which can later be changed to real data.
+5. Press a spending record, user can go to "Edit item" page.
+6. Press the "+" icon in the bottom, user can go to "Add An Item" page.
+
+## Todo
+
+1. Add/edit content and style on home page, spend page, Add/edit item page and MySpending page.
+2. In the drawer navigator, there is a profile page and a photos page, we can also add some basic stuff on them.
+3. The spend collection is created, we still need to decide three collections.

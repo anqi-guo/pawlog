@@ -1,7 +1,11 @@
 import { StyleSheet, Text, View } from "react-native";
 import React, { useLayoutEffect } from "react";
+import IconButton from "../components/UI/IconButton";
+import { useNavigation } from "@react-navigation/native";
+import Button from "../components/UI/Button";
 
-export default function AddItem({ route, navigation }) {
+export default function AddItem({ route }) {
+  const navigation = useNavigation();
   const editedId = route.params?.itemId;
   const isEditing = !!editedId;
 
@@ -9,9 +13,32 @@ export default function AddItem({ route, navigation }) {
     navigation.setOptions({ title: isEditing ? "Edit Item" : "Add An Item" });
   }, [navigation, isEditing]);
 
+  function deleteHandler() {
+    navigation.goBack();
+  }
+
+  function cancelHandler() {
+    navigation.goBack();
+  }
+
+  function saveHandler() {
+    navigation.goBack();
+  }
+
   return (
     <View>
-      <Text>AddItem</Text>
+      <View>
+        <Button onPress={cancelHandler}>Cancel</Button>
+        <Button onPress={saveHandler}>Save</Button>
+      </View>
+      {isEditing && (
+        <IconButton
+          icon="trash"
+          size={50}
+          color="red"
+          onPress={deleteHandler}
+        />
+      )}
     </View>
   );
 }
