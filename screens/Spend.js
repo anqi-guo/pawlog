@@ -1,12 +1,9 @@
 import { StyleSheet, Text, View } from "react-native";
 import React from "react";
+import ItemsOutPut from "../components/Items/ItemsOutPut";
 
 export default function Spend() {
-  return (
-    <View>
-      <Text>Spend</Text>
-    </View>
-  );
+  return <ItemsOutPut costsPeriod="Total" />;
 }
 
 const styles = StyleSheet.create({});
