@@ -1,12 +1,16 @@
-import { StyleSheet, Text, View } from "react-native";
-import React from "react";
-import MySpending from "./MySpending";
+import { StyleSheet, Text, View, Button } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 
 export default function Home() {
+  const navigation = useNavigation();
+
   return (
     <View>
       <Text>Home</Text>
-      <MySpending />
+      <Button
+        title="Go to My Spending"
+        onPress={() => navigation.navigate("MySpending")}
+      />
     </View>
   );
 }

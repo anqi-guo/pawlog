@@ -69,7 +69,11 @@ export default function App() {
           />
           <Stack.Screen name="MyWalks" component={MyWalks} />
           <Stack.Screen name="MySpending" component={MySpending} />
-          <Stack.Screen name="AddItem" component={AddItem} />
+          <Stack.Screen
+            name="AddItem"
+            component={AddItem}
+            options={{ presentation: "modal" }}
+          />
         </Stack.Navigator>
       </NavigationContainer>
     </>

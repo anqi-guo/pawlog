@@ -1,17 +1,22 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import React from "react";
+import { useNavigation } from "@react-navigation/native";
+import { getFormattedDate } from "../../util/date";
 
-export default function Item({ title, amount, date }) {
-  // Convert the date to a more readable string format
-  const dateString = date.toLocaleDateString();
+export default function Item({ id, title, amount, date }) {
+  const navigation = useNavigation();
+
+  function pressHandler() {
+    navigation.navigate("AddItem", { itemId: id });
+  }
+
   return (
-    <Pressable>
+    <Pressable onPress={pressHandler}>
       <View>
         <Text>{title}</Text>
-        <Text>{dateString}</Text>
+        <Text>{getFormattedDate(date)}</Text>
       </View>
       <View>
-        <Text>{amount}</Text>
+        <Text>{amount.toFixed(2)}</Text>
       </View>
     </Pressable>
   );
