@@ -1,9 +1,10 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View, TextInput } from "react-native";
 import React, { useContext, useLayoutEffect } from "react";
 import IconButton from "../components/UI/IconButton";
 import { useNavigation } from "@react-navigation/native";
 import Button from "../components/UI/Button";
 import { ItemsContext } from "../store/items-contex";
+import ItemForm from "../components/ManageItem/ItemForm";
 
 export default function AddItem({ route }) {
   const costsCtx = useContext(ItemsContext);
@@ -46,6 +47,7 @@ export default function AddItem({ route }) {
 
   return (
     <View>
+      <ItemForm />
       <View>
         <Button onPress={cancelHandler}>Cancel</Button>
         <Button onPress={saveHandler}>Save</Button>
