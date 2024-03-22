@@ -73,7 +73,7 @@ function DrawerNavigation() {
       <Drawer.Screen name="Overview" component={OverviewTabs} />
       <Drawer.Screen name="My Profile" component={MyProfile} />
       <Drawer.Screen name="My Photos" component={MyPhotos} />
-      <Drawer.Screen name="My Spending" component={MySpending} />
+      {/* <Drawer.Screen name="My Spending" component={MySpending} /> */}
 
     </Drawer.Navigator>
   );
