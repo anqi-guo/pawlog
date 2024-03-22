@@ -81,7 +81,7 @@ function DrawerNavigation() {
 
 export default function App() {
   return (
-    <>
+    <View style={styles.container}>
       <StatusBar style="auto" />
       <ItemsProvider>
         <NavigationContainer>
@@ -102,6 +102,14 @@ export default function App() {
           </Stack.Navigator>
         </NavigationContainer>
       </ItemsProvider>
-    </>
+      </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    //backgroundColor: GlobalStyles.colors.primary,
+    justifyContent: 'center',
+  },
+});
