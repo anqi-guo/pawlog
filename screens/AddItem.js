@@ -5,6 +5,7 @@ import { useNavigation } from "@react-navigation/native";
 import Button from "../components/UI/Button";
 import { ItemsContext } from "../store/items-contex";
 import ItemForm from "../components/ManageItem/ItemForm";
+import { ButtonStyles } from "../constants/buttonStyles";
 
 export default function AddItem({ route }) {
   const costsCtx = useContext(ItemsContext);
@@ -49,8 +50,8 @@ export default function AddItem({ route }) {
     <View>
       <ItemForm />
       <View>
-        <Button onPress={cancelHandler}>Cancel</Button>
-        <Button onPress={saveHandler}>Save</Button>
+        <Button style={ButtonStyles.cancelButton} onPress={cancelHandler}>Cancel</Button>
+        <Button style={ButtonStyles.saveButton} onPress={saveHandler}>Save</Button>
       </View>
       {isEditing && (
         <IconButton

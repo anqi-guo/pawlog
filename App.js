@@ -50,8 +50,10 @@ function DrawerNavigation() {
   return (
     <Drawer.Navigator>
       <Drawer.Screen name="Overview" component={OverviewTabs} />
-      <Drawer.Screen name="MyProfile" component={MyProfile} />
-      <Drawer.Screen name="MyPhotos" component={MyPhotos} />
+      <Drawer.Screen name="My Profile" component={MyProfile} />
+      <Drawer.Screen name="My Photos" component={MyPhotos} />
+      <Drawer.Screen name="My Spending" component={MySpending} />
+
     </Drawer.Navigator>
   );
 }
@@ -69,8 +71,8 @@ export default function App() {
               component={DrawerNavigation}
               options={{ headerShown: false }} // Hide the header for the Main screen
             />
-            <Stack.Screen name="MyWalks" component={MyWalks} />
-            <Stack.Screen name="MySpending" component={MySpending} />
+            {/* <Stack.Screen name="MyWalks" component={MyWalks} />
+            <Stack.Screen name="MySpending" component={MySpending} /> */}
             <Stack.Screen
               name="AddItem"
               component={AddItem}
