@@ -7,6 +7,8 @@ import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createDrawerNavigator } from "@react-navigation/drawer";
+import { AntDesign, FontAwesome } from '@expo/vector-icons';
+import { StyleSheet, View } from "react-native";
 
 import Start from "./screens/Start";
 import AddItem from "./screens/AddItem";
@@ -32,15 +34,34 @@ function OverviewTabs() {
       <BottomTabs.Screen
         name="Home"
         component={Home}
-        options={{ headerShown: false }}
+        options={{ headerShown: false, 
+          tabBarIcon: ({ color, size }) => (
+          <FontAwesome name="home" color={GlobalStyles.colors.blue} size={20} />
+          ),
+       }}
       />
       <BottomTabs.Screen
         name="Walk"
         component={Walk}
-        options={{ headerShown: false }}
+        options={{ headerShown: false,
+          tabBarIcon: ({ color, size }) => (
+            <FontAwesome name="paw" color={GlobalStyles.colors.blue} size={20} />
+            ),
+         }}
       />
-      <BottomTabs.Screen name="Spend" component={Spend} />
-      <BottomTabs.Screen name="Notification" component={Notification} />
+      <BottomTabs.Screen name="Spend" component={Spend}      
+      options={{ headerShown: false,
+          tabBarIcon: ({ color, size }) => (
+            <FontAwesome name="money" color={GlobalStyles.colors.blue} size={20} />
+            ),
+         }} />
+      <BottomTabs.Screen name="Notification" component={Notification} 
+          options={{ headerShown: false,
+            tabBarIcon: ({ color, size }) => (
+              <FontAwesome name="bell" color={GlobalStyles.colors.blue} size={20} />
+              ),
+           }} 
+       />
     </BottomTabs.Navigator>
   );
 }
