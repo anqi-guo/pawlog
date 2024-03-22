@@ -4,6 +4,8 @@ import ItemsOutPut from "../components/Items/ItemsOutPut";
 import { ItemsContext } from "../store/items-contex";
 import { getDateMinusDays } from "../util/date";
 import { PieChartComponent } from "../components/ChartComponent";
+import { GlobalStyles } from "../constants/styles";
+
 
 export default function MySpending() {
   const costsCtx = useContext(ItemsContext);
@@ -20,8 +22,18 @@ export default function MySpending() {
     //   costsPeriod="Last 7 Days"
     //   fallbackText="No expenses registered for the last 7 days."
     // />
-    <PieChartComponent oldData={recentItems} />
+    <View style={styles.container}>
+      <PieChartComponent oldData={recentItems} />
+    </View>
+
   );
+    
 }
 
-const styles = StyleSheet.create({});
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: GlobalStyles.colors.primary,
+    justifyContent: 'center',
+  },
+});
