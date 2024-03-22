@@ -3,6 +3,7 @@ import React, { useContext } from "react";
 import ItemsOutPut from "../components/Items/ItemsOutPut";
 import { ItemsContext } from "../store/items-contex";
 import { getDateMinusDays } from "../util/date";
+import { PieChartComponent } from "../components/ChartComponent";
 
 export default function MySpending() {
   const costsCtx = useContext(ItemsContext);
@@ -14,11 +15,12 @@ export default function MySpending() {
   });
 
   return (
-    <ItemsOutPut
-      costs={recentItems}
-      costsPeriod="Last 7 Days"
-      fallbackText="No expenses registered for the last 7 days."
-    />
+    // <ItemsOutPut
+    //   costs={recentItems}
+    //   costsPeriod="Last 7 Days"
+    //   fallbackText="No expenses registered for the last 7 days."
+    // />
+    <PieChartComponent oldData={recentItems} />
   );
 }
 
