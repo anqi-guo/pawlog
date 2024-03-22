@@ -1,20 +1,84 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+// To do:
+// 1, Add styles(colors and fonts from GlobalStyles) to the screens.
+// 2, Add icons to the bottom tabs.
 
-export default function App() {
+import { StatusBar } from "expo-status-bar";
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { createDrawerNavigator } from "@react-navigation/drawer";
+
+import Start from "./screens/Start";
+import AddItem from "./screens/AddItem";
+import Home from "./screens/Home";
+import MySpending from "./screens/MySpending";
+import MyWalks from "./screens/MyWalks";
+import Walk from "./screens/Walk";
+import Spend from "./screens/Spend";
+import Notification from "./screens/Notification";
+import MyProfile from "./screens/MyProfile";
+import MyPhotos from "./screens/MyPhotos";
+
+import { GlobalStyles } from "./constants/styles";
+import ItemsProvider from "./store/items-contex";
+
+const Stack = createNativeStackNavigator();
+const BottomTabs = createBottomTabNavigator();
+const Drawer = createDrawerNavigator();
+
+function OverviewTabs() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <BottomTabs.Navigator>
+      <BottomTabs.Screen
+        name="Home"
+        component={Home}
+        options={{ headerShown: false }}
+      />
+      <BottomTabs.Screen
+        name="Walk"
+        component={Walk}
+        options={{ headerShown: false }}
+      />
+      <BottomTabs.Screen name="Spend" component={Spend} />
+      <BottomTabs.Screen name="Notification" component={Notification} />
+    </BottomTabs.Navigator>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+// Later change to custom drawer icon without header text.
+function DrawerNavigation() {
+  return (
+    <Drawer.Navigator>
+      <Drawer.Screen name="Overview" component={OverviewTabs} />
+      <Drawer.Screen name="MyProfile" component={MyProfile} />
+      <Drawer.Screen name="MyPhotos" component={MyPhotos} />
+    </Drawer.Navigator>
+  );
+}
+
+export default function App() {
+  return (
+    <>
+      <StatusBar style="auto" />
+      <ItemsProvider>
+        <NavigationContainer>
+          <Stack.Navigator>
+            {/* <Stack.Screen name="Start" component={Start} /> */}
+            <Stack.Screen
+              name="Main"
+              component={DrawerNavigation}
+              options={{ headerShown: false }} // Hide the header for the Main screen
+            />
+            <Stack.Screen name="MyWalks" component={MyWalks} />
+            <Stack.Screen name="MySpending" component={MySpending} />
+            <Stack.Screen
+              name="AddItem"
+              component={AddItem}
+              options={{ presentation: "modal" }}
+            />
+          </Stack.Navigator>
+        </NavigationContainer>
+      </ItemsProvider>
+    </>
+  );
+}
