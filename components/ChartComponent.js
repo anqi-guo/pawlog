@@ -11,7 +11,7 @@ import {
 
 export function PieChartComponent({oldData}) {
   console.log(oldData);
-  const colors = ["#fe4a49","#2ab7ca","#fed766","#e6e6ea","#f4f4f8"]
+  const colors = ["#f08080","#ffd700","#20b2aa","#87ceeb","#9370db"]
   const formattedData = oldData.map((item, index) => {
     return {
       amount: item.amount,
