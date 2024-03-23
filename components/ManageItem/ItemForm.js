@@ -10,12 +10,12 @@ import {ItemsContext} from '../../store/items-contex';
 import {useEffect} from 'react';
 import {FontAwesome} from '@expo/vector-icons';
 import {
-  writeToDB,
-  updateToDB,
-  deleteFromDB,
+  writeSpendRecordToDB,
+  updateSpendRecordToDB,
+  deleteSpendRecordToDB,
 } from '../../firebase-files/firebaseHelper';
 
-export default function ItemForm (item) {
+export default function ItemForm ({item}) {
   const navigation = useNavigation ();
 
   /*   const costsCtx = useContext (ItemsContext); 
@@ -40,6 +40,7 @@ export default function ItemForm (item) {
   ]);
 
   useEffect (() => {
+    console.log('item666 = ', item);
     if (item) {
       setCategory (item.category);
       setPrice (item.price);
@@ -104,52 +105,42 @@ export default function ItemForm (item) {
           {
             text: 'Yes',
             onPress: () => {
-              updateToDB (item.id, spendingItem);
+              updateSpendRecordToDB (item.id, spendingItem);
               navigation.goBack ();
             },
           },
         ]
       );
     } else {
-      writeToDB (spendingItem); //add a spending to database
+      writeSpendRecordToDB (spendingItem); //add a spending to database
       navigation.goBack (); //go back to previous page after "save"
     }
   };
 
-  //"Delete" activity handler
-  const handleDelete = () => {
-    Alert.alert ('Delete', 'Are you sure you want to delete this item?', [
-      {
-        text: 'No',
-        onPress: () => console.log ('No delete Pressed'),
-      },
-      {
-        text: 'Yes',
-        onPress: () => {
-          deleteFromDB (item.id);
-          navigation.goBack ();
+ 
+
+    //"Delete" activity handler
+    const handleDelete = () => {
+      Alert.alert ('Delete', 'Are you sure you want to delete this item?', [
+        {
+          text: 'No',
+          onPress: () => console.log ('No delete Pressed'),
         },
-      },
-    ]);
-  };
+        {
+          text: 'Yes',
+          onPress: () => {
+            deleteSpendRecordToDB (item.id);
+            navigation.goBack ();
+          },
+        },
+      ]);
+    };
 
   //Add "Delete" button to navigation and handle delete action
-  useEffect (() => {
-    if (item) {
-      <View style={styles.deleteArea}>
-        <View>
-          <FontAwesome
-            icon="trash"
-            size={20}
-            color={GlobalStyles.colors.dark_grey}
-            onPress={handleDelete}
-          />
-          <Text style={styles.deleteText}>Delete the Spending Record</Text>
-        </View>
-
-      </View>;
-
-      /*         navigation.setOptions ({
+    //Add "Delete" button to navigation and handle delete action
+    useEffect (() => {
+  
+        navigation.setOptions ({
           headerRight: () => (
             <Button
               onPressFunction={() => {
@@ -160,35 +151,14 @@ export default function ItemForm (item) {
               <FontAwesome
                 name="trash"
                 size={GlobalStyles.fontSizes.large}
-                color={GlobalStyles.colors.white}
+                color={GlobalStyles.colors.dark_grey}
               />
             </Button>
           ),
-        }); */
-    }
-  }, []);
+        });
+      
+    }, []);
 
-  /* 
-  function saveHandler () {
-    if (isEditing) {
-      costsCtx.updateItem (editedId, {
-        title: 'Updated',
-        amount: 100,
-        date: new Date ('2024-03-06'),
-      });
-    } else {
-      costsCtx.addItem ({
-        itemData: {
-          // Wrap the item object within an object under the key `itemData`
-          title: 'New',
-          amount: 100,
-          date: new Date ('2024-03-20'),
-        },
-      });
-    }
-    navigation.goBack ();
-  }
- */
   return (
     <View style={styles.container}>
       <View style={styles.pageItems}>
@@ -256,18 +226,7 @@ export default function ItemForm (item) {
           </View>
         </View>}
 
-      {/*       <View style={styles.deleteArea}>
-        {isEditing &&
-          <View>
-            <IconButton
-              icon="trash"
-              size={20}
-              color={GlobalStyles.colors.dark_grey}
-              onPress={deleteHandler}
-            />
-            <Text style={styles.deleteText}>Delete the Spending Record</Text>
-          </View>}
-      </View> */}
+           
 
     </View>
   );
