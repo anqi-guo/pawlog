@@ -17,6 +17,7 @@ export default function PressableButton({ customStyle, onPressFunction, children
       {listBtn ? children : (
      <Text style={ButtonStyles.buttonTitle}>{children}</Text>
       )}
+
     </Pressable>
   );
 }

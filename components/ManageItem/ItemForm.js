@@ -6,7 +6,6 @@ import PressableButton from '../UI/PressableButton';
 import {ButtonStyles} from '../../constants/buttonStyles';
 import {useState, useContext} from 'react';
 import {useNavigation} from '@react-navigation/native';
-import {ItemsContext} from '../../store/items-contex';
 import {useEffect} from 'react';
 import {FontAwesome} from '@expo/vector-icons';
 import {

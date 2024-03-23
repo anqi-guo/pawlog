@@ -24,7 +24,6 @@ import MyProfile from "./screens/MyProfile";
 import MyPhotos from "./screens/MyPhotos";
 import EditItem from "./screens/EditItem";
 
-
 import { GlobalStyles } from "./constants/styles";
 import ItemsProvider from "./store/items-contex";
 import { database } from "./firebase-files/firebaseSetup";
@@ -112,8 +111,8 @@ export default function App() {
               component={DrawerNavigation}
               options={{ headerShown: false }} // Hide the header for the Main screen
             />
-{/*             <Stack.Screen name="MyWalks" component={MyWalks} />
-            <Stack.Screen name="MySpending" component={MySpending} /> */}
+{/*             <Stack.Screen name="My Walks" component={MyWalks} /> */}
+            <Stack.Screen name="MySpending" component={MySpending} /> 
             <Stack.Screen name="MyProfile" component={MyProfile} />
             <Stack.Screen
               name="AddItem"

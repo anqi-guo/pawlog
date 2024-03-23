@@ -2,19 +2,23 @@ import {StyleSheet, Text, View} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import {GlobalStyles} from '../constants/styles';
 import PressableButton from '../components/UI/PressableButton';
-import { ButtonStyles } from '../constants/buttonStyles';
+import {ButtonStyles} from '../constants/buttonStyles';
 
 export default function Home () {
   const navigation = useNavigation ();
 
-  const spendHandler = () => {
+  const spendReportHandler = () => {
     navigation.navigate ('MySpending');
   };
 
   return (
     <View style={styles.container}>
       <Text>Home</Text>
-      <PressableButton onPressFunction={spendHandler} children="spending report" customStyle={ButtonStyles.saveButton} />
+      <PressableButton
+        onPressFunction={spendReportHandler}
+        children="spending report"
+        customStyle={ButtonStyles.saveButton}
+      />
     </View>
   );
 }
