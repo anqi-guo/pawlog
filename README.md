@@ -20,8 +20,9 @@ Experience Pawlog, where every step is cherished, and managing your dog's needs 
 ### Chaoyi Shi
 - Completed Spend, AddItem, EditItem screens, all CRUD fuctions working, styles are done.
 - Connected spendRecord to firebase
+- Added content to Home Page, Profile Page
 - Worked on styles across screens
-** Add/edit content and style on Home page, and MySpending page.
+- ** Finalize Home Page with reports
 
 
 ## Progress
