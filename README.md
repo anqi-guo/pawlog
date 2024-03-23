@@ -34,7 +34,7 @@ Experience Pawlog, where every step is cherished, and managing your dog's needs 
 4. On Spend page, it displays spend record added by the user.
 5. Press a spending record, user can go to "Edit Item" page.
 6. Press the "+" icon in the bottom, user can go to "Add Item" page.
-7. With firebase connected (collection: "spendRecord"), user can add, edit and delete spending record on spend screen.
+7. With firebase connected (collection: "spendRecord"), user can add, edit and delete spending record on spend screen .
 
 ## Todo
 1. Add/edit content and style on home page and MySpending page. (Chaoyi)
