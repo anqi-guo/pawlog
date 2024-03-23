@@ -18,23 +18,27 @@ Experience Pawlog, where every step is cherished, and managing your dog's needs 
 ### Anqi Guo
 
 ### Chaoyi Shi
+- Completed Spend, AddItem, EditItem screens, all CRUD fuctions working, styles are done.
+- Connected spendRecord to firebase
+- Worked on styles across screens
+** Add/edit content and style on Home page, and MySpending page.
+
 
 ## Progress
 
 - The Spend feature is working:
 
 1. On the home page, a button can lead to the MySpending page.
-2. On MySpending page, it displays dummy spendings of last 7 days, which can later be changed to real data.
+2. On MySpending page, it displays spending record in past 7 days using pie chart.
 3. Press the bottom tab "Spend", user can go to Spend page.
-4. On Spend page, it displays dummy spending records, which can later be changed to real data.
-5. Press a spending record, user can go to "Edit item" page.
-6. Press the "+" icon in the bottom, user can go to "Add An Item" page.
-7. With context, user can add, edit and delete summy data on spend screen.
+4. On Spend page, it displays spend record added by the user.
+5. Press a spending record, user can go to "Edit Item" page.
+6. Press the "+" icon in the bottom, user can go to "Add Item" page.
+7. With firebase connected (collection: "spendRecord"), user can add, edit and delete spending record on spend screen .
 
 ## Todo
-
-1. Add/edit content and style on home page, spend page and MySpending page.
-2. On Add/edit item page, make the TextInput areas work so user can make correct input, just like assignment 2.
-3. Now the 'spending report' aka MySpending screen is displaying spending within a week, we need to change the content into displaying some reports.
+1. Add/edit content and style on home page and MySpending page. (Chaoyi)
+3. Now the 'spending report' aka MySpending screen is displaying spending within a week, we need to change the content into displaying some reports.**update: need to fix the date issue to filter right record from firebase data to display (Guo)
 4. In the drawer navigator, there is a profile page and a photos page, we can also add some basic stuff on them.
-5. The spend collection is created, we still need to decide three collections.
+5. The "spendRecord" collection is created, we still need to decide three collections.
+6. Make "My Spendings" (and/or "My Walks") found in drawer navigator able to go "back" when on their page.

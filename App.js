@@ -6,7 +6,11 @@ import { StatusBar } from "expo-status-bar";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { createDrawerNavigator } from "@react-navigation/drawer";
+import { createDrawerNavigator, DrawerContentScrollView,
+  DrawerItemList,
+  DrawerItem, } from "@react-navigation/drawer";
+import { AntDesign, FontAwesome } from '@expo/vector-icons';
+import { StyleSheet, View } from "react-native";
 
 import Start from "./screens/Start";
 import AddItem from "./screens/AddItem";
@@ -18,13 +22,30 @@ import Spend from "./screens/Spend";
 import Notification from "./screens/Notification";
 import MyProfile from "./screens/MyProfile";
 import MyPhotos from "./screens/MyPhotos";
+import EditItem from "./screens/EditItem";
 
 import { GlobalStyles } from "./constants/styles";
 import ItemsProvider from "./store/items-contex";
+import { database } from "./firebase-files/firebaseSetup";
 
 const Stack = createNativeStackNavigator();
 const BottomTabs = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
+console.log(database);
+
+function CustomDrawerContent(props) {
+  return (
+    <DrawerContentScrollView {...props}>
+      <DrawerItemList {...props} />
+      <DrawerItem label="My Profile" onPress={() => {
+        props.navigation.navigate ('MyProfile');
+      }} />
+{/*       <DrawerItem label="MyPhotos" onPress={() => {
+        props.navigation.navigate ('MyPhotos');
+      }} /> */}
+    </DrawerContentScrollView>
+  );
+}
 
 function OverviewTabs() {
   return (
@@ -32,15 +53,34 @@ function OverviewTabs() {
       <BottomTabs.Screen
         name="Home"
         component={Home}
-        options={{ headerShown: false }}
+        options={{ headerShown: false, 
+          tabBarIcon: ({ color, size }) => (
+          <FontAwesome name="home" color={color} size={20} />
+          ),
+       }}
       />
       <BottomTabs.Screen
         name="Walk"
         component={Walk}
-        options={{ headerShown: false }}
+        options={{ headerShown: false,
+          tabBarIcon: ({ color, size }) => (
+            <FontAwesome name="paw" color={color} size={20} />
+            ),
+         }}
       />
-      <BottomTabs.Screen name="Spend" component={Spend} />
-      <BottomTabs.Screen name="Notification" component={Notification} />
+      <BottomTabs.Screen name="Spend" component={Spend}      
+      options={{ headerShown: false,
+          tabBarIcon: ({ color, size }) => (
+            <FontAwesome name="money" color={color} size={20} />
+            ),
+         }} />
+      <BottomTabs.Screen name="Notification" component={Notification} 
+          options={{ headerShown: false,
+            tabBarIcon: ({ color, size }) => (
+              <FontAwesome name="bell" color={color} size={20} />
+              ),
+           }} 
+       />
     </BottomTabs.Navigator>
   );
 }
@@ -48,37 +88,63 @@ function OverviewTabs() {
 // Later change to custom drawer icon without header text.
 function DrawerNavigation() {
   return (
-    <Drawer.Navigator>
+    <Drawer.Navigator   drawerContent={(props) => <CustomDrawerContent {...props} />}>
       <Drawer.Screen name="Overview" component={OverviewTabs} />
-      <Drawer.Screen name="MyProfile" component={MyProfile} />
-      <Drawer.Screen name="MyPhotos" component={MyPhotos} />
+      {/* <Drawer.Screen name="My Profile" component={MyProfile} /> */}
+      <Drawer.Screen name="My Photos" component={MyPhotos} />
+     {/* <Drawer.Screen name="My Spending" component={MySpending} /> */}
+
     </Drawer.Navigator>
   );
 }
 
 export default function App() {
   return (
-    <>
+    <View style={styles.container}>
       <StatusBar style="auto" />
       <ItemsProvider>
         <NavigationContainer>
           <Stack.Navigator>
             {/* <Stack.Screen name="Start" component={Start} /> */}
             <Stack.Screen
-              name="Main"
+              name="back"
               component={DrawerNavigation}
               options={{ headerShown: false }} // Hide the header for the Main screen
             />
-            <Stack.Screen name="MyWalks" component={MyWalks} />
-            <Stack.Screen name="MySpending" component={MySpending} />
+{/*             <Stack.Screen name="My Walks" component={MyWalks} /> */}
+            <Stack.Screen name="MySpending" component={MySpending} /> 
+            <Stack.Screen name="MyProfile" component={MyProfile} />
             <Stack.Screen
               name="AddItem"
               component={AddItem}
-              options={{ presentation: "modal" }}
+              options={{ 
+                // presentation: "modal"
+                title : 'Add Item'
+               }}
             />
+            <Stack.Screen
+            name="EditItem"
+            component={EditItem}
+            options={{
+              // headerShown: true,
+              title: 'Edit Item',
+              headerStyle: {
+                //backgroundColor: colors.secondary,
+              },
+              // headerTintColor: colors.white,
+            }}
+          />
           </Stack.Navigator>
         </NavigationContainer>
       </ItemsProvider>
-    </>
+      </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    //backgroundColor: GlobalStyles.colors.primary,
+    justifyContent: 'center',
+  },
+});
