@@ -3,6 +3,7 @@ import {useNavigation} from '@react-navigation/native';
 import {useContext} from 'react';
 import ItemList from '../components/Items/ItemsList';
 import Button from '../components/UI/Button';
+import IconButton from '../components/UI/IconButton';
 import {ItemsContext} from '../store/items-contex';
 import {ButtonStyles} from '../constants/buttonStyles';
 import {GlobalStyles} from '../constants/styles';
@@ -30,13 +31,18 @@ export default function Spend () {
             color={GlobalStyles.colors.white}
             size={20}
           />
-        </TouchableOpacity> */}
+  </TouchableOpacity> */}
+        <IconButton
+        icon="plus-circle" size={60} color="#81b8a8" onPress={pressHandler}
+        />
 
-        <Button
+
+
+{/*         <Button
             customStyle={ButtonStyles.saveButton}
             onPressFunction={pressHandler}
             children={'Add Spend'}
-          /> 
+          />  */}
 
       </View>
 
@@ -51,23 +57,15 @@ const styles = StyleSheet.create ({
     justifyContent: 'space-between',
   },
   spendItems: {
-    flex: 1,
+    flex: 3,
     padding: GlobalStyles.paddings.medium,
     marginTop: 30,
   },
   buttonContainer: {
-    flexDirection: 'column',
-  },
-  buttonBox: {
-    width: 50,
-    height: 50,
-    borderRadius: 50,
-    backgroundColor: GlobalStyles.colors.secondary,
+    flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    position: 'absolute',
-    right: 50,
-    bottom: 50,
+    marginBottom: 50,
   },
   warning: {
     paddingTop: GlobalStyles.paddings.normal,
