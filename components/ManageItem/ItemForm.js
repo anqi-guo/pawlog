@@ -2,7 +2,7 @@ import {StyleSheet, Text, TextInput, View, Alert} from 'react-native';
 import {GlobalStyles} from '../../constants/styles';
 import DropDownPicker from 'react-native-dropdown-picker';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import Button from '../../components/UI/Button';
+import PressableButton from '../UI/PressableButton';
 import {ButtonStyles} from '../../constants/buttonStyles';
 import {useState, useContext} from 'react';
 import {useNavigation} from '@react-navigation/native';
@@ -142,7 +142,7 @@ export default function ItemForm ({item}) {
   
         navigation.setOptions ({
           headerRight: () => (
-            <Button
+            <PressableButton
               onPressFunction={() => {
                 handleDelete ();
               }}
@@ -153,7 +153,7 @@ export default function ItemForm ({item}) {
                 size={GlobalStyles.fontSizes.large}
                 color={GlobalStyles.colors.dark_grey}
               />
-            </Button>
+            </PressableButton>
           ),
         });
       
@@ -213,12 +213,12 @@ export default function ItemForm ({item}) {
       {!show &&
         <View style={styles.buttonContainer}>
           <View style={styles.buttonBox}>
-            <Button
+            <PressableButton
               customStyle={ButtonStyles.cancelButton}
               onPressFunction={cancelHandler}
               children={'Cancel'}
             />
-            <Button
+            <PressableButton
               customStyle={ButtonStyles.saveButton}
               onPressFunction={saveHandler}
               children={'Save'}

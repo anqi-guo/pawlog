@@ -5,7 +5,7 @@ import SpendLabel from '../../components/Reuseable/SpendLabel';
 import {useNavigation} from '@react-navigation/native';
 import {collection, onSnapshot} from 'firebase/firestore';
 import {database} from '../../firebase-files/firebaseSetup';
-import Button from "../UI/Button";
+import PressableButton from "../UI/PressableButton";
 
 
 //Component for detailed info about an activity on "All Activities" and "Sepcial Activities" screen
@@ -37,7 +37,7 @@ export default function ItemList({type}) {
 
   const renderItem = ({item}) => {
     return (
-      <Button
+      <PressableButton
         listBtn
         onPressFunction={() => {
           navigation.navigate ('EditItem', item);
@@ -60,7 +60,7 @@ export default function ItemList({type}) {
             />
           </View>
         </View>
-      </Button>
+      </PressableButton>
     );
   };
 

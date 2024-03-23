@@ -3,7 +3,7 @@ import React from "react";
 import { GlobalStyles } from "../../constants/styles";
 import {ButtonStyles} from "../../constants/buttonStyles";
 
-export default function Button({ customStyle, onPressFunction, children, listBtn}) {
+export default function PressableButton({ customStyle, onPressFunction, children, listBtn}) {
   return (
     <Pressable
       android_ripple={{color: GlobalStyles.colors.primary}}

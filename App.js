@@ -56,7 +56,7 @@ function OverviewTabs() {
         component={Home}
         options={{ headerShown: false, 
           tabBarIcon: ({ color, size }) => (
-          <FontAwesome name="home" color={GlobalStyles.colors.blue} size={20} />
+          <FontAwesome name="home" color={color} size={20} />
           ),
        }}
       />
@@ -65,20 +65,20 @@ function OverviewTabs() {
         component={Walk}
         options={{ headerShown: false,
           tabBarIcon: ({ color, size }) => (
-            <FontAwesome name="paw" color={GlobalStyles.colors.blue} size={20} />
+            <FontAwesome name="paw" color={color} size={20} />
             ),
          }}
       />
       <BottomTabs.Screen name="Spend" component={Spend}      
       options={{ headerShown: false,
           tabBarIcon: ({ color, size }) => (
-            <FontAwesome name="money" color={GlobalStyles.colors.blue} size={20} />
+            <FontAwesome name="money" color={color} size={20} />
             ),
          }} />
       <BottomTabs.Screen name="Notification" component={Notification} 
           options={{ headerShown: false,
             tabBarIcon: ({ color, size }) => (
-              <FontAwesome name="bell" color={GlobalStyles.colors.blue} size={20} />
+              <FontAwesome name="bell" color={color} size={20} />
               ),
            }} 
        />

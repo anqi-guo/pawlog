@@ -1,26 +1,28 @@
-import { StyleSheet, Text, View, Button } from "react-native";
-import { useNavigation } from "@react-navigation/native";
-import { GlobalStyles } from "../constants/styles";
+import {StyleSheet, Text, View} from 'react-native';
+import {useNavigation} from '@react-navigation/native';
+import {GlobalStyles} from '../constants/styles';
+import PressableButton from '../components/UI/PressableButton';
+import { ButtonStyles } from '../constants/buttonStyles';
 
+export default function Home () {
+  const navigation = useNavigation ();
 
-export default function Home() {
-  const navigation = useNavigation();
+  const spendHandler = () => {
+    navigation.navigate ('MySpending');
+  };
 
   return (
     <View style={styles.container}>
       <Text>Home</Text>
-      <Button
-        title="Spending Report"
-        onPress={() => navigation.navigate("MySpending")}
-      />
+      <PressableButton onPressFunction={spendHandler} children="spending report" customStyle={ButtonStyles.saveButton} />
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create ({
   container: {
     flex: 1,
-    backgroundColor: GlobalStyles.colors.primary,
+    backgroundColor: GlobalStyles.colors.white,
     justifyContent: 'center',
   },
 });
