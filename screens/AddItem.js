@@ -6,6 +6,7 @@ import Button from "../components/UI/Button";
 import { ItemsContext } from "../store/items-contex";
 import ItemForm from "../components/ManageItem/ItemForm";
 import { ButtonStyles } from "../constants/buttonStyles";
+import { GlobalStyles } from "../constants/styles";
 
 export default function AddItem({ route }) {
   const costsCtx = useContext(ItemsContext);
@@ -14,12 +15,23 @@ export default function AddItem({ route }) {
   const isEditing = !!editedId;
 
   useLayoutEffect(() => {
-    navigation.setOptions({ title: isEditing ? "Edit Item" : "Add An Item" });
+    navigation.setOptions({ title: isEditing ? "Edit An Item" : "Add An Item" });
   }, [navigation, isEditing]);
 
   function deleteHandler() {
-    costsCtx.removeItem(editedId);
-    navigation.goBack();
+    Alert.alert ('Delete', 'Are you sure you want to delete this item?', [
+      {
+        text: 'No',
+        onPress: () => console.log ('No delete Pressed'),
+      },
+      {
+        text: 'Yes',
+        onPress: () => {
+          costsCtx.removeItem(editedId);
+          navigation.goBack();
+        },
+      },
+    ]);
   }
 
   function cancelHandler() {
@@ -47,22 +59,65 @@ export default function AddItem({ route }) {
   }
 
   return (
-    <View>
+    <View style={styles.container}>
+
+      <View style={styles.itemBox}>
       <ItemForm />
-      <View>
-        <Button style={ButtonStyles.cancelButton} onPress={cancelHandler}>Cancel</Button>
-        <Button style={ButtonStyles.saveButton} onPress={saveHandler}>Save</Button>
       </View>
+      
+{/*       <View style={styles.buttonContainer}>
+        <View style={styles.buttonBox}>
+          <Button
+            customStyle={ButtonStyles.cancelButton}
+            onPressFunction={cancelHandler}
+            children={'Cancel'}
+          />
+          <Button
+            customStyle={ButtonStyles.saveButton}
+            onPressFunction={saveHandler}
+            children={'Save'}
+          />
+        </View>
+      </View> */}
+
+      <View style={styles.deleteArea}>
       {isEditing && (
         <IconButton
           icon="trash"
-          size={50}
-          color="red"
+          size={20}
+          color={GlobalStyles.colors.red}
           onPress={deleteHandler}
         />
       )}
+      </View>
+ 
     </View>
   );
 }
 
-const styles = StyleSheet.create({});
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: GlobalStyles.colors.primary,
+    justifyContent: 'space-between',
+  },
+  itemBox:{
+    flex: 4,
+    justifyContent: 'space-between',
+    margin: 10,
+  },
+  buttonContainer: {
+    flex: 3,
+    flexDirection: 'column',
+  },
+  buttonBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 10,
+    justifyContent: 'space-around',
+  },
+  deleteArea:{
+    flex: 1,
+    alignItems: 'center',
+  }
+});

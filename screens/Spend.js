@@ -7,6 +7,7 @@ import Button from '../components/UI/Button';
 import {ItemsContext} from '../store/items-contex';
 import {ButtonStyles} from '../constants/buttonStyles';
 import {GlobalStyles} from '../constants/styles';
+import TitleBar from '../components/Reuseable/TitleBar';
 
 export default function Spend () {
   const navigation = useNavigation ();
@@ -18,8 +19,9 @@ export default function Spend () {
 
   return (
     <View style={styles.container}>
+      <TitleBar titleName={"All Spendings"}/>
       <View style={styles.spendItems}>
-        <ItemsOutPut costs={costsCtx.items} costsPeriod="Total" />
+         <ItemsOutPut costs={costsCtx.items} costsPeriod="Total" /> 
       </View>
       {/* <IconButton icon="add" size={50} color="black" onPress={pressHandler} /> */}
       <View style={styles.buttonContainer}>

@@ -92,7 +92,7 @@ export default function App() {
               component={DrawerNavigation}
               options={{ headerShown: false }} // Hide the header for the Main screen
             />
-            {/* <Stack.Screen name="MyWalks" component={MyWalks} />
+{/*             <Stack.Screen name="MyWalks" component={MyWalks} />
             <Stack.Screen name="MySpending" component={MySpending} /> */}
             <Stack.Screen
               name="AddItem"

@@ -5,7 +5,7 @@ import ItemsSummery from "./ItemsSummery";
 export default function ItemsOutPut({ costs, costsPeriod }) {
   return (
     <View>
-      <ItemsSummery costs={costs} period={costsPeriod} />
+      {/* <ItemsSummery costs={costs} period={costsPeriod} /> */}
       <ItemsList costs={costs} />
     </View>
   );
