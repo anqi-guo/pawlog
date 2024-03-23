@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, TextInput } from "react-native";
+import { StyleSheet, Text, View, TextInput, Alert } from "react-native";
 import React, { useContext, useLayoutEffect } from "react";
 import IconButton from "../components/UI/IconButton";
 import { useNavigation } from "@react-navigation/native";
@@ -8,6 +8,14 @@ import ItemForm from "../components/ManageItem/ItemForm";
 import { ButtonStyles } from "../constants/buttonStyles";
 import { GlobalStyles } from "../constants/styles";
 
+export default function AddItem() {
+  
+  return (
+    <ItemForm />
+  );
+}
+
+/* 
 export default function AddItem({ route }) {
   const costsCtx = useContext(ItemsContext);
   const navigation = useNavigation();
@@ -64,8 +72,8 @@ export default function AddItem({ route }) {
       <View style={styles.itemBox}>
       <ItemForm />
       </View>
-      
-{/*       <View style={styles.buttonContainer}>
+     
+       <View style={styles.buttonContainer}>
         <View style={styles.buttonBox}>
           <Button
             customStyle={ButtonStyles.cancelButton}
@@ -78,18 +86,21 @@ export default function AddItem({ route }) {
             children={'Save'}
           />
         </View>
-      </View> */}
+      </View> 
 
       <View style={styles.deleteArea}>
       {isEditing && (
-        <IconButton
-          icon="trash"
-          size={20}
-          color={GlobalStyles.colors.red}
-          onPress={deleteHandler}
-        />
-      )}
-      </View>
+  <>
+    <IconButton
+      icon="trash"
+      size={20}
+      color={GlobalStyles.colors.dark_grey}
+      onPress={deleteHandler}
+    />
+      <Text style={styles.deleteText}>Delete the Spending Record</Text>
+  </>
+)}
+      </View> 
  
     </View>
   );
@@ -119,5 +130,12 @@ const styles = StyleSheet.create({
   deleteArea:{
     flex: 1,
     alignItems: 'center',
+    flexDirection: 'column',
+    justifyContent: 'space-evenly',
+  },
+  deleteText:
+  { color: GlobalStyles.colors.dark_grey,
+    marginTop: 10,
   }
 });
+ */

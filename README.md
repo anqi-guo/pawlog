@@ -18,6 +18,10 @@ Experience Pawlog, where every step is cherished, and managing your dog's needs 
 ### Anqi Guo
 
 ### Chaoyi Shi
+1. Add/edit content and style on home page, spend page and MySpending page.
+2. On Add/edit item page, make the TextInput areas work so user can make correct input, just like assignment 2.
+
+
 
 ## Progress
 

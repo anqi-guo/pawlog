@@ -23,10 +23,12 @@ import MyPhotos from "./screens/MyPhotos";
 
 import { GlobalStyles } from "./constants/styles";
 import ItemsProvider from "./store/items-contex";
+import { database } from "./firebase-files/firebaseSetup";
 
 const Stack = createNativeStackNavigator();
 const BottomTabs = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
+console.log(database);
 
 function OverviewTabs() {
   return (

@@ -7,11 +7,18 @@ import {ButtonStyles} from '../../constants/buttonStyles';
 import {useState, useContext} from 'react';
 import {useNavigation} from '@react-navigation/native';
 import {ItemsContext} from '../../store/items-contex';
+import {useEffect} from 'react';
+import {FontAwesome} from '@expo/vector-icons';
+import {
+  writeToDB,
+  updateToDB,
+  deleteFromDB,
+} from '../../firebase-files/firebaseHelper';
 
 export default function ItemForm (item) {
   const navigation = useNavigation ();
 
-/*   const costsCtx = useContext (ItemsContext);
+  /*   const costsCtx = useContext (ItemsContext); 
   const editedId = route.params && route.params.itemId;
   const isEditing = !!editedId; */
 
@@ -32,6 +39,16 @@ export default function ItemForm (item) {
     {label: 'Supplies', value: 'Supplies'},
   ]);
 
+  useEffect (() => {
+    if (item) {
+      setCategory (item.category);
+      setPrice (item.price);
+      setInputDate (new Date (item.date));
+      setisFirst (true);
+      navigation.setOptions ({title: 'Edit Item'});
+    }
+  }, []);
+
   //function for showing calendar
   const showDatePicker = () => {
     setShow (true);
@@ -50,6 +67,108 @@ export default function ItemForm (item) {
     navigation.goBack ();
   }
 
+  //handle "save"
+  const saveHandler = () => {
+    //validate duration input
+    if (!category) {
+      Alert.alert ('Please select a category!');
+      return;
+    }
+    //validate cost(price) input
+    if (!price || isNaN (price) || price <= 0) {
+      Alert.alert ('Please enter a valid cost!');
+      return;
+    }
+    //validate there is a date input
+    if (isFirst == false) {
+      Alert.alert ('Please selete a date!');
+      return;
+    }
+
+    let spendingItem = {
+      category,
+      price,
+      date: inputDate.toDateString (),
+    };
+
+    //if there is an item, process "Edit", whether save changes or go back
+    if (item) {
+      Alert.alert (
+        'Important',
+        'Are you sure you want to save these changes?',
+        [
+          {
+            text: 'No',
+            onPress: () => console.log ('No Save Pressed'),
+          },
+          {
+            text: 'Yes',
+            onPress: () => {
+              updateToDB (item.id, spendingItem);
+              navigation.goBack ();
+            },
+          },
+        ]
+      );
+    } else {
+      writeToDB (spendingItem); //add a spending to database
+      navigation.goBack (); //go back to previous page after "save"
+    }
+  };
+
+  //"Delete" activity handler
+  const handleDelete = () => {
+    Alert.alert ('Delete', 'Are you sure you want to delete this item?', [
+      {
+        text: 'No',
+        onPress: () => console.log ('No delete Pressed'),
+      },
+      {
+        text: 'Yes',
+        onPress: () => {
+          deleteFromDB (item.id);
+          navigation.goBack ();
+        },
+      },
+    ]);
+  };
+
+  //Add "Delete" button to navigation and handle delete action
+  useEffect (() => {
+    if (item) {
+      <View style={styles.deleteArea}>
+        <View>
+          <FontAwesome
+            icon="trash"
+            size={20}
+            color={GlobalStyles.colors.dark_grey}
+            onPress={handleDelete}
+          />
+          <Text style={styles.deleteText}>Delete the Spending Record</Text>
+        </View>
+
+      </View>;
+
+      /*         navigation.setOptions ({
+          headerRight: () => (
+            <Button
+              onPressFunction={() => {
+                handleDelete ();
+              }}
+              customStyle={{marginRight: 10}}
+            >
+              <FontAwesome
+                name="trash"
+                size={GlobalStyles.fontSizes.large}
+                color={GlobalStyles.colors.white}
+              />
+            </Button>
+          ),
+        }); */
+    }
+  }, []);
+
+  /* 
   function saveHandler () {
     if (isEditing) {
       costsCtx.updateItem (editedId, {
@@ -69,11 +188,10 @@ export default function ItemForm (item) {
     }
     navigation.goBack ();
   }
-
+ */
   return (
     <View style={styles.container}>
       <View style={styles.pageItems}>
-
         <Text style={styles.secondary_title}>Category</Text>
         <DropDownPicker
           open={open}
@@ -88,7 +206,6 @@ export default function ItemForm (item) {
             color: GlobalStyles.colors.secondary,
           }}
           style={{
-            backgroundColor: GlobalStyles.colors.primary,
             marginBottom: 20,
           }}
           labelStyle={{
@@ -139,6 +256,19 @@ export default function ItemForm (item) {
           </View>
         </View>}
 
+      {/*       <View style={styles.deleteArea}>
+        {isEditing &&
+          <View>
+            <IconButton
+              icon="trash"
+              size={20}
+              color={GlobalStyles.colors.dark_grey}
+              onPress={deleteHandler}
+            />
+            <Text style={styles.deleteText}>Delete the Spending Record</Text>
+          </View>}
+      </View> */}
+
     </View>
   );
 }
@@ -148,6 +278,7 @@ const styles = StyleSheet.create ({
     flex: 1,
     flexDirection: 'column',
     justifyContent: 'space-between',
+    backgroundColor: GlobalStyles.colors.primary,
   },
   secondary_title: {
     fontSize: 16,
@@ -172,6 +303,7 @@ const styles = StyleSheet.create ({
     justifyContent: 'center',
     marginBottom: 20,
     color: GlobalStyles.colors.secondary,
+    backgroundColor:GlobalStyles.colors.white,
   },
   dateText: {
     fontSize: GlobalStyles.fontSizes.large,
@@ -188,5 +320,11 @@ const styles = StyleSheet.create ({
     alignItems: 'center',
     marginTop: 10,
     justifyContent: 'space-around',
+  },
+  deleteArea:{
+    flex: 1,
+    alignItems: 'center',
+    flexDirection: 'column',
+    justifyContent: 'space-evenly',
   },
 });
