@@ -1,10 +1,11 @@
 import { StyleSheet, Text, View, FlatList, TouchableOpacity } from "react-native";
 import React, { useEffect, useState } from "react";
+import { readAllWalkRecordsFromDB } from "../firebase-files/firebaseHelper";
 import { useNavigation } from "@react-navigation/native";
-import { readWalkRecordFromDB, readAllWalkRecordsFromDB } from "../firebase-files/firebaseHelper";
 
-export default function MyWalks({ navigation, route}) {
+export default function MyWalks() {
   const [myWalks, setMyWalks] = useState([]);
+  const navigation = useNavigation();
 
   useEffect(() => {
     const fetchWalkRecords = async () => {
@@ -19,7 +20,6 @@ export default function MyWalks({ navigation, route}) {
           longitude: position.longitude
         }))
       }));
-      //console.log("Walks = ", formattedWalks);
       setMyWalks(formattedWalks);
     };
     fetchWalkRecords();
@@ -31,8 +31,6 @@ export default function MyWalks({ navigation, route}) {
     const day = String(date.getDate()).padStart(2, '0');
     return `${year}-${month}-${day}`;
   };
-
-  console.log("myWalks = ", myWalks);
 
   const pressHandler = (walkId) => {
     console.log("walkId = ", walkId);
