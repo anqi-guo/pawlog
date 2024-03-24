@@ -1,66 +1,98 @@
-import {collection, addDoc, doc, deleteDoc, updateDoc, getDoc, getDocs} from 'firebase/firestore';
-import {database} from './firebaseSetup';
+import {
+  collection,
+  addDoc,
+  doc,
+  deleteDoc,
+  updateDoc,
+  getDoc,
+  getDocs,
+  query,
+  where,
+} from "firebase/firestore";
+import { database } from "./firebaseSetup";
 
 //Defines write, update and delete from database
-export async function writeSpendRecordToDB (data) {
+export async function writeSpendRecordToDB(data) {
   try {
-    const docRef = await addDoc (collection (database, 'spendRecord'), data);
+    const docRef = await addDoc(collection(database, "spendRecord"), data);
   } catch (err) {
-    console.log (err);
+    console.log(err);
   }
 }
 
-export async function writeWalkRecordToDB (data) {
+export async function writeWalkRecordToDB(data) {
   try {
-    const docRef = await addDoc (collection (database, 'walkRecord'), data);
+    const docRef = await addDoc(collection(database, "walkRecord"), data);
   } catch (err) {
-    console.log (err);
+    console.log(err);
   }
 }
 
 //Defines read from database
-export async function readWalkRecordFromDB (id) {
+export async function readWalkRecordFromDB(id) {
   try {
-    const docSnap = await getDoc (doc (database, 'walkRecord', id));
+    const docSnap = await getDoc(doc(database, "walkRecord", id));
     if (docSnap.exists()) {
       return docSnap.data();
     } else {
-      console.log ('No such document');
+      console.log("No such document");
     }
   } catch (err) {
-    console.log (err);
+    console.log(err);
   }
 }
 
-export async function readAllWalkRecordsFromDB () {
+export async function getWalkRecordsFromLastWeek() {
+  const walkRecordCollectionRef = collection(database, "walkRecord");
+
+  // calculate the start date of the last week
+  const startDate = new Date();
+  startDate.setDate(startDate.getDate() - 7);
+
+  // create a query to fetch documents where startTime is within last week
+  const q = query(walkRecordCollectionRef, where("startTime", ">=", startDate));
+
   try {
-    const walkRecordCollectionRef = collection (database, 'walkRecord');
-    const snapshot = await getDocs (walkRecordCollectionRef);
+    const snapshot = await getDocs(q);
+    const walkRecords = snapshot.docs.map((doc) => ({
+      id: doc.id,
+      ...doc.data(),
+    }));
+    return walkRecords;
+  } catch (error) {
+    console.error("Error fetching walk records:", error);
+    return [];
+  }
+}
+
+export async function readAllWalkRecordsFromDB() {
+  try {
+    const walkRecordCollectionRef = collection(database, "walkRecord");
+    const snapshot = await getDocs(walkRecordCollectionRef);
     const walkRecords = [];
-    snapshot.forEach (doc => {
+    snapshot.forEach((doc) => {
       walkRecords.push({ id: doc.id, ...doc.data() });
     });
     return walkRecords;
   } catch (err) {
-    console.log (err);
+    console.log(err);
     throw err;
   }
 }
 
-
-export async function updateSpendRecordToDB (documentId, data) {
+export async function updateSpendRecordToDB(documentId, data) {
   try {
-    const documentRef = await doc(database, 'spendRecord', documentId);
-    updateDoc(documentRef, data)
+    const documentRef = await doc(database, "spendRecord", documentId);
+    updateDoc(documentRef, data);
   } catch (err) {
-    console.log (err);
+    console.log(err);
   }
 }
 
-export async function deleteSpendRecordToDB (id) {
+export async function deleteSpendRecordToDB(id) {
   try {
-    await deleteDoc (doc (database, 'spendRecord', id));
+    await deleteDoc(doc(database, "spendRecord", id));
   } catch (err) {
-    console.log (err);
+    console.log(err);
   }
 }

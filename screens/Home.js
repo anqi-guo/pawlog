@@ -9,16 +9,23 @@ import IconButton from '../components/UI/IconButton';
 import { getFirestore, collection, getDocs } from "firebase/firestore";
 
 
-
 export default function Home () {
   const navigation = useNavigation ();
   const [total ,setTotal] = useState(0);
   const [weeklySpendRecords, setWeeklySpendRecords] = useState([]);
+  const [weeklyWalkRecords, setWeeklyWalkRecords] = useState([]);
 
-//filter to get past 7 days spending record
+  //filter to get past 7 days spending record
   useEffect(() => {
     const fetchRecords = async () => {
-      const db = getFirestore();
+      fetchSpendRecords();
+      fetchWalkRecords();
+    };
+    fetchRecords();
+  }, []);
+
+  async function fetchSpendRecords() {
+    const db = getFirestore();
       const spendRecordCollectionRef = collection(db, "spendRecord");
       let totalPrice = 0;
       const snapshot = await getDocs(spendRecordCollectionRef);
@@ -68,16 +75,18 @@ export default function Home () {
       // Update the state with the fetched records
       setWeeklySpendRecords(needArr);
       setTotal(totalPrice);
-    };
-    fetchRecords();
-  }, []);
+    }
+  
+  async function fetchWalkRecords() {
+
+  }
 
   const spendReportHandler = () => {
     navigation.navigate ('MySpending', weeklySpendRecords);
   };
 
   const walkReportHandler = () => {
-    navigation.navigate ('Walk Report');
+    navigation.navigate ('Walk Report', weeklyWalkRecords);
   };
 
   const findParkHandler = () => {
