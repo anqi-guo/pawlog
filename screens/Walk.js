@@ -122,8 +122,13 @@ export default function Walk() {
           {isTracking ? "End" : "Go"}
         </Text>
       </TouchableOpacity>
-      {showMonitor && (<View style={styles.monitorContainer}>
-        <Monitor duration={duration} positions={positions} />
+      {showMonitor && (
+      <View style={styles.monitorContainer}>
+        <Monitor 
+          startTime={startTime}
+          duration={duration} 
+          positions={positions} 
+        />
       </View>)}
       
     </View>

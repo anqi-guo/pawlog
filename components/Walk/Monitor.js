@@ -3,9 +3,10 @@ import { StyleSheet, Text, View } from 'react-native';
 import * as turf from '@turf/turf';
 import { writeWalkRecordToDB } from '../../firebase-files/firebaseHelper';
 
-export default function Monitor({ duration, positions}) {
+export default function Monitor({ startTime, duration, positions}) {
   useEffect(() => {
     writeWalkRecordToDB({
+      startTime: startTime,
       positions: positions, 
       distance: formattedDistance, 
       duration: formattedDuration})
