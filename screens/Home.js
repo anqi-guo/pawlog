@@ -95,12 +95,9 @@ const styles = StyleSheet.create ({
     marginRight: 10,
   },
   iconContainer: {
-    flex: 2,
     flexDirection: 'row',
     justifyContent: 'space-around',
-    marginTop: 20,
-    marginLeft: 15,
-    marginRight: 10,
+    marginBottom: 30,
   },
   iconWithLabel :{
     flexDirection: 'column',
