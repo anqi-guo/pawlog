@@ -35,14 +35,18 @@ export default function Walk() {
         return Location.getCurrentPositionAsync({});
       })
       .then((location) => {
+        const newCoords = {
+          latitude: location.coords.latitude,
+          longitude: location.coords.longitude,
+        };
         if (location) {
-          setCurrentLocation(location.coords);
+          setCurrentLocation(newCoords);
           if (isTracking) {
             setPositions(prevPositions => {
               if (prevPositions.length === 0 ||
                 location.coords.latitude !== prevPositions[prevPositions.length - 1].latitude ||
                 location.coords.longitude !== prevPositions[prevPositions.length - 1].longitude) {
-                return [...prevPositions, location.coords];
+                return [...prevPositions, newCoords];
               } else {
                 return prevPositions;
               }
