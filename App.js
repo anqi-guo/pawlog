@@ -27,6 +27,7 @@ import MyProfile from "./screens/MyProfile";
 import MyPhotos from "./screens/MyPhotos";
 import EditItem from "./screens/EditItem";
 import WalkRecord from "./screens/WalkRecord";
+import WalkReport from "./screens/WalkReport";
 
 import { GlobalStyles } from "./constants/styles";
 import ItemsProvider from "./store/items-contex";
@@ -51,6 +52,12 @@ function CustomDrawerContent(props) {
         label="My Photos"
         onPress={() => {
           props.navigation.navigate("MyPhotos");
+        }}
+      />
+      <DrawerItem
+        label="My Walks"
+        onPress={() => {
+          props.navigation.navigate("MyWalks");
         }}
       />
     </DrawerContentScrollView>
@@ -155,7 +162,8 @@ export default function App() {
                 // headerTintColor: colors.white,
               }}
             />
-            <Stack.Screen name="WalkRecord" component={WalkRecord} />
+            <Stack.Screen name="Walk Record" component={WalkRecord} />
+            <Stack.Screen name="Walk Report" component={WalkReport} />
           </Stack.Navigator>
         </NavigationContainer>
       </ItemsProvider>
