@@ -77,7 +77,7 @@ export default function Home () {
   };
 
   const walkReportHandler = () => {
-    navigation.navigate ('MyWalks');
+    navigation.navigate ('Walk Report');
   };
 
   const findParkHandler = () => {
