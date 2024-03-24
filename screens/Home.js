@@ -1,15 +1,79 @@
 import {StyleSheet, Text, View} from 'react-native';
+import moment from 'moment';
+import React, { useContext, useState, useEffect } from "react";
 import {useNavigation} from '@react-navigation/native';
 import {GlobalStyles} from '../constants/styles';
 import PressableButton from '../components/UI/PressableButton';
 import {ButtonStyles} from '../constants/buttonStyles';
 import IconButton from '../components/UI/IconButton';
+import { getFirestore, collection, getDocs } from "firebase/firestore";
+
+
 
 export default function Home () {
   const navigation = useNavigation ();
+  const [total ,setTotal] = useState(0);
+  const [weeklySpendRecords, setWeeklySpendRecords] = useState([]);
+
+//filter to get past 7 days spending record
+  useEffect(() => {
+    const fetchRecords = async () => {
+      const db = getFirestore();
+      const spendRecordCollectionRef = collection(db, "spendRecord");
+      let totalPrice = 0;
+      const snapshot = await getDocs(spendRecordCollectionRef);
+      let dataArray = []
+      snapshot.forEach(doc => {
+        const data = doc.data();
+        dataArray.push(data);
+      });
+
+      const filteredData = dataArray.filter(item => {
+        const itemDate = moment(item.date);
+        const today = moment();
+        const sevenDaysAgo = moment().subtract(7, 'days');
+      
+        return itemDate.isBetween(sevenDaysAgo, today, 'day', '[]'); // '[]' 表示包含开始和结束的日期
+      });
+      // console.log("dataArray666 = ", dataArray)
+      // console.log("filteredData->", filteredData); 
+      // amount: item.amount,
+      // name: item.title,
+      // color: colors[index % colors.length]
+      let group = {
+        
+      };
+      filteredData.forEach((v) => {
+        if(group[v.category]){
+          group[v.category].push(v);
+        }else{
+          group[v.category] = [];
+          group[v.category].push(v);
+        }
+      })
+      let needArr = [];
+      for(let key in group){
+        let val = group[key];
+        let amount = 0;
+        val.forEach((v) => {
+          amount += Number(v.price);
+        })
+        totalPrice += amount;
+        needArr.push({
+          amount,
+          title: key
+        })
+      }
+      // console.log("needArr = ", needArr)
+      // Update the state with the fetched records
+      setWeeklySpendRecords(needArr);
+      setTotal(totalPrice);
+    };
+    fetchRecords();
+  }, []);
 
   const spendReportHandler = () => {
-    navigation.navigate ('MySpending');
+    navigation.navigate ('MySpending', weeklySpendRecords);
   };
 
   const walkReportHandler = () => {
@@ -37,6 +101,9 @@ export default function Home () {
           children="Spending Report"
           customStyle={ButtonStyles.saveButton}
         />
+        <Text>
+          ${total}
+        </Text>
         <PressableButton
           onPressFunction={walkReportHandler}
           children="Walk Report"
