@@ -31,9 +31,9 @@ export default function Home () {
       const filteredData = dataArray.filter(item => {
         const itemDate = moment(item.date);
         const today = moment();
-        const sevenDaysAgo = moment().subtract(7, 'days');
+        const sevenDaysAgo = moment().subtract(7, 'days'); //date range: 7 days include today
       
-        return itemDate.isBetween(sevenDaysAgo, today, 'day', '[]'); // '[]' 表示包含开始和结束的日期
+        return itemDate.isBetween(sevenDaysAgo, today, 'day', '[]'); // '[]' includes start and end date
       });
       // console.log("dataArray666 = ", dataArray)
       // console.log("filteredData->", filteredData); 
@@ -126,7 +126,7 @@ export default function Home () {
             icon="hospital-o"
             size={60}
             color="#81b8a8"
-            onPress={findParkHandler}
+            onPress={findVetHandler}
           />
           <Text style={styles.iconLabel}>Vet</Text>
         </View>
@@ -136,7 +136,7 @@ export default function Home () {
             icon="shopping-basket"
             size={50}
             color="#81b8a8"
-            onPress={findParkHandler}
+            onPress={findGroceryHandler}
           />
           <Text style={styles.iconLabel}>Groceries</Text>
         </View>
