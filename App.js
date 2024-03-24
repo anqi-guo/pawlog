@@ -26,6 +26,7 @@ import Notification from './screens/Notification';
 import MyProfile from './screens/MyProfile';
 import MyPhotos from './screens/MyPhotos';
 import EditItem from './screens/EditItem';
+import Map from './components/Walk/Map';
 
 import {GlobalStyles} from './constants/styles';
 import ItemsProvider from './store/items-contex';
@@ -154,6 +155,10 @@ export default function App () {
                 },
                 // headerTintColor: colors.white,
               }}
+            />
+            <Stack.Screen
+              name="WalkRecord"
+              component={Map}
             />
           </Stack.Navigator>
         </NavigationContainer>

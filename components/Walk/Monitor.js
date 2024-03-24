@@ -3,17 +3,24 @@ import { StyleSheet, Text, View } from 'react-native';
 import * as turf from '@turf/turf';
 import { writeWalkRecordToDB } from '../../firebase-files/firebaseHelper';
 
-export default function Monitor({ startTime, duration, positions}) {
+export default function Monitor({ 
+  startTime, 
+  duration, 
+  positions,
+  distanceFromDB
+}) {
   useEffect(() => {
-    writeWalkRecordToDB({
-      startTime: startTime,
-      positions: positions, 
-      distance: formattedDistance, 
-      duration: formattedDuration})
+    if (!distanceFromDB) {
+      writeWalkRecordToDB({
+        startTime: startTime,
+        positions: positions, 
+        distance: formattedDistance, 
+        duration: formattedDuration})
+      }
   });
 
-  const formattedDuration = Math.round(duration)
-  const formattedDistance = Math.round(calculateTotalDistance(positions));
+  const formattedDuration = Math.round(duration);
+  const formattedDistance = distanceFromDB ? distanceFromDB : Math.round(calculateTotalDistance(positions));
   
   return (
     <View style={styles.container}>

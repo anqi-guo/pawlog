@@ -14,7 +14,12 @@ export default function MyWalks({ navigation, route}) {
         duration: walk.duration,
         distance: walk.distance,
         startTime: formatDate(new Date(walk.startTime.seconds * 1000)),
+        positions: walk.positions.map(position => ({
+          latitude: position.latitude,
+          longitude: position.longitude
+        }))
       }));
+      //console.log("Walks = ", formattedWalks);
       setMyWalks(formattedWalks);
     };
     fetchWalkRecords();
@@ -27,12 +32,15 @@ export default function MyWalks({ navigation, route}) {
     return `${year}-${month}-${day}`;
   };
 
+  console.log("myWalks = ", myWalks);
+
   const pressHandler = (walkId) => {
     console.log("walkId = ", walkId);
-    navigation.navigate("Walk");
+    navigation.navigate("WalkRecord", {
+      data: myWalks.filter(walk => walk.id === walkId),
+    });
   };
   
-  console.log("myWalks = ", myWalks)
   return (
     <View style={styles.container}>
       <FlatList
