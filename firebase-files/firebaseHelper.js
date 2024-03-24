@@ -1,4 +1,4 @@
-import {collection, addDoc, doc, deleteDoc, updateDoc, getDoc} from 'firebase/firestore';
+import {collection, addDoc, doc, deleteDoc, updateDoc, getDoc, getDocs} from 'firebase/firestore';
 import {database} from './firebaseSetup';
 
 //Defines write, update and delete from database
@@ -23,7 +23,7 @@ export async function readWalkRecordFromDB (id) {
   try {
     const docSnap = await getDoc (doc (database, 'walkRecord', id));
     if (docSnap.exists()) {
-      console.log (docSnap.data());
+      return docSnap.data();
     } else {
       console.log ('No such document');
     }
@@ -31,6 +31,22 @@ export async function readWalkRecordFromDB (id) {
     console.log (err);
   }
 }
+
+export async function readAllWalkRecordsFromDB () {
+  try {
+    const walkRecordCollectionRef = collection (database, 'walkRecord');
+    const snapshot = await getDocs (walkRecordCollectionRef);
+    const walkRecords = [];
+    snapshot.forEach (doc => {
+      walkRecords.push({ id: doc.id, ...doc.data() });
+    });
+    return walkRecords;
+  } catch (err) {
+    console.log (err);
+    throw err;
+  }
+}
+
 
 export async function updateSpendRecordToDB (documentId, data) {
   try {
