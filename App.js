@@ -46,9 +46,12 @@ function CustomDrawerContent (props) {
           props.navigation.navigate ('MyProfile');
         }}
       />
-      {/*       <DrawerItem label="MyPhotos" onPress={() => {
-        props.navigation.navigate ('MyPhotos');
-      }} /> */}
+      <DrawerItem
+        label="My Photos"
+        onPress={() => {
+          props.navigation.navigate ('MyPhotos');
+        }}
+      />
     </DrawerContentScrollView>
   );
 }
@@ -108,7 +111,7 @@ function DrawerNavigation () {
     >
       <Drawer.Screen name="Overview" component={OverviewTabs} />
       {/* <Drawer.Screen name="My Profile" component={MyProfile} /> */}
-      <Drawer.Screen name="My Photos" component={MyPhotos} />
+      {/* <Drawer.Screen name="My Photos" component={MyPhotos} /> */}
       {/* <Drawer.Screen name="My Spending" component={MySpending} /> */}
 
     </Drawer.Navigator>
@@ -124,13 +127,14 @@ export default function App () {
           <Stack.Navigator>
             {/* <Stack.Screen name="Start" component={Start} /> */}
             <Stack.Screen
-              name="back"
+              name="Back"
               component={DrawerNavigation}
               options={{headerShown: false}} // Hide the header for the Main screen
             />
             <Stack.Screen name="MyWalks" component={MyWalks} />
             <Stack.Screen name="MySpending" component={MySpending} />
             <Stack.Screen name="MyProfile" component={MyProfile} />
+            <Stack.Screen name="MyPhotos" component={MyPhotos} />
             <Stack.Screen
               name="AddItem"
               component={AddItem}
