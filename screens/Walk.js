@@ -3,6 +3,8 @@ import React, { useState, useEffect, useRef } from "react";
 import MapView, { Marker, Polyline } from "react-native-maps";
 import * as Location from "expo-location";
 import Monitor from '../components/Walk/Monitor';
+import { useFocusEffect } from '@react-navigation/native'; // Import useFocusEffect
+
 
 export default function Walk() {
   const [positions, setPositions] = useState([]);
@@ -35,14 +37,18 @@ export default function Walk() {
         return Location.getCurrentPositionAsync({});
       })
       .then((location) => {
+        const newCoords = {
+          latitude: location.coords.latitude,
+          longitude: location.coords.longitude,
+        };
         if (location) {
-          setCurrentLocation(location.coords);
+          setCurrentLocation(newCoords);
           if (isTracking) {
             setPositions(prevPositions => {
               if (prevPositions.length === 0 ||
                 location.coords.latitude !== prevPositions[prevPositions.length - 1].latitude ||
                 location.coords.longitude !== prevPositions[prevPositions.length - 1].longitude) {
-                return [...prevPositions, location.coords];
+                return [...prevPositions, newCoords];
               } else {
                 return prevPositions;
               }
@@ -59,7 +65,7 @@ export default function Walk() {
     if (isTracking) {
       setDuration((new Date() - startTime) / 1000);
       setShowMonitor(true);
-      console.log("Positions array:", positions);
+      //console.log("Positions array:", positions);
     } else {
       setStartTime(new Date());
       setPositions([]);
@@ -79,7 +85,6 @@ export default function Walk() {
       });
     }
   };
-
 
   if (!currentLocation) {
     return (
@@ -118,8 +123,13 @@ export default function Walk() {
           {isTracking ? "End" : "Go"}
         </Text>
       </TouchableOpacity>
-      {showMonitor && (<View style={styles.monitorContainer}>
-        <Monitor duration={duration} positions={positions} />
+      {showMonitor && (
+      <View style={styles.monitorContainer}>
+        <Monitor 
+          startTime={startTime}
+          duration={duration} 
+          positions={positions} 
+        />
       </View>)}
       
     </View>
