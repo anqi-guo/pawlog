@@ -22,6 +22,8 @@ Experience Pawlog, where every step is cherished, and managing your dog's needs 
 - Connected spendRecord to firebase
 - Added content to Home Page, Profile Page
 - Worked on styles across screens
+- My Spending Reports shows 7 days total on Homepage (need to update design)
+- Connected My Spending with Firebase data (show in pie chart)
 - ** Finalize Home Page with reports
 
 

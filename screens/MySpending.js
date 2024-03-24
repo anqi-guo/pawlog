@@ -1,5 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 import React, { useContext } from "react";
+import moment from 'moment';
 import ItemsOutPut from "../components/Items/ItemsOutPut";
 import { getDateMinusDays } from "../util/date";
 import { PieChartComponent } from "../components/ChartComponent";
@@ -10,36 +11,14 @@ import { useState, useEffect } from "react";
 const db = getFirestore();
 const spendRecordCollectionRef = collection(db, "spendRecord");
 
-export default function MySpending() {
-  const [weeklySpendRecords, setWeeklySpendRecords] = useState([]);
-
-//filter to get past 7 days spending record
-  useEffect(() => {
-    const fetchRecords = async () => {
-      const today = new Date();
-      console.log(today);
-      const sevenDaysAgo = new Date(today.setDate(today.getDate() - 7));
+export default function MySpending({route}) {
+  console.log("route.params = ", route.params)
   
-      const snapshot = await getDocs(spendRecordCollectionRef);
-      const tempSpendRecords = [];
-      snapshot.forEach(doc => {
-        const data = doc.data();
-        const itemDate = new Date(data.date);
-        if (itemDate >= sevenDaysAgo && itemDate <= today) {
-          tempSpendRecords.push(data);
-        }
-      });
-      console.log("tempspendreord->", tempSpendRecords); 
-      // Update the state with the fetched records
-      setWeeklySpendRecords(tempSpendRecords);
-    };
-    fetchRecords();
-  }, []);
 
 //return data in pie chart
   return (
     <View style={styles.container}>
-    <PieChartComponent oldData={weeklySpendRecords} />
+    <PieChartComponent oldData={route.params || []} />
   </View> )
 }
 

@@ -37,7 +37,7 @@ const styles = StyleSheet.create ({
     justifyContent: 'space-between',
   },
   spendItems: {
-    flex: 3,
+    flex: 7,
     padding: GlobalStyles.paddings.medium,
     marginTop: 30,
   },
@@ -46,11 +46,5 @@ const styles = StyleSheet.create ({
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 50,
-  },
-  warning: {
-    paddingTop: GlobalStyles.paddings.normal,
-    fontSize: GlobalStyles.fontSizes.small,
-    textAlign: 'center',
-    flex: 1,
   },
 });

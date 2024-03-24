@@ -27,6 +27,8 @@ export function PieChartComponent({oldData}) {
   return (
     <View>
       <PieChart
+         yAxisLabel="$"
+         yAxisSuffix="k"
         data={formattedData}
         width={screenWidth}
         height={200}
