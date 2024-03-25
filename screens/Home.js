@@ -39,7 +39,7 @@ export default function Home() {
     });
 
     const filteredData = dataArray.filter((item) => {
-      const itemDate = moment(item.date);
+      const itemDate = moment(item.date, "ddd MMM DD YYYY");
       const today = moment();
       const sevenDaysAgo = moment().subtract(7, "days"); //date range: past 7 days include today
 

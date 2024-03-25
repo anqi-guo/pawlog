@@ -6,10 +6,8 @@ import {getDateMinusDays} from '../util/date';
 import {PieChartComponent} from '../components/ChartComponent';
 import {GlobalStyles} from '../constants/styles';
 import {getFirestore, collection, getDocs} from 'firebase/firestore';
-import {useState, useEffect} from 'react';
 
 const db = getFirestore ();
-const spendRecordCollectionRef = collection (db, 'spendRecord');
 
 export default function MySpending({route}) {
   console.log ('spending record = ', route.params);
