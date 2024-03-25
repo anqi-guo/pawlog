@@ -42,8 +42,6 @@ Captures details about walking activities, including duration, distance, start t
 
 - Read: Walk records are read for display and analysis, such as in the MyWalks and WalkReport screens, showing recent walks and performance metrics.
 
-- Users might have the ability to add notes or correct details about a walk, implying update operations.
-
 - Delete: Users might be able to delete walk records.
 
 ### 4. Photos:
@@ -100,10 +98,11 @@ The app includes a feature for notifications.
 
 ## Todo
 
+1. Walk records need to be recorded correctly and need to be deleted.
 1. Work on Authentication and profile user input.
-2. Adjust Firebase so user can only read/write their own data.
-3. Work on Camera and photo page.
-4. Add Markers on the map.
-5. Work on Notification.
-6. Work on External API.
-7. Make Pressable components give visual feedback to the user on both iOS and Android platforms.
+1. Adjust Firebase so user can only read/write their own data.
+1. Work on Camera and photo page.
+1. Add Markers on the map.
+1. Work on Notification.
+1. Work on External API.
+1. Make Pressable components give visual feedback to the user on both iOS and Android platforms.
