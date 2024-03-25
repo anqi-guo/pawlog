@@ -99,10 +99,10 @@ The app includes a feature for notifications.
 ## Todo
 
 1. Walk records need to be recorded correctly and need to be deleted.
-1. Work on Authentication and profile user input.
-1. Adjust Firebase so user can only read/write their own data.
-1. Work on Camera and photo page.
-1. Add Markers on the map.
-1. Work on Notification.
-1. Work on External API.
-1. Make Pressable components give visual feedback to the user on both iOS and Android platforms.
+2. Work on Authentication and profile user input.
+3. Adjust Firebase so user can only read/write their own data.
+4. Work on Camera and photo page.
+5. Add Markers on the map.
+6. Work on Notification.
+7. Work on External API.
+8. Make Pressable components give visual feedback to the user on both iOS and Android platforms.
