@@ -17,6 +17,7 @@ export default function MySpending({ route }) {
   //return data in pie chart
   return (
     <View style={styles.container}>
+      <Text style={styles.title}>My Spending this week</Text>
       <PieChartComponent oldData={route.params || []} />
     </View>
   );
@@ -49,5 +50,12 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: GlobalStyles.colors.white,
     justifyContent: "center",
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginBottom: 10,
+    marginTop: 30,
   },
 });
