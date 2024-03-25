@@ -31,7 +31,7 @@ export default function ItemList({ type }) {
       // Sort the newArray by date with the most recent date first
       newArray.sort((a, b) => {
         // Convert the date strings to moment objects for comparison
-        const momentA = moment(a.date, "ddd MMM DD YYYY"); // Adjust the format if your date format is different
+        const momentA = moment(a.date, "ddd MMM DD YYYY"); 
         const momentB = moment(b.date, "ddd MMM DD YYYY");
         return momentB - momentA; // For descending order
       });
