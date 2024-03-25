@@ -62,7 +62,22 @@ The app includes a feature for notifications.
 
 - Read: Reading notifications when they are displayed to the user. The creation, update, and deletion of notifications might be managed internally by the app's logic or through a third-party service, and might not directly interact with a Firestore collection in the same way other data does.
 
+## Screenshots
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/0a1f960c-23f4-42c8-8b8d-371af405cc0b width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/9a1c5b5e-10e7-4ce8-b312-c05eb0fb26af width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/854e5f49-bdcf-4e15-bdf6-fea6a2ab1515 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/81fed211-17e2-4a02-b192-485733a36e26 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/9fb34477-c1fd-432d-9bf7-81fa67449c64 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/41188871-d9ea-44da-aebb-4b600d00c64d width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/49b17ed7-f583-40c7-b3e9-3bd4ed9cc56e width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/46bff2de-b0bf-42a0-9cee-1b704b0bd1d5 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/54f8c212-c73f-4fcc-8022-363f6724b708 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/77518269-237c-4be0-9c95-51f7bd1e6442 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/99c25143-62e8-40bb-8a00-b274374b1a2a width="200"/>
+
+
 ## Contributing
+
 
 ### Chen Zhou
 
@@ -81,13 +96,10 @@ The app includes a feature for notifications.
 
 ### Chaoyi Shi
 
-- Completed Spend, AddItem, EditItem screens, all CRUD fuctions working, styles are done.
-- Connected spendRecord to firebase
-- Added content to Home Page, Profile Page
-- Worked on styles across screens
-- My Spending Reports shows 7 days total on Homepage (need to update design)
-- Connected My Spending with Firebase data (show in pie chart)
-- \*\* Finalize Home Page with reports
+- Completed Spend/AddItem/EditItem screens, making spend CRUD fuctions perfom as expected. 
+- Developed Spending Report feature that can show past 7 days spend data on Home & MySpend screens.
+- Connected "spendRecord" collection to Firebase, CRUD can function.
+- Added content to Home/Profile screens and fixed styles across screens.
 
 ## Current State
 
@@ -101,7 +113,7 @@ The app includes a feature for notifications.
 6. Press the "+" icon in the bottom, user can go to "Add Item" page.
 7. With firebase connected (collection: "spendRecord"), user can add, edit and delete spending record on spend screen .
 
-- Walking feature description
+- Walking feature description:
 
 1. Upon selecting the "Walk Report" button on the homepage, users are directed to a page featuring two bar charts illustrating their weekly walking distance and duration.
 2. Navigating to the "Walk" tab located at the bottom of the screen reveals a map interface alongside a "Go" button. Initiating the tracking process by tapping "Go" triggers the application to start recording the user's movement and time. As the user progresses, their route is dynamically displayed on the map. Once the walk is completed, tapping the "End" button stops the tracking process, and the walk's distance and duration are promptly displayed at the top of the screen.

@@ -22,6 +22,7 @@ export const GlobalStyles = {
     small: 10,
     large: 14,
     extra_large: 16,
+    super: 20,
   },
   paddings: {
     smallest: 1,
