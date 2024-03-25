@@ -81,13 +81,10 @@ The app includes a feature for notifications.
 
 ### Chaoyi Shi
 
-- Completed Spend, AddItem, EditItem screens, all CRUD fuctions working, styles are done.
-- Connected spendRecord to firebase
-- Added content to Home Page, Profile Page
-- Worked on styles across screens
-- My Spending Reports shows 7 days total on Homepage (need to update design)
-- Connected My Spending with Firebase data (show in pie chart)
-- \*\* Finalize Home Page with reports
+- Completed Spend/AddItem/EditItem screens, making spend CRUD fuctions perfom as expected. 
+- Developed Spending Report feature that can show past 7 days spend data on Home & MySpend screens.
+- Connected "spendRecord" collection to Firebase. 
+- Added content to Home/Profile screens, and fixed styles across screens.
 
 ## Current State
 
@@ -101,7 +98,7 @@ The app includes a feature for notifications.
 6. Press the "+" icon in the bottom, user can go to "Add Item" page.
 7. With firebase connected (collection: "spendRecord"), user can add, edit and delete spending record on spend screen .
 
-- Walking feature description
+- Walking feature description:
 
 1. Upon selecting the "Walk Report" button on the homepage, users are directed to a page featuring two bar charts illustrating their weekly walking distance and duration.
 2. Navigating to the "Walk" tab located at the bottom of the screen reveals a map interface alongside a "Go" button. Initiating the tracking process by tapping "Go" triggers the application to start recording the user's movement and time. As the user progresses, their route is dynamically displayed on the map. Once the walk is completed, tapping the "End" button stops the tracking process, and the walk's distance and duration are promptly displayed at the top of the screen.

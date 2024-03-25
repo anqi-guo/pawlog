@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 import moment from "moment";
-import React, { useContext, useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { useNavigation, useFocusEffect } from "@react-navigation/native";
 import { GlobalStyles } from "../constants/styles";
 import PressableButton from "../components/UI/PressableButton";
@@ -10,14 +10,14 @@ import { getFirestore, collection, getDocs } from "firebase/firestore";
 
 export default function Home() {
   const navigation = useNavigation();
-  const [total, setTotal] = useState(0);
+  const [spendTotal, setSpendTotal] = useState(0);
   const [weeklySpendRecords, setWeeklySpendRecords] = useState([]);
   const [weeklyWalkRecords, setWeeklyWalkRecords] = useState([]);
 
   const fetchRecords = useCallback(async () => {
     // Place fetchSpendRecords() and fetchWalkRecords() logic here
     await fetchSpendRecords();
-    // await fetchWalkRecords(); Uncomment and define this function as needed
+    // await fetchWalkRecords(); 
   }, []);
 
   // Use useFocusEffect to fetch data every time the screen is focused
@@ -26,15 +26,6 @@ export default function Home() {
       fetchRecords();
     }, [fetchRecords])
   );
-
-  //filter to get past 7 days spending record
-  // useEffect(() => {
-  //   const fetchRecords = async () => {
-  //     fetchSpendRecords();
-  //     fetchWalkRecords();
-  //   };
-  //   fetchRecords();
-  // }, []);
 
   async function fetchSpendRecords() {
     const db = getFirestore();
@@ -50,7 +41,7 @@ export default function Home() {
     const filteredData = dataArray.filter((item) => {
       const itemDate = moment(item.date);
       const today = moment();
-      const sevenDaysAgo = moment().subtract(7, "days"); //date range: 7 days include today
+      const sevenDaysAgo = moment().subtract(7, "days"); //date range: past 7 days include today
 
       return itemDate.isBetween(sevenDaysAgo, today, "day", "[]"); // '[]' includes start and end date
     });
@@ -58,7 +49,6 @@ export default function Home() {
     // console.log("filteredData->", filteredData);
     // amount: item.amount,
     // name: item.title,
-    // color: colors[index % colors.length]
     let group = {};
     filteredData.forEach((v) => {
       if (group[v.category]) {
@@ -84,13 +74,13 @@ export default function Home() {
     // console.log("needArr = ", needArr)
     // Update the state with the fetched records
     setWeeklySpendRecords(needArr);
-    setTotal(totalPrice);
+    setSpendTotal(totalPrice);
   }
 
   async function fetchWalkRecords() {}
 
   const spendReportHandler = () => {
-    navigation.navigate("MySpending", weeklySpendRecords);
+    navigation.navigate("MySpending", {weeklySpendRecords, spendTotal});
   };
 
   const walkReportHandler = () => {
@@ -118,7 +108,7 @@ export default function Home() {
           children="Spending Report"
           customStyle={ButtonStyles.saveButton}
         />
-        <Text>${total}</Text>
+        <Text>${spendTotal}</Text>
         <PressableButton
           onPressFunction={walkReportHandler}
           children="Walk Report"
