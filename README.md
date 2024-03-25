@@ -8,26 +8,83 @@ Our app enhances the lives of dog owners and their furry companions through vari
 
 Experience Pawlog, where every step is cherished, and managing your dog's needs is effortless.
 
+## Data Model and Collections
+
+### 1. Users:
+
+Stores user-specific information such as email, phone number, username, and potentially a user profile picture.
+
+- Create: Users are created upon signing up, initializing a user profile with information like email, phone number, and username. This operation would add a new document to the users collection.
+
+- Read: User profiles are read during login sessions or when displaying user profile information on the MyProfile screen.
+
+- Update: Updating user profiles with new information (e.g., changing the email, phone number, or uploading a new profile picture) suggests an update operation on the users collection.
+
+- Delete: The ability for a user to delete their account would necessitate a delete operation on their document within the users collection.
+
+### 2. Spending Records (spendRecord):
+
+Tracks user spending, with each record containing information such as category, amount spent (price), and date of expenditure.
+
+- Create: New spending records are added by the user through the AddItem screen, representing a create operation.
+
+- Read: Spending records are read and displayed in various parts of the app. In the Spend screen, a list of spending is displayed. In the MySpending screen, spending over time is visualized.
+
+- Update: Editing a spending record through an EditItem screen would involve an update operation on specific documents within the spendRecord collection.
+
+- Delete: The ability to remove a spending record would require a delete operation.
+
+### 3. Walk Records (walkRecord):
+
+Captures details about walking activities, including duration, distance, start time, and GPS coordinates for the route taken.
+
+- Create: New walk records are created at the end of a walking session, capturing details like duration, distance, and GPS coordinates.
+
+- Read: Walk records are read for display and analysis, such as in the MyWalks and WalkReport screens, showing recent walks and performance metrics.
+
+- Delete: Users might be able to delete walk records.
+
+### 4. Photos:
+
+Store photos taken by the user and potentially with timestamps and GPS coordinates.
+
+- Create: Users can upload photos.
+
+- Read: Displaying photos in the app, for instance, in a gallery view on the MyPhotos screen.
+
+- Update: Editing photo metadata or replacing a photo with a new version would involve update operations.
+
+- Delete: Users likely have the ability to delete photos from their gallery, requiring delete operations.
+
+### 5. Notification:
+
+The app includes a feature for notifications.
+
+- Read: Reading notifications when they are displayed to the user. The creation, update, and deletion of notifications might be managed internally by the app's logic or through a third-party service, and might not directly interact with a Firestore collection in the same way other data does.
+
 ## Contributing
 
 ### Chen Zhou
 
+- Determined overall structure of the App.
+- Had components created to represent the functionality
 - Set up the three Navigators.
-- Made the Spend feature work.
+- Made the Spend feature work with basic CRUD.
+- Fixed errors in the Spend feature.
 
 ### Anqi Guo
 
 ### Chaoyi Shi
+
 - Completed Spend, AddItem, EditItem screens, all CRUD fuctions working, styles are done.
 - Connected spendRecord to firebase
 - Added content to Home Page, Profile Page
 - Worked on styles across screens
 - My Spending Reports shows 7 days total on Homepage (need to update design)
 - Connected My Spending with Firebase data (show in pie chart)
-- ** Finalize Home Page with reports
+- \*\* Finalize Home Page with reports
 
-
-## Progress
+## Current State
 
 - The Spend feature is working:
 
@@ -40,8 +97,12 @@ Experience Pawlog, where every step is cherished, and managing your dog's needs 
 7. With firebase connected (collection: "spendRecord"), user can add, edit and delete spending record on spend screen .
 
 ## Todo
-1. Add/edit content and style on home page and MySpending page. (Chaoyi)
-3. Now the 'spending report' aka MySpending screen is displaying spending within a week, we need to change the content into displaying some reports.**update: need to fix the date issue to filter right record from firebase data to display (Guo)
-4. In the drawer navigator, there is a profile page and a photos page, we can also add some basic stuff on them.
-5. The "spendRecord" collection is created, we still need to decide three collections.
-6. Make "My Spendings" (and/or "My Walks") found in drawer navigator able to go "back" when on their page.
+
+1. Walk records need to be recorded correctly and need to be deleted.
+2. Work on Authentication and profile user input.
+3. Adjust Firebase so user can only read/write their own data.
+4. Work on Camera and photo page.
+5. Add Markers on the map.
+6. Work on Notification.
+7. Work on External API.
+8. Make Pressable components give visual feedback to the user on both iOS and Android platforms.
