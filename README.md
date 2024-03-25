@@ -73,6 +73,7 @@ The app includes a feature for notifications.
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/46bff2de-b0bf-42a0-9cee-1b704b0bd1d5 width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/54f8c212-c73f-4fcc-8022-363f6724b708 width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/77518269-237c-4be0-9c95-51f7bd1e6442 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/99c25143-62e8-40bb-8a00-b274374b1a2a width="200"/>
 
 
 ## Contributing
