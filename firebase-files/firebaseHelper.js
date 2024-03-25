@@ -23,6 +23,7 @@ export async function writeSpendRecordToDB(data) {
 export async function writeWalkRecordToDB(data) {
   try {
     const docRef = await addDoc(collection(database, "walkRecord"), data);
+    console.log("writing to db", docRef.id);
   } catch (err) {
     console.log(err);
   }

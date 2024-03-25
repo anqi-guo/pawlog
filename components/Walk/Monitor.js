@@ -17,7 +17,7 @@ export default function Monitor({
         distance: formattedDistance, 
         duration: formattedDuration})
       }
-  });
+  },[]);
 
   const formattedDuration = Math.round(duration);
   const formattedDistance = distanceFromDB ? distanceFromDB : Math.round(calculateTotalDistance(positions));
