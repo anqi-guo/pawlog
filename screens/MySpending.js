@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 import React, { useContext } from "react";
-import moment from 'moment';
+import moment from "moment";
 import ItemsOutPut from "../components/Items/ItemsOutPut";
 import { getDateMinusDays } from "../util/date";
 import { PieChartComponent } from "../components/ChartComponent";
@@ -11,18 +11,16 @@ import { useState, useEffect } from "react";
 const db = getFirestore();
 const spendRecordCollectionRef = collection(db, "spendRecord");
 
-export default function MySpending({route}) {
-  console.log("route.params = ", route.params)
-  
+export default function MySpending({ route }) {
+  console.log("spending record = ", route.params);
 
-//return data in pie chart
+  //return data in pie chart
   return (
     <View style={styles.container}>
-    <PieChartComponent oldData={route.params || []} />
-  </View> )
+      <PieChartComponent oldData={route.params || []} />
+    </View>
+  );
 }
-
-
 
 /*   const costsCtx = useContext(ItemsContext);
 
@@ -46,11 +44,10 @@ export default function MySpending({route}) {
   } 
     */
 
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: GlobalStyles.colors.white,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
 });
