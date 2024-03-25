@@ -101,14 +101,13 @@ export default function Home() {
 
   return (
     <View style={styles.container}>
-      <Text>Home</Text>
       <View style={styles.summaryInfo}>
         <PressableButton
           onPressFunction={spendReportHandler}
           children="Spending Report"
           customStyle={ButtonStyles.saveButton}
         />
-        <Text>${spendTotal}</Text>
+        <Text style={styles.summaryText}>Past 7 Days Spend: ${spendTotal}</Text>
         <PressableButton
           onPressFunction={walkReportHandler}
           children="Walk Report"
@@ -159,6 +158,7 @@ const styles = StyleSheet.create({
   summaryInfo: {
     flex: 5,
     flexDirection: "column",
+    alignItems:'center',
     justifyContent: "space-evenly",
     marginTop: 30,
     marginLeft: 15,
@@ -178,4 +178,7 @@ const styles = StyleSheet.create({
     color: GlobalStyles.colors.secondary,
     fontWeight: "bold",
   },
+  summaryText:{
+
+  }
 });

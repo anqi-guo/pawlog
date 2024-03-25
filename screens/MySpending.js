@@ -22,7 +22,7 @@ export default function MySpending({route}) {
 
       <View style={styles.textContainer}>
         <Text style={styles.title}>Spending In Past 7 Days </Text>
-        <Text style={styles.totalSpendTitle}>Total:${sevenDaySpend}</Text>
+        <Text style={styles.totalSpendTitle}>Total: ${sevenDaySpend}</Text>
       </View>
 
       <View style={styles.chartContainer}>
@@ -46,14 +46,14 @@ const styles = StyleSheet.create ({
     flex: 3,
   },
   title: {
-    fontSize: 20,
+    fontSize: GlobalStyles.fontSizes.super,
     fontWeight: 'bold',
     textAlign: 'center',
     marginBottom: 10,
     marginTop: 30,
   },
   totalSpendTitle: {
-    fontSize: 14,
+    fontSize: GlobalStyles.fontSizes.extra_large,
     fontWeight: 'bold',
     textAlign: 'center',
     color: GlobalStyles.colors.dark_grey,
