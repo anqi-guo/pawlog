@@ -62,7 +62,21 @@ The app includes a feature for notifications.
 
 - Read: Reading notifications when they are displayed to the user. The creation, update, and deletion of notifications might be managed internally by the app's logic or through a third-party service, and might not directly interact with a Firestore collection in the same way other data does.
 
+## Screenshots
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/0a1f960c-23f4-42c8-8b8d-371af405cc0b width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/9a1c5b5e-10e7-4ce8-b312-c05eb0fb26af width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/854e5f49-bdcf-4e15-bdf6-fea6a2ab1515 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/81fed211-17e2-4a02-b192-485733a36e26 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/9fb34477-c1fd-432d-9bf7-81fa67449c64 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/41188871-d9ea-44da-aebb-4b600d00c64d width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/49b17ed7-f583-40c7-b3e9-3bd4ed9cc56e width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/46bff2de-b0bf-42a0-9cee-1b704b0bd1d5 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/54f8c212-c73f-4fcc-8022-363f6724b708 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/77518269-237c-4be0-9c95-51f7bd1e6442 width="200"/>
+
+
 ## Contributing
+
 
 ### Chen Zhou
 
@@ -83,8 +97,8 @@ The app includes a feature for notifications.
 
 - Completed Spend/AddItem/EditItem screens, making spend CRUD fuctions perfom as expected. 
 - Developed Spending Report feature that can show past 7 days spend data on Home & MySpend screens.
-- Connected "spendRecord" collection to Firebase. 
-- Added content to Home/Profile screens, and fixed styles across screens.
+- Connected "spendRecord" collection to Firebase, CRUD can function.
+- Added content to Home/Profile screens and fixed styles across screens.
 
 ## Current State
 
