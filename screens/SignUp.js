@@ -27,7 +27,7 @@ export default function SignUp() {
     }
     try {
       await createUserWithEmailAndPassword(auth, email, password);
-      writeUserToDB(fullName);
+      writeUserToDB({fullName: fullName});
       navigation.replace('Back');
     } catch (error) {
       if (error.code === 'auth/email-already-in-use') {

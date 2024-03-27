@@ -33,7 +33,7 @@ export default function MyWalks() {
   };
 
   const pressHandler = (walkId) => {
-    console.log("walkId = ", walkId);
+    //console.log("walkId = ", walkId);
     navigation.navigate("Walk Record", {
       data: myWalks.filter(walk => walk.id === walkId),
     });

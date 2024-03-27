@@ -23,8 +23,8 @@ export default function WalkReport() {
       
       setDistance(formattedDistance);
       setDuration(formattedDuration);
-      console.log("--------------------")
-      console.log(formattedDistance);
+      //console.log("--------------------")
+      //console.log(formattedDistance);
       //console.log(groupData(formattedData, "distance"))
     };
     fetchWalkRecords();
@@ -50,7 +50,7 @@ export default function WalkReport() {
     return groupedData;
   }
 
-  console.log(distance)
+  //console.log(distance)
 
   return (
     <View>

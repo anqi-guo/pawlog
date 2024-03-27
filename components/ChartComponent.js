@@ -16,7 +16,7 @@ const chartConfig = {
 const colors = ["#f08080", "#ffd700", "#20b2aa", "#87ceeb", "#9370db"];
 
 export function BarChartComponent({ data, title, color }) {
-  console.log(data);
+  //console.log(data);
   const chartConfig = {
     backgroundGradientFrom: "#ffffff", // Start background color
     backgroundGradientTo: "#ffffff", // End background color
@@ -45,7 +45,7 @@ export function BarChartComponent({ data, title, color }) {
 }
 
 export function PieChartComponent({ oldData }) {
-  console.log("pie chart old data", oldData);
+  //console.log("pie chart old data", oldData);
 
   const formattedData = oldData.map((item, index) => {
     return {

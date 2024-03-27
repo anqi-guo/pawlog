@@ -76,7 +76,7 @@ export default function Walk() {
 
   const handleCenterMap = () => {
     if (currentLocation) {
-      console.log(mapRef);
+      //console.log(mapRef);
       mapRef.current.animateToRegion({
         latitude: currentLocation.latitude,
         longitude: currentLocation.longitude,

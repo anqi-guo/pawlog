@@ -12,25 +12,41 @@ import {
 } from "firebase/firestore";
 import { database, auth } from "./firebaseSetup";
 
-//Defines write, update and delete from database
-export async function writeSpendRecordToDB(data) {
+// CRUD
+// Create
+export async function writeToDB(
+  collectionName, 
+  data
+  ) {
   try {
-    const docRef = await addDoc(collection(database, "users",auth.currentUser.uid,"spendRecord"), data);
+    if (collectionName!=="users") {
+      const docRef = await addDoc(collection(database, "users", auth.currentUser.uid, collectionName), data);
+      console.log(`writing to ${collectionName}: ${docRef.id}`)
+    } else {
+      const docRef = await setDoc(doc(database, "users", auth.currentUser.uid), {
+        email: auth.currentUser.email,
+        fullName: data.fullName,
+      });
+      console.log(`writing to users: ${docRef.id}`)
+    }
   } catch (err) {
     console.log(err);
   }
+}
+
+export async function writeSpendRecordToDB(data) {
+  writeToDB("spendRecord", data);
 }
 
 export async function writeWalkRecordToDB(data) {
-  try {
-    const docRef = await addDoc(collection(database, "users",auth.currentUser.uid, "walkRecord"), data);
-    console.log("writing to db", docRef.id);
-  } catch (err) {
-    console.log(err);
-  }
+  writeToDB("walkRecord", data);
 }
 
-//Defines read from database
+export async function writeUserToDB(data) {
+  writeToDB("users", data);
+}
+
+// Read
 export async function readWalkRecordFromDB(id) {
   try {
     const parentDocRef = doc(database, 'users', auth.currentUser.uid);
@@ -88,29 +104,22 @@ export async function readAllWalkRecordsFromDB() {
   }
 }
 
+// Update
 export async function updateSpendRecordToDB(documentId, data) {
+  const docRef = doc(database, "users", auth.currentUser.uid, "spendRecord", documentId);
+
   try {
-    const documentRef = await doc(database, "spendRecord", documentId);
-    updateDoc(documentRef, data);
+    await updateDoc(docRef, data);
   } catch (err) {
     console.log(err);
   }
 }
 
+// Delete
 export async function deleteSpendRecordToDB(id) {
   try {
-    await deleteDoc(doc(database, "spendRecord", id));
-  } catch (err) {
-    console.log(err);
-  }
-}
-
-export async function writeUserToDB(userName) {
-  try {
-    await setDoc(doc(database, "users", auth.currentUser.uid), {
-      email: auth.currentUser.email,
-      fullName: userName,
-    });
+    const docRef = doc(database, "users", auth.currentUser.uid, "spendRecord", id);
+    await deleteDoc(docRef);
   } catch (err) {
     console.log(err);
   }
