@@ -33,7 +33,11 @@ export async function writeWalkRecordToDB(data) {
 //Defines read from database
 export async function readWalkRecordFromDB(id) {
   try {
-    const docSnap = await getDoc(doc(database, "walkRecord", id));
+    const parentDocRef = doc(database, 'users', auth.currentUser.uid);
+    const subcollectionRef = collection(parentDocRef, 'walkRecord');
+    const subDocRef = doc(subcollectionRef, id);
+
+    const docSnap = await getDoc(subDocRef);
     if (docSnap.exists()) {
       return docSnap.data();
     } else {
@@ -45,14 +49,15 @@ export async function readWalkRecordFromDB(id) {
 }
 
 export async function getWalkRecordsFromLastWeek() {
-  const walkRecordCollectionRef = collection(database, "walkRecord");
+  const parentDocRef = doc(database, 'users', auth.currentUser.uid);
+  const subcollectionRef = collection(parentDocRef, 'walkRecord');
 
   // calculate the start date of the last week
   const startDate = new Date();
   startDate.setDate(startDate.getDate() - 7);
 
   // create a query to fetch documents where startTime is within last week
-  const q = query(walkRecordCollectionRef, where("startTime", ">=", startDate));
+  const q = query(subcollectionRef, where("startTime", ">=", startDate));
 
   try {
     const snapshot = await getDocs(q);
@@ -69,8 +74,9 @@ export async function getWalkRecordsFromLastWeek() {
 
 export async function readAllWalkRecordsFromDB() {
   try {
-    const walkRecordCollectionRef = collection(database, "walkRecord");
-    const snapshot = await getDocs(walkRecordCollectionRef);
+    const parentDocRef = doc(database, 'users', auth.currentUser.uid);
+    const subcollectionRef = collection(parentDocRef, 'walkRecord');
+    const snapshot = await getDocs(subcollectionRef);
     const walkRecords = [];
     snapshot.forEach((doc) => {
       walkRecords.push({ id: doc.id, ...doc.data() });

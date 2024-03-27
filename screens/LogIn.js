@@ -1,9 +1,10 @@
-import { StyleSheet, Text, View, Image, TextInput } from 'react-native'
+import { KeyboardAvoidingView, Platform, StyleSheet, Text, View, Image, TextInput } from 'react-native'
 import React, { useState } from 'react'
 import {GlobalStyles} from '../constants/styles';
 import { useNavigation } from '@react-navigation/native';
 import { TouchableOpacity } from 'react-native';
 import { auth } from '../firebase-files/firebaseSetup';
+import { signInWithEmailAndPassword } from 'firebase/auth';
 
 export default function LogIn() {
   const [email, setEmail] = useState ('');
@@ -29,14 +30,17 @@ export default function LogIn() {
         alert('Invalid email');
       } else {
         alert('Something went wrong. Please try again');
-        //console.log(error.code);
+        console.log(error);
       }
     }
   }
 
 
   return (
-    <View style={styles.container}>
+    <KeyboardAvoidingView 
+      style={styles.container}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
       <View style={styles.imageContainer}>
         <Image
           source={require ('../assets/logo.png')}
@@ -81,13 +85,14 @@ export default function LogIn() {
           <Text style={styles.signUpText}>Log In</Text>
         </TouchableOpacity>
       </View>
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create ({
   container: {
     flex: 1,
+    justifyContent: 'center',
     backgroundColor: GlobalStyles.colors.primary,
     paddingTop: 100,
   },
