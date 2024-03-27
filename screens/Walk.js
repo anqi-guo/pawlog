@@ -3,7 +3,8 @@ import React, { useState, useEffect, useRef } from "react";
 import MapView, { Marker, Polyline } from "react-native-maps";
 import * as Location from "expo-location";
 import Monitor from '../components/Walk/Monitor';
-
+import { writeWalkRecordToDB } from '../firebase-files/firebaseHelper';
+import * as turf from '@turf/turf';
 
 export default function Walk() {
   const [positions, setPositions] = useState([]);
@@ -11,6 +12,7 @@ export default function Walk() {
   const [isTracking, setIsTracking] = useState(false);
   const [startTime, setStartTime] = useState(null);
   const [duration, setDuration] = useState(null);
+  const [distance, setDistance] = useState(null);
   const [showMonitor, setShowMonitor] = useState(false);
 
   const mapRef = useRef(null);
@@ -62,9 +64,19 @@ export default function Walk() {
 
   const handleToggleTracking = () => {
     if (isTracking) {
-      setDuration((new Date() - startTime) / 1000);
+      const totalDuration = Math.round((new Date() - startTime) / 1000);
+      setDuration(totalDuration);
+
+      const totalDistance = Math.round(calculateTotalDistance(positions));
+      setDistance(totalDistance);
+
       setShowMonitor(true);
-      //console.log("Positions array:", positions);
+      writeWalkRecordToDB({
+        startTime,
+        positions,
+        distance: totalDistance,
+        duration: totalDuration,
+      });
     } else {
       setStartTime(new Date());
       setPositions([]);
@@ -85,6 +97,27 @@ export default function Walk() {
       });
     }
   };
+
+  const distanceBetween = (from, to) => {
+    const options = { units: 'meters' };
+    const origin = turf.point([from.longitude, from.latitude]);
+    const destination = turf.point([to.longitude, to.latitude]);
+    return turf.distance(origin, destination, options);
+  };
+  
+  const calculateTotalDistance = (positions) => {
+    try {
+      let totalDistance = 0;
+      for (let i = 1; i < positions.length; i++) {
+        const from = positions[i - 1];
+        const to = positions[i];
+        totalDistance += distanceBetween(from, to);
+      }
+      return totalDistance;
+    } catch (error) {
+      return 0;
+    }
+  }
 
   if (!currentLocation) {
     return (
@@ -127,9 +160,8 @@ export default function Walk() {
       {showMonitor && (
       <View style={styles.monitorContainer}>
         <Monitor 
-          startTime={startTime}
           duration={duration} 
-          positions={positions} 
+          distance={distance}
         />
       </View>)}
       

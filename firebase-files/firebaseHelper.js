@@ -11,6 +11,7 @@ import {
   where,
 } from "firebase/firestore";
 import { database, auth } from "./firebaseSetup";
+import { err } from "react-native-svg";
 
 // CRUD
 // Create
@@ -47,61 +48,66 @@ export async function writeUserToDB(data) {
 }
 
 // Read
-export async function readWalkRecordFromDB(id) {
+export async function readFromDB(
+  collectionName,
+  documentId,
+  queryConditions = null, 
+  fetchAll = false
+  ) {
   try {
     const parentDocRef = doc(database, 'users', auth.currentUser.uid);
-    const subcollectionRef = collection(parentDocRef, 'walkRecord');
-    const subDocRef = doc(subcollectionRef, id);
+    const subcollectionRef = collection(parentDocRef, collectionName);
 
-    const docSnap = await getDoc(subDocRef);
-    if (docSnap.exists()) {
+    let queryRef;
+    let docSnap;
+    if (documentId) {
+      console.log(`reading ${collectionName}: ${documentId}`)
+      queryRef = doc(subcollectionRef, documentId);
+      docSnap = await getDoc(queryRef);
       return docSnap.data();
     } else {
-      console.log("No such document");
+      if (fetchAll) {
+        console.log(`reading all ${collectionName}`)
+        queryRef = subcollectionRef;
+      } else if (queryConditions) {
+        console.log(`reading ${collectionName} with conditions`)
+        queryRef = query(subcollectionRef, ...queryConditions);
+      } else {
+        throw new Error("Invaid parameters")
+      }
+      docSnap = await getDocs(queryRef);
+      if (!docSnap.empty) {
+        const records = docSnap.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        }));
+        return records;
+      } else {
+        console.log("No such document");
+        return [];
+      }
     }
   } catch (err) {
-    console.log(err);
+    console.error("Error reading documents:", err);
+    throw err;
   }
+}
+
+export async function readWalkRecordFromDB(id) {
+  return await readFromDB("walkRecord", id);
 }
 
 export async function getWalkRecordsFromLastWeek() {
-  const parentDocRef = doc(database, 'users', auth.currentUser.uid);
-  const subcollectionRef = collection(parentDocRef, 'walkRecord');
-
-  // calculate the start date of the last week
   const startDate = new Date();
   startDate.setDate(startDate.getDate() - 7);
-
-  // create a query to fetch documents where startTime is within last week
-  const q = query(subcollectionRef, where("startTime", ">=", startDate));
-
-  try {
-    const snapshot = await getDocs(q);
-    const walkRecords = snapshot.docs.map((doc) => ({
-      id: doc.id,
-      ...doc.data(),
-    }));
-    return walkRecords;
-  } catch (error) {
-    console.error("Error fetching walk records:", error);
-    return [];
-  }
+  return await readFromDB(
+    "walkRecord", 
+    null, 
+    [where("startTime", ">=", startDate)]);
 }
 
 export async function readAllWalkRecordsFromDB() {
-  try {
-    const parentDocRef = doc(database, 'users', auth.currentUser.uid);
-    const subcollectionRef = collection(parentDocRef, 'walkRecord');
-    const snapshot = await getDocs(subcollectionRef);
-    const walkRecords = [];
-    snapshot.forEach((doc) => {
-      walkRecords.push({ id: doc.id, ...doc.data() });
-    });
-    return walkRecords;
-  } catch (err) {
-    console.log(err);
-    throw err;
-  }
+  return await readFromDB("walkRecord", null, null, true);
 }
 
 // Update
