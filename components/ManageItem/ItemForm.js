@@ -9,9 +9,9 @@ import {useNavigation} from '@react-navigation/native';
 import {useEffect} from 'react';
 import {FontAwesome} from '@expo/vector-icons';
 import {
-  writeSpendRecordToDB,
-  updateSpendRecordToDB,
-  deleteSpendRecordToDB,
+  writeSpendRecord,
+  updateSpendRecord,
+  deleteSpendRecord,
 } from '../../firebase-files/firebaseHelper';
 
 export default function ItemForm ({item}) {
@@ -88,7 +88,7 @@ export default function ItemForm ({item}) {
     let spendingItem = {
       category,
       price,
-      date: inputDate.toDateString (),
+      date: inputDate,
     };
 
     //if there is an item, process "Edit", whether save changes or go back
@@ -104,14 +104,14 @@ export default function ItemForm ({item}) {
           {
             text: 'Yes',
             onPress: () => {
-              updateSpendRecordToDB (item.id, spendingItem);
+              updateSpendRecord (item.id, spendingItem);
               navigation.goBack ();
             },
           },
         ]
       );
     } else {
-      writeSpendRecordToDB (spendingItem); //add a spending to database
+      writeSpendRecord (spendingItem); //add a spending to database
       navigation.goBack (); //go back to previous page after "save"
     }
   };
@@ -128,7 +128,7 @@ export default function ItemForm ({item}) {
         {
           text: 'Yes',
           onPress: () => {
-            deleteSpendRecordToDB (item.id);
+            deleteSpendRecord (item.id);
             navigation.goBack ();
           },
         },
@@ -185,8 +185,8 @@ export default function ItemForm ({item}) {
         <Text style={styles.secondary_title}>Spend(dollar)</Text>
         <TextInput
           style={styles.costAndDateBox}
-          onChangeText={text => setPrice (text)}
-          value={price}
+          onChangeText={text => setPrice (parseFloat(text))}
+          value={price.toString()}
           keyboardType="numeric"
           label="Spend(dollar)"
         />

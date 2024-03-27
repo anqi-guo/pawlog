@@ -1,10 +1,10 @@
-import { StyleSheet, Text, View, TouchableOpacity } from 'react-native'
+import { StyleSheet, Text, View, TouchableOpacity } from "react-native";
 import React, { useState, useEffect, useRef } from "react";
 import MapView, { Marker, Polyline } from "react-native-maps";
 import * as Location from "expo-location";
-import Monitor from '../components/Walk/Monitor';
-import { writeWalkRecordToDB } from '../firebase-files/firebaseHelper';
-import * as turf from '@turf/turf';
+import Monitor from "../components/Walk/Monitor";
+import { writeWalkRecord } from "../firebase-files/firebaseHelper";
+import * as turf from "@turf/turf";
 
 export default function Walk() {
   const [positions, setPositions] = useState([]);
@@ -21,7 +21,7 @@ export default function Walk() {
     if (!currentLocation) {
       getLocation();
     }
-    
+
     if (isTracking) {
       const interval = setInterval(getLocation, 1000);
       return () => clearInterval(interval);
@@ -45,10 +45,14 @@ export default function Walk() {
         if (location) {
           setCurrentLocation(newCoords);
           if (isTracking) {
-            setPositions(prevPositions => {
-              if (prevPositions.length === 0 ||
-                location.coords.latitude !== prevPositions[prevPositions.length - 1].latitude ||
-                location.coords.longitude !== prevPositions[prevPositions.length - 1].longitude) {
+            setPositions((prevPositions) => {
+              if (
+                prevPositions.length === 0 ||
+                location.coords.latitude !==
+                  prevPositions[prevPositions.length - 1].latitude ||
+                location.coords.longitude !==
+                  prevPositions[prevPositions.length - 1].longitude
+              ) {
                 return [...prevPositions, newCoords];
               } else {
                 return prevPositions;
@@ -57,7 +61,7 @@ export default function Walk() {
           }
         }
       })
-      .catch(error => {
+      .catch((error) => {
         console.log("Error getting location", error);
       });
   };
@@ -71,7 +75,7 @@ export default function Walk() {
       setDistance(totalDistance);
 
       setShowMonitor(true);
-      writeWalkRecordToDB({
+      writeWalkRecord({
         startTime,
         positions,
         distance: totalDistance,
@@ -99,12 +103,12 @@ export default function Walk() {
   };
 
   const distanceBetween = (from, to) => {
-    const options = { units: 'meters' };
+    const options = { units: "meters" };
     const origin = turf.point([from.longitude, from.latitude]);
     const destination = turf.point([to.longitude, to.latitude]);
     return turf.distance(origin, destination, options);
   };
-  
+
   const calculateTotalDistance = (positions) => {
     try {
       let totalDistance = 0;
@@ -117,7 +121,7 @@ export default function Walk() {
     } catch (error) {
       return 0;
     }
-  }
+  };
 
   if (!currentLocation) {
     return (
@@ -131,7 +135,6 @@ export default function Walk() {
       <MapView
         ref={mapRef}
         style={styles.map}
-
         initialRegion={{
           latitude: currentLocation.latitude,
           longitude: currentLocation.longitude,
@@ -142,36 +145,28 @@ export default function Walk() {
         followsUserLocation={true}
         // provider="google"
       >
-        <Polyline 
-          coordinates={positions} 
-          strokeWidth={3} 
-          strokeColor="blue" 
+        <Polyline
+          coordinates={positions}
+          strokeWidth={3}
+          strokeColor="blue"
           lineDashPattern={[1, 5]}
         />
       </MapView>
-      <TouchableOpacity
-        style={styles.button}
-        onPress={handleToggleTracking}
-      >
-        <Text style={styles.buttonText}>
-          {isTracking ? "End" : "Go"}
-        </Text>
+      <TouchableOpacity style={styles.button} onPress={handleToggleTracking}>
+        <Text style={styles.buttonText}>{isTracking ? "End" : "Go"}</Text>
       </TouchableOpacity>
       {showMonitor && (
-      <View style={styles.monitorContainer}>
-        <Monitor 
-          duration={duration} 
-          distance={distance}
-        />
-      </View>)}
-      
+        <View style={styles.monitorContainer}>
+          <Monitor duration={duration} distance={distance} />
+        </View>
+      )}
     </View>
-  )
+  );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1, 
+    flex: 1,
     justifyContent: "flex-end",
     alignItems: "center",
   },
@@ -194,12 +189,12 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
   },
   monitorContainer: {
-    position: 'absolute',
-    width: '100%',
-    top: '10%',
-    backgroundColor: 'rgba(255, 255, 255, 0.7)',
+    position: "absolute",
+    width: "100%",
+    top: "10%",
+    backgroundColor: "rgba(255, 255, 255, 0.7)",
     padding: 10,
     borderRadius: 10,
     zIndex: 100,
   },
-})
+});

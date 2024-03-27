@@ -12,7 +12,7 @@ import {
   DrawerItemList,
   DrawerItem,
 } from "@react-navigation/drawer";
-import {FontAwesome } from "@expo/vector-icons";
+import { FontAwesome } from "@expo/vector-icons";
 import { StyleSheet, View } from "react-native";
 import React, { useCallback } from "react";
 
@@ -28,11 +28,11 @@ import MyProfile from "./screens/MyProfile";
 import MyPhotos from "./screens/MyPhotos";
 import EditItem from "./screens/EditItem";
 import WalkRecord from "./screens/WalkRecord";
-import WalkReport from "./screens/WalkReport";
+import WalkReport from "./components/Walk/WalkReport";
 import LogIn from "./screens/LogIn";
 import SignUp from "./screens/SignUp";
-import * as SplashScreen from 'expo-splash-screen';
-import { useFonts } from 'expo-font';
+import * as SplashScreen from "expo-splash-screen";
+import { useFonts } from "expo-font";
 import ItemsProvider from "./store/items-contex";
 
 const Stack = createNativeStackNavigator();
@@ -130,7 +130,7 @@ SplashScreen.preventAutoHideAsync();
 
 export default function App() {
   const [fontsLoaded, fontError] = useFonts({
-    'roboto': require('./assets/fonts/Roboto-Light.ttf'), // Load the font file
+    roboto: require("./assets/fonts/Roboto-Light.ttf"), // Load the font file
   });
 
   const onLayoutRootView = useCallback(async () => {
@@ -148,9 +148,21 @@ export default function App() {
       <ItemsProvider>
         <NavigationContainer>
           <Stack.Navigator>
-            <Stack.Screen name="Start" component={Start} options={{headerShown:false}}/>
-            <Stack.Screen name="SignUp" component={SignUp} options={{headerShown:false}}/>
-            <Stack.Screen name="LogIn" component={LogIn} options={{headerShown:false}}/>
+            <Stack.Screen
+              name="Start"
+              component={Start}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="SignUp"
+              component={SignUp}
+              options={{ headerShown: false }}
+            />
+            <Stack.Screen
+              name="LogIn"
+              component={LogIn}
+              options={{ headerShown: false }}
+            />
             <Stack.Screen
               name="Back"
               component={DrawerNavigation}
