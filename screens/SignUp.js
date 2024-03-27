@@ -1,10 +1,11 @@
-import { StyleSheet, Text, View, Image, TextInput } from 'react-native'
+import { KeyboardAvoidingView, Platform, StyleSheet, Text, View, Image, TextInput } from 'react-native'
 import React, { useState } from 'react'
 import {GlobalStyles} from '../constants/styles';
 import { useNavigation } from '@react-navigation/native';
 import { TouchableOpacity } from 'react-native';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '../firebase-files/firebaseSetup';
+import { writeUserToDB } from '../firebase-files/firebaseHelper';
 
 export default function SignUp() {
   const [fullName, setFullName] = useState('');
@@ -15,7 +16,7 @@ export default function SignUp() {
   const navigation = useNavigation();
 
   async function signUpHandler() {
-    if (!email || !password || !confirmPassword) {
+    if (!fullName || !email || !password || !confirmPassword) {
       alert('Please fill in all fields');
       return;
     }
@@ -25,20 +26,25 @@ export default function SignUp() {
       return;
     }
     try {
-      await createUserWithEmailAndPassword(auth, email, password);
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      console.log(userCredential.user);
+      writeUserToDB(userCredential, fullName);
       navigation.replace('Back');
     } catch (error) {
       if (error.code === 'auth/email-already-in-use') {
         alert('Email already in use');
       } else {
-        alert('Something went wrong. Please try again');
+        // alert('Something went wrong. Please try again');
+        alert(error.code);
       }
     }
   }
 
 
   return (
-    <View style={styles.container}>
+    <KeyboardAvoidingView 
+      style={styles.container}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
       <View style={styles.imageContainer}>
         <Image
           source={require ('../assets/logo.png')}
@@ -75,7 +81,7 @@ export default function SignUp() {
         <TextInput
           placeholder='password'
           style={styles.userInfoBox}
-          onChangeText={text => setPassword (text)}
+          onChangeText={text => setPassword(text)}
           value={password}
           keyboardType="default"
           secureTextEntry={true}
@@ -83,7 +89,7 @@ export default function SignUp() {
         <TextInput
           placeholder='confirm password'
           style={styles.userInfoBox}
-          onChangeText={text => setConfirmPassword (text)}
+          onChangeText={text => setConfirmPassword(text)}
           value={confirmPassword}
           keyboardType="default"
           secureTextEntry={true}
@@ -99,13 +105,14 @@ export default function SignUp() {
           <Text style={styles.signUpText}>Sign Up</Text>
         </TouchableOpacity>
       </View>
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create ({
   container: {
     flex: 1,
+    justifyContent: 'center',
     backgroundColor: GlobalStyles.colors.primary,
     paddingTop: 100,
   },
@@ -135,7 +142,7 @@ const styles = StyleSheet.create ({
   
   titleText: {
     fontFamily: "roboto",
-    fontSize: 30,
+    fontSize: 20,
     color: GlobalStyles.colors.black,
     margin: 10,
     textAlign: 'center',

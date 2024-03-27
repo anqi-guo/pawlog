@@ -1,5 +1,6 @@
 import {
   collection,
+  setDoc,
   addDoc,
   doc,
   deleteDoc,
@@ -93,6 +94,17 @@ export async function updateSpendRecordToDB(documentId, data) {
 export async function deleteSpendRecordToDB(id) {
   try {
     await deleteDoc(doc(database, "spendRecord", id));
+  } catch (err) {
+    console.log(err);
+  }
+}
+
+export async function writeUserToDB(data, userName) {
+  try {
+    await setDoc(doc(database, "users", data.user.uid), {
+      email: data.user.email,
+      fullName: userName,
+    });
   } catch (err) {
     console.log(err);
   }
