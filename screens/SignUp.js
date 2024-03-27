@@ -1,25 +1,18 @@
-import { StyleSheet, Text, View, Image, TextInput, BackHandler } from 'react-native'
+import { StyleSheet, Text, View, Image, TextInput } from 'react-native'
 import React, { useState } from 'react'
 import {GlobalStyles} from '../constants/styles';
-import {FontAwesome} from '@expo/vector-icons';
-import PressableButton from '../components/UI/PressableButton';
-import { ButtonStyles } from '../constants/buttonStyles';
 import { useNavigation } from '@react-navigation/native';
 import { TouchableOpacity } from 'react-native';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '../firebase-files/firebaseSetup';
 
 export default function SignUp() {
+  const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState ('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
 
   const navigation = useNavigation();
-
-  const handleBackPress = () => {
-    BackHandler.exitApp();
-    return true; // Returning true prevents default behavior (going back)
-  };
 
   async function signUpHandler() {
     if (!email || !password || !confirmPassword) {
@@ -48,35 +41,47 @@ export default function SignUp() {
     <View style={styles.container}>
       <View style={styles.imageContainer}>
         <Image
-          source={require ('../assets/user_image.png')}
+          source={require ('../assets/logo.png')}
           style={styles.imageStyle}
         />
-        <FontAwesome
-          name="camera"
-          color={GlobalStyles.colors.secondary}
-          size={20}
-          style={styles.cameraLogoStyle}
-        />
       </View>
-
-      <View style={styles.infoContainer}>
-        <Text style={styles.secondary_title}>Email</Text>
+      <View style={styles.titleContainer}>
+        <Text style={styles.titleText}>CREATE NEW ACCOUNT</Text>
+        <View style={styles.loginContainer}>
+          <Text style={[styles.plainText, {color:GlobalStyles.colors.dark_grey}]}>Already registered? </Text>
+          <TouchableOpacity 
+            onPress={() => navigation.replace('LogIn')}
+            style={styles.loginButton}
+            >
+            <Text style={styles.loginButtonText}>Log in here</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+      <View style={styles.inputContainer}>
         <TextInput
+          placeholder='full name'
           style={styles.userInfoBox}
-          onChangeText={text => setEmail (text)}
+          onChangeText={text => setFullName(text)}
+          value={fullName}
+          keyboardType="default"
+        />
+        <TextInput
+          placeholder='email'
+          style={styles.userInfoBox}
+          onChangeText={text => setEmail(text)}
           value={email}
           keyboardType="default"
         />
-        <Text style={styles.secondary_title}>Password</Text>
         <TextInput
+          placeholder='password'
           style={styles.userInfoBox}
           onChangeText={text => setPassword (text)}
           value={password}
           keyboardType="default"
           secureTextEntry={true}
         />
-        <Text style={styles.secondary_title}>Confirm Password</Text>
         <TextInput
+          placeholder='confirm password'
           style={styles.userInfoBox}
           onChangeText={text => setConfirmPassword (text)}
           value={confirmPassword}
@@ -85,30 +90,15 @@ export default function SignUp() {
         />
         {/* User's info will go here */}
       </View>
-    
       <View style={styles.buttonContainer}>
-        <View style={{flexDirection: "row"}}>
-          <TouchableOpacity
-            style={{backgroundColor: "blue", padding: 10, borderRadius: 5, marginRight:40}}
-            onPress={handleBackPress}
-            >
-            <Text style={{fontSize: 15, color:"white"}}>Cancel</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={{backgroundColor: "blue", padding: 10, borderRadius: 5}}
-            onPress={signUpHandler}
-            >
-            <Text style={{fontSize: 15, color:"white"}}>Register</Text>
-          </TouchableOpacity>
-        </View>
-        <TouchableOpacity 
-          onPress={() => navigation.replace('LogIn')}
-          style={styles.loginButton}
+        <Text style={[styles.plainText, {marginHorizontal:40, color:GlobalStyles.colors.secondary}]}>By continuing, you agree with our Terms & Conditions and Privacy Policy</Text>
+        <TouchableOpacity
+          style={styles.signUpButton}
+          onPress={signUpHandler}
           >
-          <Text style={styles.loginButtonText}>Already have an account? Log in</Text>
+          <Text style={styles.signUpText}>Sign Up</Text>
         </TouchableOpacity>
       </View>
-      
     </View>
   );
 }
@@ -116,52 +106,57 @@ export default function SignUp() {
 const styles = StyleSheet.create ({
   container: {
     flex: 1,
-    backgroundColor: GlobalStyles.colors.white,
-    justifyContent: 'center',
+    backgroundColor: GlobalStyles.colors.primary,
+    paddingTop: 100,
   },
+  imageContainer: {
+    alignItems: 'center',
+  },
+  titleContainer: {
+  },
+  inputContainer: {
+    flexDirection: 'column',
+    alignItems: 'center',
+    marginTop: 30,
+    marginLeft:15,
+    marginRight:10,
+  },
+  buttonContainer: {
+    alignItems: 'center',
+    marginTop: 20,
+    marginHorizontal: 10,
+  },
+
   imageStyle: {
     width: 200,
     height: 200,
     borderRadius: 100, // Make the image circular
   },
-  imageContainer: {
-    position: 'relative', // This enables absolute positioning for the children
+  
+  titleText: {
+    fontFamily: "roboto",
+    fontSize: 30,
+    color: GlobalStyles.colors.black,
+    margin: 10,
+    textAlign: 'center',
+  },
+  loginContainer: {
+    flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 30,
+    marginTop: 20,
   },
-  cameraLogoStyle: {
-    position: 'absolute', // Position the camera icon absolutely
-    bottom: -2, // move icon down a bit
-    right: 135, //move icon left
-  },
-  infoContainer: {
-    flex: 5,
-    flexDirection: 'column',
-    justifyContent: 'space-arond',
-    marginTop: 30,
-    marginLeft:15,
-    marginRight:10,
-  },
-  secondary_title: {
-    fontSize: 16,
-    color: GlobalStyles.colors.dark_grey,
-    fontWeight: 'bold',
-    marginBottom: 10,
-    marginLeft: 4,
-  },
+  
   userInfoBox: {
     height: 40,
-    borderWidth: 2,
-    borderColor: GlobalStyles.colors.secondary,
-    borderRadius: 5,
+    borderRadius: 20,
     fontSize: GlobalStyles.fontSizes.large,
-    width: '100%',
+    width: '85%',
     justifyContent: 'center',
-    marginBottom: 20,
+    marginBottom: 10,
     color: GlobalStyles.colors.secondary,
-    backgroundColor: GlobalStyles.colors.white,
-    padding: 10
+    backgroundColor: GlobalStyles.colors.light_grey,
+    paddingLeft: 20
   },
   buttonBox:{
     flex:1,
@@ -169,19 +164,31 @@ const styles = StyleSheet.create ({
     marginTop: 30,
     alignItems:'center',
   },
-  buttonContainer: {
-    alignItems: 'center',
-    marginBottom: 120, // Adjust this value to set the desired spacing from the inputs
-  },
+  
   loginButton: {
-    marginTop: 20,
-    padding: 10,
     borderRadius: 5,
-    justifyContent: 'center',
-    alignItems: 'center',
   },
   loginButtonText: {
-    color: "green",
-    fontSize: 18,
+    color: GlobalStyles.colors.secondary,
+    fontSize: 12,
+  },
+  plainText: {
+    fontSize: 12,
+    textAlign: 'center',
+    marginHorizontal: 5
+  },
+  signUpButton: {
+    backgroundColor: GlobalStyles.colors.secondary,
+    borderRadius: 20,
+    padding: 10,
+    width: '85%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 20,
+  },
+  signUpText: {
+    color: GlobalStyles.colors.white,
+    fontSize: 15,
+    fontWeight: 'bold',
   },
 });

@@ -1,29 +1,22 @@
 import { StyleSheet, Text, View, Image, TouchableOpacity } from "react-native";
-import React, { useCallback } from "react";
+import React, { useCallback, useState, useEffect } from "react";
 import { GlobalStyles } from "../constants/styles";
-import { useFonts } from "expo-font";
 import { useNavigation } from "@react-navigation/native";
-import * as SplashScreen from 'expo-splash-screen';
+import { useFonts } from 'expo-font';
 
 
 export default function Start() {
-  const [fontsLoaded, fontError] = useFonts({
-    "Mallkis": require("../assets/fonts/MallkisDemoRegular-7BDLE.ttf"),
-  });
   const navigation = useNavigation();
+  const [fontsLoaded] = useFonts({
+    'mallkis': require('../assets/fonts/MallkisDemoRegular-7BDLE.ttf'), // Load the font file
+  });
 
-  const onLayoutRootView = useCallback(async () => {
-    if (fontsLoaded || fontError) {
-      await SplashScreen.hideAsync();
-    }
-  }, [fontsLoaded, fontError]);
-
-  if (!fontsLoaded && !fontError) {
-    return null;
+  if (!fontsLoaded) {
+    return null; // Return a loading indicator until fonts are loaded
   }
 
   return (
-    <View style={styles.container} onLayout={onLayoutRootView}>
+    <View style={styles.container}>
       <Image
         source={require('../assets/logo.png')} // Local image
         // source={{ uri: 'https://example.com/path/to/image.jpg' }} // Network image
@@ -55,7 +48,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   text: {
-    fontFamily: "Mallkis",
+    fontFamily: "mallkis",
     fontSize: 40,
     color: GlobalStyles.colors.black,
     margin: 10,

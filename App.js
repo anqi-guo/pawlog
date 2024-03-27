@@ -12,8 +12,9 @@ import {
   DrawerItemList,
   DrawerItem,
 } from "@react-navigation/drawer";
-import { AntDesign, FontAwesome } from "@expo/vector-icons";
+import {FontAwesome } from "@expo/vector-icons";
 import { StyleSheet, View } from "react-native";
+import React, { useCallback } from "react";
 
 import Start from "./screens/Start";
 import AddItem from "./screens/AddItem";
@@ -30,15 +31,13 @@ import WalkRecord from "./screens/WalkRecord";
 import WalkReport from "./screens/WalkReport";
 import LogIn from "./screens/LogIn";
 import SignUp from "./screens/SignUp";
-
-import { GlobalStyles } from "./constants/styles";
+import * as SplashScreen from 'expo-splash-screen';
+import { useFonts } from 'expo-font';
 import ItemsProvider from "./store/items-contex";
-import { database } from "./firebase-files/firebaseSetup";
 
 const Stack = createNativeStackNavigator();
 const BottomTabs = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
-//console.log(database);
 
 function CustomDrawerContent(props) {
   return (
@@ -127,16 +126,31 @@ function DrawerNavigation() {
   );
 }
 
+SplashScreen.preventAutoHideAsync();
+
 export default function App() {
+  const [fontsLoaded, fontError] = useFonts({
+    'roboto': require('./assets/fonts/Roboto-Light.ttf'), // Load the font file
+  });
+
+  const onLayoutRootView = useCallback(async () => {
+    if (fontsLoaded || fontError) {
+      await SplashScreen.hideAsync();
+    }
+  }, [fontsLoaded, fontError]);
+
+  if (!fontsLoaded && !fontError) {
+    return null;
+  }
   return (
-    <View style={styles.container}>
+    <View style={styles.container} onLayout={onLayoutRootView}>
       <StatusBar style="auto" />
       <ItemsProvider>
         <NavigationContainer>
           <Stack.Navigator>
             <Stack.Screen name="Start" component={Start} options={{headerShown:false}}/>
-            <Stack.Screen name="SignUp" component={SignUp} />
-            <Stack.Screen name="LogIn" component={LogIn} />
+            <Stack.Screen name="SignUp" component={SignUp} options={{headerShown:false}}/>
+            <Stack.Screen name="LogIn" component={LogIn} options={{headerShown:false}}/>
             <Stack.Screen
               name="Back"
               component={DrawerNavigation}
