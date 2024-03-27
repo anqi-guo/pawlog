@@ -28,6 +28,8 @@ import MyPhotos from "./screens/MyPhotos";
 import EditItem from "./screens/EditItem";
 import WalkRecord from "./screens/WalkRecord";
 import WalkReport from "./screens/WalkReport";
+import LogIn from "./screens/LogIn";
+import SignUp from "./screens/SignUp";
 
 import { GlobalStyles } from "./constants/styles";
 import ItemsProvider from "./store/items-contex";
@@ -36,7 +38,7 @@ import { database } from "./firebase-files/firebaseSetup";
 const Stack = createNativeStackNavigator();
 const BottomTabs = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
-console.log(database);
+//console.log(database);
 
 function CustomDrawerContent(props) {
   return (
@@ -132,7 +134,9 @@ export default function App() {
       <ItemsProvider>
         <NavigationContainer>
           <Stack.Navigator>
-            {/* <Stack.Screen name="Start" component={Start} /> */}
+            <Stack.Screen name="Start" component={Start} options={{headerShown:false}}/>
+            <Stack.Screen name="SignUp" component={SignUp} />
+            <Stack.Screen name="LogIn" component={LogIn} />
             <Stack.Screen
               name="Back"
               component={DrawerNavigation}

@@ -3,7 +3,6 @@ import React, { useState, useEffect, useRef } from "react";
 import MapView, { Marker, Polyline } from "react-native-maps";
 import * as Location from "expo-location";
 import Monitor from '../components/Walk/Monitor';
-import { useFocusEffect } from '@react-navigation/native'; // Import useFocusEffect
 
 
 export default function Walk() {
@@ -77,6 +76,7 @@ export default function Walk() {
 
   const handleCenterMap = () => {
     if (currentLocation) {
+      console.log(mapRef);
       mapRef.current.animateToRegion({
         latitude: currentLocation.latitude,
         longitude: currentLocation.longitude,
@@ -107,6 +107,7 @@ export default function Walk() {
         }}
         showsUserLocation={true}
         followsUserLocation={true}
+        // provider="google"
       >
         <Polyline 
           coordinates={positions} 
