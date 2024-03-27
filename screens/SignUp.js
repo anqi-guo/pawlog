@@ -26,20 +26,18 @@ export default function SignUp() {
       return;
     }
     try {
-      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
-      console.log(userCredential.user);
-      writeUserToDB(userCredential, fullName);
+      await createUserWithEmailAndPassword(auth, email, password);
+      writeUserToDB(fullName);
       navigation.replace('Back');
     } catch (error) {
       if (error.code === 'auth/email-already-in-use') {
         alert('Email already in use');
       } else {
-        // alert('Something went wrong. Please try again');
-        alert(error.code);
+        alert('Something went wrong. Please try again');
+        console.log(error.code);
       }
     }
   }
-
 
   return (
     <KeyboardAvoidingView 

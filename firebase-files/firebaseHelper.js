@@ -10,12 +10,12 @@ import {
   query,
   where,
 } from "firebase/firestore";
-import { database } from "./firebaseSetup";
+import { database, auth } from "./firebaseSetup";
 
 //Defines write, update and delete from database
 export async function writeSpendRecordToDB(data) {
   try {
-    const docRef = await addDoc(collection(database, "spendRecord"), data);
+    const docRef = await addDoc(collection(database, "users",auth.currentUser.uid,"spendRecord"), data);
   } catch (err) {
     console.log(err);
   }
@@ -23,7 +23,7 @@ export async function writeSpendRecordToDB(data) {
 
 export async function writeWalkRecordToDB(data) {
   try {
-    const docRef = await addDoc(collection(database, "walkRecord"), data);
+    const docRef = await addDoc(collection(database, "users",auth.currentUser.uid, "walkRecord"), data);
     console.log("writing to db", docRef.id);
   } catch (err) {
     console.log(err);
@@ -99,10 +99,10 @@ export async function deleteSpendRecordToDB(id) {
   }
 }
 
-export async function writeUserToDB(data, userName) {
+export async function writeUserToDB(userName) {
   try {
-    await setDoc(doc(database, "users", data.user.uid), {
-      email: data.user.email,
+    await setDoc(doc(database, "users", auth.currentUser.uid), {
+      email: auth.currentUser.email,
       fullName: userName,
     });
   } catch (err) {
