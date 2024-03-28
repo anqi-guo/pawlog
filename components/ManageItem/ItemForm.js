@@ -87,7 +87,7 @@ export default function ItemForm ({item}) {
 
     let spendingItem = {
       category,
-      price,
+      price: parseFloat(price),
       date: inputDate,
     };
 
@@ -158,7 +158,7 @@ export default function ItemForm ({item}) {
       
     }, []);
 
-  return (
+    return (
     <View style={styles.container}>
       <View style={styles.pageItems}>
         <Text style={styles.secondary_title}>Category</Text>
@@ -185,7 +185,7 @@ export default function ItemForm ({item}) {
         <Text style={styles.secondary_title}>Spend(dollar)</Text>
         <TextInput
           style={styles.costAndDateBox}
-          onChangeText={text => setPrice (parseFloat(text))}
+          onChangeText={text => setPrice (text)}
           value={price.toString()}
           keyboardType="numeric"
           label="Spend(dollar)"
