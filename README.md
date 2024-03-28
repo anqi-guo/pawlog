@@ -74,10 +74,9 @@ The app includes a feature for notifications.
 
 ### Anqi Guo
 
-- Developed Walk, Walk Report, and My Walks pages
-- Integrated walk data with Firebase
-- Tested the walk tracking functionality on the iOS simulator.
-- Implemented charts for Spend Report
+- Developed Sign up, Log in, Walk Track, Walk Report, and Walk History pages
+- Integrated walk and user data with Firebase
+- Implemented charts for Walk and Spend Report
 
 ### Chaoyi Shi
 
@@ -93,8 +92,7 @@ The app includes a feature for notifications.
 
 - The Spend feature is working:
 
-1. On the home page, a button can lead to the MySpending page.
-2. On MySpending page, it displays spending record in past 7 days using pie chart.
+1. On the Home page, it displays spending record in past 7 days using pie chart.
 3. Press the bottom tab "Spend", user can go to Spend page.
 4. On Spend page, it displays spend record added by the user.
 5. Press a spending record, user can go to "Edit Item" page.
@@ -103,17 +101,14 @@ The app includes a feature for notifications.
 
 - Walking feature description
 
-1. Upon selecting the "Walk Report" button on the homepage, users are directed to a page featuring two bar charts illustrating their weekly walking distance and duration.
-2. Navigating to the "Walk" tab located at the bottom of the screen reveals a map interface alongside a "Go" button. Initiating the tracking process by tapping "Go" triggers the application to start recording the user's movement and time. As the user progresses, their route is dynamically displayed on the map. Once the walk is completed, tapping the "End" button stops the tracking process, and the walk's distance and duration are promptly displayed at the top of the screen.
+1. On the Home page, it displays walking record in past 7 days using bar chart.
+3. Navigating to the "Walk" tab located at the bottom of the screen reveals a map interface alongside a "Go" button. Initiating the tracking process by tapping "Go" triggers the application to start recording the user's movement and time. As the user progresses, their route is dynamically displayed on the map. Once the walk is completed, tapping the "End" button stops the tracking process, and the walk's distance and duration are promptly displayed at the top of the screen.
 3. Accessing the side menu, users can find an option labeled "My Walks." Selecting this option presents a list of all previously recorded walks. Tapping on a specific walk within the list provides users with detailed information about that particular walk.
 
 ## Todo
 
-1. Walk records need to be recorded correctly and need to be deleted.
-2. Work on Authentication and profile user input.
-3. Adjust Firebase so user can only read/write their own data.
-4. Work on Camera and photo page.
-5. Add Markers on the map.
-6. Work on Notification.
-7. Work on External API.
-8. Make Pressable components give visual feedback to the user on both iOS and Android platforms.
+1. Work on Camera and photo page.
+2. Add Markers on the map.
+3. Work on Notification.
+4. Work on External API.
+5. Make Pressable components give visual feedback to the user on both iOS and Android platforms.
