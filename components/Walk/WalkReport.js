@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { getWalkRecordsFromLastWeek } from "../../firebase-files/firebaseHelper";
 import { BarChartComponent } from "../ChartComponent";
 import { GlobalStyles } from "../../constants/styles";
+import { G } from "react-native-svg";
 
 export default function WalkReport() {
   const [distance, setDistance] = useState({
@@ -65,7 +66,7 @@ export default function WalkReport() {
             {
               backgroundColor: distanceVisible
                 ? "white"
-                : GlobalStyles.colors.primaryColor,
+                : GlobalStyles.colors.light_grey,
             },
             styles.walkButton,
           ]}
@@ -77,7 +78,7 @@ export default function WalkReport() {
           style={[
             {
               backgroundColor: distanceVisible
-                ? GlobalStyles.colors.primaryColor
+                ? GlobalStyles.colors.light_grey
                 : "white",
             },
             styles.walkButton,

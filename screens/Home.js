@@ -33,7 +33,7 @@ export default function Home() {
   }
 
   return (
-    <ScrollView>
+    <View style={styles.container}>
       {isFocused && (
       <View style={styles.summaryInfo}>
         <View style={{ flex: 1 }}>
@@ -56,7 +56,6 @@ export default function Home() {
           />
           <Text style={styles.iconLabel}>Parks</Text>
         </View>
-
         <View style={styles.iconWithLabel}>
           <IconButton
             icon="hospital-o"
@@ -66,7 +65,6 @@ export default function Home() {
           />
           <Text style={styles.iconLabel}>Vet</Text>
         </View>
-
         <View style={styles.iconWithLabel}>
           <IconButton
             icon="shopping-basket"
@@ -77,7 +75,7 @@ export default function Home() {
           <Text style={styles.iconLabel}>Groceries</Text>
         </View>
       </View>
-    </ScrollView>
+    </View>
   );
 }
 
