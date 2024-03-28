@@ -60,7 +60,7 @@ Store photos taken by the user and potentially with timestamps and GPS coordinat
 
 The app includes a feature for notifications.
 
-- Read: Reading notifications when they are displayed to the user. The creation, update, and deletion of notifications might be managed internally by the app's logic or through a third-party service, and might not directly interact with a Firestore collection in the same way other data does.
+- Read: Read notifications when they are displayed to the user. The creation, update, and deletion of notifications might be managed internally by the app's logic or through a third-party service. It might not directly interact with a Firestore collection like other data does.
 
 ## Screenshots
 
@@ -68,12 +68,13 @@ The app includes a feature for notifications.
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/0109a1df-ddcd-4703-a341-d5e462b152ff width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/4ab82fc0-5db7-430a-b928-ac22ab9ccb4f width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/28cd0c37-6f2b-4cb4-9c47-90a9aa22841f width="200"/>
-<img src=https://github.com/Lenore8963/pawlog/assets/121272886/d5f9cf09-3c8c-41f7-bf4e-b1f505b1837a width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/114ced7f-11ae-42d1-b73b-13e63ae12cb7 width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/f405474b-60c1-419f-9bdd-47a4e8b090a5 width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/81fed211-17e2-4a02-b192-485733a36e26 width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/9fb34477-c1fd-432d-9bf7-81fa67449c64 width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/41188871-d9ea-44da-aebb-4b600d00c64d width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/54f8c212-c73f-4fcc-8022-363f6724b708 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/c9efefd0-d0a1-401a-bf88-e07099e2a672 width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/77518269-237c-4be0-9c95-51f7bd1e6442 width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/f54cacbb-3b61-43d5-a6e9-ae7069faf0b7 width="200"/>
 
@@ -84,7 +85,7 @@ The app includes a feature for notifications.
 
 ### Chen Zhou
 
-- Determined overall structure of the App.
+- Determined the overall structure of the App.
 - Had components created to represent the functionality
 - Set up the three Navigators.
 - Made the Spend feature work with basic CRUD.
@@ -98,7 +99,7 @@ The app includes a feature for notifications.
 
 ### Chaoyi Shi
 
-- Completed Spend/AddItem/EditItem screens, making spend CRUD fuctions perfom as expected. 
+- Completed Spend/AddItem/EditItem screens, making spend CRUD functions perform as expected. 
 - Developed Spending Report feature that can show past 7 days spend data on Home & MySpend screens.
 - Connected "spendRecord" collection to Firebase, CRUD can function.
 - Added content to Home/Profile screens and fixed styles across screens.
@@ -107,23 +108,24 @@ The app includes a feature for notifications.
 
 - The Spend feature is working:
 
-1. On the Home page, it displays spending record in past 7 days using pie chart.
+1. On the Home page, it displays spending records in the past 7 days using a pie chart.
 3. Press the bottom tab "Spend", user can go to Spend page.
-4. On Spend page, it displays spend record added by the user.
-5. Press a spending record, user can go to "Edit Item" page.
-6. Press the "+" icon in the bottom, user can go to "Add Item" page.
-7. With firebase connected (collection: "spendRecord"), user can add, edit and delete spending record on spend screen .
+4. On the Spend page, it displays the spend record added by the user.
+5. Press a spending record, and the user can go to the "Edit Item" page.
+6. Press the "+" icon in the bottom of Spend screen, user can go to "Add Item" page.
+7. With Firebase connected (collection: "spendRecord"), user can add, edit and delete spending record on spend screen.
 
 - Walking feature description:
 
-1. On the Home page, it displays walking record in past 7 days using bar chart.
+1. On the Home page, it displays walking records in the past 7 days using a bar chart.
 3. Navigating to the "Walk" tab located at the bottom of the screen reveals a map interface alongside a "Go" button. Initiating the tracking process by tapping "Go" triggers the application to start recording the user's movement and time. As the user progresses, their route is dynamically displayed on the map. Once the walk is completed, tapping the "End" button stops the tracking process, and the walk's distance and duration are promptly displayed at the top of the screen.
 3. Accessing the side menu, users can find an option labeled "My Walks." Selecting this option presents a list of all previously recorded walks. Tapping on a specific walk within the list provides users with detailed information about that particular walk.
 
 ## Todo
 
-1. Work on Camera and photo page.
+1. Work on the camera feature and MyPhotos page.
 2. Add Markers on the map.
 3. Work on Notification.
-4. Work on External API.
-5. Make Pressable components give visual feedback to the user on both iOS and Android platforms.
+4. Complete all functions on the user screen.
+5. Work on External API.
+6. Make Pressable components give visual feedback to the user on both iOS and Android platforms.
