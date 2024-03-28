@@ -81,8 +81,6 @@ The app includes a feature for notifications.
 
 ## Contributing
 
-
-
 ### Chen Zhou
 
 - Determined the overall structure of the App.
@@ -106,7 +104,15 @@ The app includes a feature for notifications.
 
 ## Current State
 
-- The Spend feature is working:
+### Navigators:
+1. All navigatiors are functioning, leading user to desired pages (might have future changes)
+
+### The Login feature is working:
+1. A new user can create their profile by putting email address and create a password
+2. Existing user can directly "log in". 
+3. User data are connected to Firebase, under "users" collection.
+
+### The Spend feature is working:
 
 1. On the Home page, it displays spending records in the past 7 days using a pie chart.
 3. Press the bottom tab "Spend", user can go to Spend page.
@@ -115,7 +121,7 @@ The app includes a feature for notifications.
 6. Press the "+" icon in the bottom of Spend screen, user can go to "Add Item" page.
 7. With Firebase connected (collection: "spendRecord"), user can add, edit and delete spending record on spend screen.
 
-- Walking feature description:
+### Walking feature description:
 
 1. On the Home page, it displays walking records in the past 7 days using a bar chart.
 3. Navigating to the "Walk" tab located at the bottom of the screen reveals a map interface alongside a "Go" button. Initiating the tracking process by tapping "Go" triggers the application to start recording the user's movement and time. As the user progresses, their route is dynamically displayed on the map. Once the walk is completed, tapping the "End" button stops the tracking process, and the walk's distance and duration are promptly displayed at the top of the screen.
