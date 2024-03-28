@@ -78,7 +78,6 @@ The app includes a feature for notifications.
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/77518269-237c-4be0-9c95-51f7bd1e6442 width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/f54cacbb-3b61-43d5-a6e9-ae7069faf0b7 width="200"/>
 
-
 ## Contributing
 
 ### Chen Zhou
@@ -97,7 +96,7 @@ The app includes a feature for notifications.
 
 ### Chaoyi Shi
 
-- Completed Spend/AddItem/EditItem screens, making spend CRUD functions perform as expected. 
+- Completed Spend/AddItem/EditItem screens, making spend CRUD functions perform as expected.
 - Developed Spending Report feature that can show past 7 days spend data on Home & MySpend screens.
 - Connected "spendRecord" collection to Firebase, CRUD can function.
 - Added content to Home/Profile screens and fixed styles across screens.
@@ -105,33 +104,35 @@ The app includes a feature for notifications.
 ## Current State
 
 ### Navigators:
+
 1. All navigatiors are functioning, leading user to desired pages (might have future changes)
 
 ### The Login feature is working:
+
 1. A new user can create their profile by putting email address and create a password
-2. Existing user can directly "log in". 
+2. Existing user can directly "log in".
 3. User data are connected to Firebase, under "users" collection.
 
 ### The Spend feature is working:
 
 1. On the Home page, it displays spending records in the past 7 days using a pie chart.
-3. Press the bottom tab "Spend", user can go to Spend page.
-4. On the Spend page, it displays the spend record added by the user.
-5. Press a spending record, and the user can go to the "Edit Item" page.
-6. Press the "+" icon in the bottom of Spend screen, user can go to "Add Item" page.
-7. With Firebase connected (collection: "spendRecord"), user can add, edit and delete spending record on spend screen.
+2. Press the bottom tab "Spend", user can go to Spend page.
+3. On the Spend page, it displays the spend record added by the user.
+4. Press a spending record, and the user can go to the "Edit Item" page.
+5. Press the "+" icon in the bottom of Spend screen, user can go to "Add Item" page.
+6. With Firebase connected (collection: "spendRecord"), user can add, edit and delete spending record on spend screen.
 
 ### Walking feature description:
 
 1. On the Home page, it displays walking records in the past 7 days using a bar chart.
-3. Navigating to the "Walk" tab located at the bottom of the screen reveals a map interface alongside a "Go" button. Initiating the tracking process by tapping "Go" triggers the application to start recording the user's movement and time. As the user progresses, their route is dynamically displayed on the map. Once the walk is completed, tapping the "End" button stops the tracking process, and the walk's distance and duration are promptly displayed at the top of the screen.
+2. Navigating to the "Walk" tab located at the bottom of the screen reveals a map interface alongside a "Go" button. Initiating the tracking process by tapping "Go" triggers the application to start recording the user's movement and time. As the user progresses, their route is dynamically displayed on the map. Once the walk is completed, tapping the "End" button stops the tracking process, and the walk's distance and duration are promptly displayed at the top of the screen.
 3. Accessing the side menu, users can find an option labeled "My Walks." Selecting this option presents a list of all previously recorded walks. Tapping on a specific walk within the list provides users with detailed information about that particular walk.
 
 ## Todo
 
-1. Work on the camera feature and MyPhotos page.
-2. Add Markers on the map.
-3. Work on Notification.
-4. Complete all functions on the user screen.
-5. Work on External API.
-6. Make Pressable components give visual feedback to the user on both iOS and Android platforms.
+1. Finish Authentication and Map features.
+2. Connect user data with profile screen and finish CRUD.
+3. Work on the camera feature and MyPhotos page.
+4. Add Markers on the map.
+5. Work on Notification.
+6. Work on External API.
