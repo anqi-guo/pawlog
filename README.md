@@ -131,8 +131,22 @@ The app includes a feature for notifications.
 ## Todo
 
 1. Finish Authentication and Map features.
+
+- Make sure user user strong password.
+- User can only get their own data.
+- Apply interactive map.
+
 2. Connect user data with profile screen and finish CRUD.
+
+- User can see their Name and Email after login, and can edit and delete.
+
 3. Work on the camera feature and MyPhotos page.
+
 4. Add Markers on the map.
+
 5. Work on Notification.
+
 6. Work on External API.
+
+- Consider add total spend and walk data in home page, replace the location logos.
+- Consider add current weather in home page, and push notifications with weather info.
