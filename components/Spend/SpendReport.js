@@ -1,6 +1,6 @@
-import { StyleSheet, Text, View } from 'react-native'
-import React, { useState, useEffect } from 'react'
-import { PieChartComponent } from '../ChartComponent'
+import { StyleSheet, Text, View } from "react-native";
+import React, { useState, useEffect } from "react";
+import { PieChartComponent } from "../../util/charts";
 import { GlobalStyles } from "../../constants/styles";
 import { getSpendRecordsFromLastWeek } from "../../firebase-files/firebaseHelper";
 
@@ -20,7 +20,7 @@ export default function SpendReport() {
       setData(groupedData);
     };
     fetchRecords();
-  },[]);
+  }, []);
 
   function groupData(data) {
     const groupedData = {};
@@ -41,7 +41,6 @@ export default function SpendReport() {
     </View>
   );
 }
-
 
 const styles = StyleSheet.create({
   container: {

@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View, Pressable } from "react-native";
 import React, { useEffect, useState } from "react";
 import { getWalkRecordsFromLastWeek } from "../../firebase-files/firebaseHelper";
-import { BarChartComponent } from "../ChartComponent";
+import { BarChartComponent } from "../../util/charts";
 import { GlobalStyles } from "../../constants/styles";
 import { G } from "react-native-svg";
 

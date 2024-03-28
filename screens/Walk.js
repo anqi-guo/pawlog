@@ -5,8 +5,6 @@ import * as Location from "expo-location";
 import Monitor from "../components/Walk/Monitor";
 import { writeWalkRecord } from "../firebase-files/firebaseHelper";
 import * as turf from "@turf/turf";
-import { useFocusEffect, useIsFocused } from "@react-navigation/native";
-import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry";
 
 export default function Walk() {
   const [positions, setPositions] = useState([]);
@@ -16,8 +14,6 @@ export default function Walk() {
   const [duration, setDuration] = useState(null);
   const [distance, setDistance] = useState(null);
   const [showMonitor, setShowMonitor] = useState(false);
-  const isFocused = useIsFocused();
-  const [focused, setFocused] = useState(false);
 
   const mapRef = useRef(null);
 
@@ -89,7 +85,8 @@ export default function Walk() {
         duration: totalDuration,
       });
     } else {
-      setStartTime(new Date());
+      const today = new Date();
+      setStartTime(today);
       setPositions([]);
       handleCenterMap();
       setShowMonitor(false);

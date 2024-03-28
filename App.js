@@ -19,7 +19,6 @@ import React, { useCallback } from "react";
 import Start from "./screens/Start";
 import AddItem from "./screens/AddItem";
 import Home from "./screens/Home";
-import MySpending from "./screens/MySpending";
 import MyWalks from "./screens/MyWalks";
 import Walk from "./screens/Walk";
 import Spend from "./screens/Spend";
@@ -28,7 +27,6 @@ import MyProfile from "./screens/MyProfile";
 import MyPhotos from "./screens/MyPhotos";
 import EditItem from "./screens/EditItem";
 import WalkRecord from "./screens/WalkRecord";
-import WalkReport from "./components/Walk/WalkReport";
 import LogIn from "./screens/LogIn";
 import SignUp from "./screens/SignUp";
 import * as SplashScreen from "expo-splash-screen";
@@ -169,7 +167,6 @@ export default function App() {
               options={{ headerShown: false }} // Hide the header for the Main screen
             />
             <Stack.Screen name="MyWalks" component={MyWalks} />
-            <Stack.Screen name="MySpending" component={MySpending} />
             <Stack.Screen name="MyProfile" component={MyProfile} />
             <Stack.Screen name="MyPhotos" component={MyPhotos} />
             <Stack.Screen
@@ -193,7 +190,6 @@ export default function App() {
               }}
             />
             <Stack.Screen name="Walk Record" component={WalkRecord} />
-            <Stack.Screen name="Walk Report" component={WalkReport} />
           </Stack.Navigator>
         </NavigationContainer>
       </ItemsProvider>
