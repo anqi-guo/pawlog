@@ -110,13 +110,13 @@ function OverviewTabs() {
   );
 }
 
-// Later change to custom drawer icon without header text.
+// Drawer Navigator
 function DrawerNavigation() {
   return (
     <Drawer.Navigator
       drawerContent={(props) => <CustomDrawerContent {...props} />}
     >
-      <Drawer.Screen name="Overview" component={OverviewTabs} />
+      <Drawer.Screen name="PAWLOG" component={OverviewTabs} />
       {/* <Drawer.Screen name="My Profile" component={MyProfile} /> */}
       {/* <Drawer.Screen name="My Photos" component={MyPhotos} /> */}
       {/* <Drawer.Screen name="My Spending" component={MySpending} /> */}
