@@ -34,11 +34,11 @@ export default function Home() {
       {isFocused && (
       <View style={styles.summaryInfo}>
         <View style={{ flex: 1 }}>
-          <Text>Weekly Spend</Text>
+          <Text style={styles.titleItem}>Weekly Spend</Text>
           <SpendReport />
         </View>
         <View style={{ flex: 1 , marginTop:10}}>
-          <Text>Weekly Walk</Text>
+          <Text style={styles.titleItem}>Weekly Walk</Text>
           <WalkReport />
         </View>
       </View>
@@ -104,7 +104,8 @@ const styles = StyleSheet.create({
     color: GlobalStyles.colors.secondary,
     fontWeight: "bold",
   },
-  summaryText:{
-
-  }
+  titleItem:{
+    fontWeight: "bold",
+    fontSize:GlobalStyles.fontSizes.large,
+  },
 });
