@@ -3,10 +3,7 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import React, { useContext, useState, useEffect, useCallback } from "react";
 import { useNavigation, useFocusEffect, useIsFocused } from "@react-navigation/native";
 import { GlobalStyles } from "../constants/styles";
-import PressableButton from "../components/UI/PressableButton";
-import { ButtonStyles } from "../constants/buttonStyles";
 import IconButton from "../components/UI/IconButton";
-import { getFirestore, collection, getDocs } from "firebase/firestore";
 import WalkReport from "../components/Walk/WalkReport";
 import SpendReport from "../components/Spend/SpendReport";
 
