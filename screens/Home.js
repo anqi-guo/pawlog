@@ -88,6 +88,7 @@ const styles = StyleSheet.create({
   summaryInfo: {
     flex: 5,
     flexDirection: "column",
+    alignItems:'center',
     justifyContent: "space-evenly",
     marginLeft: 15,
     marginRight: 10,
@@ -106,4 +107,7 @@ const styles = StyleSheet.create({
     color: GlobalStyles.colors.secondary,
     fontWeight: "bold",
   },
+  summaryText:{
+
+  }
 });
