@@ -5,6 +5,8 @@ import * as Location from "expo-location";
 import Monitor from "../components/Walk/Monitor";
 import { writeWalkRecord } from "../firebase-files/firebaseHelper";
 import * as turf from "@turf/turf";
+import { useFocusEffect, useIsFocused } from "@react-navigation/native";
+import { get } from "react-native/Libraries/TurboModule/TurboModuleRegistry";
 
 export default function Walk() {
   const [positions, setPositions] = useState([]);
@@ -14,6 +16,8 @@ export default function Walk() {
   const [duration, setDuration] = useState(null);
   const [distance, setDistance] = useState(null);
   const [showMonitor, setShowMonitor] = useState(false);
+  const isFocused = useIsFocused();
+  const [focused, setFocused] = useState(false);
 
   const mapRef = useRef(null);
 
@@ -27,6 +31,7 @@ export default function Walk() {
       return () => clearInterval(interval);
     }
   }, [currentLocation, isTracking]);
+
 
   const getLocation = () => {
     Location.requestForegroundPermissionsAsync()
@@ -58,6 +63,7 @@ export default function Walk() {
                 return prevPositions;
               }
             });
+            handleCenterMap();
           }
         }
       })
@@ -75,6 +81,7 @@ export default function Walk() {
       setDistance(totalDistance);
 
       setShowMonitor(true);
+      handleCenterMap();
       writeWalkRecord({
         startTime,
         positions,
@@ -123,6 +130,7 @@ export default function Walk() {
     }
   };
 
+
   if (!currentLocation) {
     return (
       <View>
@@ -143,13 +151,13 @@ export default function Walk() {
         }}
         showsUserLocation={true}
         followsUserLocation={true}
-        // provider="google"
+        provider="google"
       >
         <Polyline
           coordinates={positions}
           strokeWidth={3}
           strokeColor="blue"
-          lineDashPattern={[1, 5]}
+          lineDashPattern={[1, 0]}
         />
       </MapView>
       <TouchableOpacity style={styles.button} onPress={handleToggleTracking}>

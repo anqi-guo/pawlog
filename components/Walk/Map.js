@@ -47,12 +47,13 @@ export default function Map({ params }) {
       <MapView
         style={styles.map}
         region={region}
+        provider="google"
       >
         <Polyline
           coordinates={positions}
           strokeWidth={3}
           strokeColor="blue"
-          lineDashPattern={[1, 5]}
+          lineDashPattern={[1, 0]}
         />
       </MapView>
       <View style={styles.monitorContainer}>
@@ -60,7 +61,7 @@ export default function Map({ params }) {
           startTime={startTime}
           duration={duration}
           positions={positions}
-          distanceFromDB={distance}
+          distance={distance}
         />
       </View>
     </View>
