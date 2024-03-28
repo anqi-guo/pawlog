@@ -13,7 +13,7 @@ const db = getFirestore();
 const spendRecordCollectionRef = collection(db, "spendRecord");
 
 export default function MySpending({ route }) {
-  console.log("spending record = ", route.params);
+  // console.log("spending record = ", route.params);
 
   //return data in pie chart
   return (

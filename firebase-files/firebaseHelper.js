@@ -23,7 +23,7 @@ export async function writeToDB(collectionName, data) {
         collection(database, "users", auth.currentUser.uid, collectionName),
         data
       );
-      console.log(`writing to ${collectionName}: ${docRef.id}`);
+      // console.log(`writing to ${collectionName}: ${docRef.id}`);
     } else {
       const docRef = await setDoc(
         doc(database, "users", auth.currentUser.uid),
@@ -32,7 +32,7 @@ export async function writeToDB(collectionName, data) {
           fullName: data.fullName,
         }
       );
-      console.log(`writing to users: ${docRef.id}`);
+      // console.log(`writing to users: ${docRef.id}`);
     }
   } catch (err) {
     console.log(err);
@@ -64,7 +64,7 @@ export async function readFromDB(
     let queryRef;
     let docSnap;
     if (documentId) {
-      console.log(`reading ${collectionName}: ${documentId}`);
+      // console.log(`reading ${collectionName}: ${documentId}`);
       queryRef = doc(subcollectionRef, documentId);
       docSnap = await getDoc(queryRef);
       return docSnap.data();
@@ -78,7 +78,7 @@ export async function readFromDB(
         }));
         return records;
       } else {
-        console.log("No such document");
+        // console.log("No such document");
         return [];
       }
     }

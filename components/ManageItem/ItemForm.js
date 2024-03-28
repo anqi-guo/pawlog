@@ -39,7 +39,7 @@ export default function ItemForm ({item}) {
   ]);
 
   useEffect (() => {
-    console.log('item666 = ', item);
+    // console.log('item666 = ', item);
     if (item) {
       setCategory (item.category);
       setPrice (item.price);

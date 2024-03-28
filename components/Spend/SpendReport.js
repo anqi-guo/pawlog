@@ -34,7 +34,7 @@ export default function SpendReport() {
 
     return groupedData;
   }
-  console.log("spend report:",data)
+  // console.log("spend report:",data)
   return (
     <View style={styles.container}>
       <PieChartComponent data={data} />
