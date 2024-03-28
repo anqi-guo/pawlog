@@ -40,7 +40,7 @@ export default function Home() {
           <Text>Weekly Spend</Text>
           <SpendReport />
         </View>
-        <View style={{ flex: 1 }}>
+        <View style={{ flex: 1 , marginTop:10}}>
           <Text>Weekly Walk</Text>
           <WalkReport />
         </View>
@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
   iconContainer: {
     flexDirection: "row",
     justifyContent: "space-around",
-    marginBottom: 30,
+    marginVertical: 20,
   },
   iconWithLabel: {
     flexDirection: "column",

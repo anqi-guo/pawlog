@@ -50,7 +50,6 @@ export function PieChartComponent(data) {
       amount: cost,
       color: colors[index % colors.length]
     }));
-    console.log("convertedData", convertedData);
 
   return (
     <View>

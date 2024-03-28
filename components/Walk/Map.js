@@ -1,7 +1,6 @@
 import { StyleSheet, View } from "react-native";
-import React from "react";
+import React, { useState, useEffect } from "react";
 import MapView, { Marker, Polyline } from "react-native-maps";
-import * as Location from "expo-location";
 import Monitor from "./Monitor";
 
 export default function Map({ params }) {
@@ -12,16 +11,42 @@ export default function Map({ params }) {
     distance,
   } = params;
 
+  const [region, setRegion] = useState({});
+
+  useEffect(() => {
+    MapComponent();
+  }, []);
+
+  const MapComponent = () => {
+    // Calculate bounding box
+    const minLat = Math.min(...positions.map(coord => coord.latitude));
+    const maxLat = Math.max(...positions.map(coord => coord.latitude));
+    const minLng = Math.min(...positions.map(coord => coord.longitude));
+    const maxLng = Math.max(...positions.map(coord => coord.longitude));
+  
+    // Calculate center
+    const centerLat = (minLat + maxLat) / 2;
+    const centerLng = (minLng + maxLng) / 2;
+  
+    // Calculate deltas
+    const deltaLat = maxLat - minLat;
+    const deltaLng = maxLng - minLng;
+  
+    // Set map region
+    const region = {
+      latitude: centerLat,
+      longitude: centerLng,
+      latitudeDelta: deltaLat * 1.5, 
+      longitudeDelta: deltaLng * 1.5,
+    };
+    setRegion(region);
+  }
+
   return (
     <View style={styles.container}>
       <MapView
         style={styles.map}
-        initialRegion={{
-          latitude: positions[0].latitude,
-          longitude: positions[0].longitude,
-          latitudeDelta: 0.005,
-          longitudeDelta: 0.005,
-        }}
+        region={region}
       >
         <Polyline
           coordinates={positions}

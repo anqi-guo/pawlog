@@ -10,8 +10,8 @@ import {useEffect} from 'react';
 import {FontAwesome} from '@expo/vector-icons';
 import {
   writeSpendRecord,
-  updateSpendRecord,
-  deleteSpendRecord,
+  updateSpendRecordToDB,
+  deleteSpendRecordToDB,
 } from '../../firebase-files/firebaseHelper';
 
 export default function ItemForm ({item}) {
@@ -104,7 +104,7 @@ export default function ItemForm ({item}) {
           {
             text: 'Yes',
             onPress: () => {
-              updateSpendRecord (item.id, spendingItem);
+              updateSpendRecordToDB (item.id, spendingItem);
               navigation.goBack ();
             },
           },
@@ -128,7 +128,7 @@ export default function ItemForm ({item}) {
         {
           text: 'Yes',
           onPress: () => {
-            deleteSpendRecord (item.id);
+            deleteSpendRecordToDB (item.id);
             navigation.goBack ();
           },
         },

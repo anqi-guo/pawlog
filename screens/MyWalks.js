@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, FlatList, TouchableOpacity } from "react-native";
 import React, { useEffect, useState } from "react";
-import { readAllWalkRecordsFromDB } from "../firebase-files/firebaseHelper";
+import { getAllWalkRecords } from "../firebase-files/firebaseHelper";
 import { useNavigation } from "@react-navigation/native";
 
 export default function MyWalks() {
@@ -9,7 +9,7 @@ export default function MyWalks() {
 
   useEffect(() => {
     const fetchWalkRecords = async () => {
-      const walks = await readAllWalkRecordsFromDB();
+      const walks = await getAllWalkRecords();
       const formattedWalks = walks.map(walk => ({
         id: walk.id,
         duration: walk.duration,

@@ -9,6 +9,7 @@ import {
   getDocs,
   query,
   where,
+  orderBy,
 } from "firebase/firestore";
 import { database, auth } from "./firebaseSetup";
 import { err } from "react-native-svg";
@@ -55,7 +56,6 @@ export async function readFromDB(
   collectionName,
   documentId,
   queryConditions = null,
-  fetchAll = false
 ) {
   try {
     const parentDocRef = doc(database, "users", auth.currentUser.uid);
@@ -69,15 +69,7 @@ export async function readFromDB(
       docSnap = await getDoc(queryRef);
       return docSnap.data();
     } else {
-      if (fetchAll) {
-        console.log(`reading all ${collectionName}`);
-        queryRef = subcollectionRef;
-      } else if (queryConditions) {
-        console.log(`reading ${collectionName} with conditions`);
-        queryRef = query(subcollectionRef, ...queryConditions);
-      } else {
-        throw new Error("Invaid parameters");
-      }
+      queryRef = query(subcollectionRef, ...queryConditions);
       docSnap = await getDocs(queryRef);
       if (!docSnap.empty) {
         const records = docSnap.docs.map((doc) => ({
@@ -117,11 +109,13 @@ export async function getSpendRecordsFromLastWeek() {
 }
 
 export async function getAllWalkRecords() {
-  return await readFromDB("walkRecord", null, null, true);
+  return await readFromDB("walkRecord", null,
+    [orderBy("startTime", "desc")]);
 }
 
 export async function getAllSpendRecords() {
-  return await readFromDB("spendRecord", null, null, true);
+  return await readFromDB("spendRecord", null, 
+    [orderBy("date", "desc")]);
 }
 
 // Update

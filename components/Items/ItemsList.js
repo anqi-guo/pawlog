@@ -15,9 +15,9 @@ export default function ItemList() {
   const [focused, setFocused] = useState(false);
   const isFocused = useIsFocused();
 
-  // useEffect(() => {
-  //   fetchSpendRecords();
-  // }, []);
+  useEffect(() => {
+    fetchSpendRecords();
+  }, []);
 
   useFocusEffect(() => {
     if (!isFocused) {
