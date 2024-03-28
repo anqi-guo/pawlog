@@ -132,7 +132,7 @@ The app includes a feature for notifications.
 
 1. Finish Authentication and Map features.
 
-- Make sure user user strong password.
+- Make sure user use strong password.
 - User can only get their own data.
 - Apply interactive map.
 
