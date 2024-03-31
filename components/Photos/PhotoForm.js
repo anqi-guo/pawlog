@@ -26,7 +26,7 @@ export default function PhotoForm({ onCreatePlace }) {
     <View style={styles.form}>
       <ImagePicker onTakeImage={takeImageHandler} />
       <LocationPicker onPickLocation={pickLocationHandler} />
-      <Button onPress={savePlaceHandler}>Add Place</Button>
+      <Button onPress={savePhotoHandler}>Add Photo</Button>
     </View>
   );
 }

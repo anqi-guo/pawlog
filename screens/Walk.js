@@ -5,6 +5,7 @@ import * as Location from "expo-location";
 import Monitor from "../components/Walk/Monitor";
 import { writeWalkRecord } from "../firebase-files/firebaseHelper";
 import * as turf from "@turf/turf";
+import PhotoForm from "../components/Photos/PhotoForm";
 
 export default function Walk() {
   const [positions, setPositions] = useState([]);
@@ -27,7 +28,6 @@ export default function Walk() {
       return () => clearInterval(interval);
     }
   }, [currentLocation, isTracking]);
-
 
   const getLocation = () => {
     Location.requestForegroundPermissionsAsync()
@@ -127,7 +127,6 @@ export default function Walk() {
     }
   };
 
-
   if (!currentLocation) {
     return (
       <View>
@@ -165,6 +164,7 @@ export default function Walk() {
           <Monitor duration={duration} distance={distance} />
         </View>
       )}
+      <PhotoForm />
     </View>
   );
 }

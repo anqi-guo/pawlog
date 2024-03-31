@@ -6,7 +6,6 @@ import {
 } from "expo-image-picker";
 import { useState } from "react";
 
-import { Colors } from "../../constants/colors";
 import OutlinedButton from "../UI/OutlinedButton";
 
 function ImagePicker({ onTakeImage }) {
@@ -42,8 +41,7 @@ function ImagePicker({ onTakeImage }) {
 
     const image = await launchCameraAsync({
       allowsEditing: true,
-      aspect: [16, 9],
-      quality: 0.5,
+      quality: 0.5, //preventing image to be too large
     });
 
     setPickedImage(image.uri);
@@ -75,7 +73,7 @@ const styles = StyleSheet.create({
     marginVertical: 8,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: Colors.primary100,
+    backgroundColor: "#f0f0f0",
     borderRadius: 4,
     overflow: "hidden",
   },

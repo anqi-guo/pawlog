@@ -1,20 +1,13 @@
 import { Pressable, StyleSheet, Text } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
-import { Colors } from "../../constants/colors";
-
 function OutlinedButton({ onPress, icon, children }) {
   return (
     <Pressable
       style={({ pressed }) => [styles.button, pressed && styles.pressed]}
       onPress={onPress}
     >
-      <Ionicons
-        style={styles.icon}
-        name={icon}
-        size={18}
-        color={Colors.primary500}
-      />
+      <Ionicons style={styles.icon} name={icon} size={18} color={"#333"} />
       <Text style={styles.text}>{children}</Text>
     </Pressable>
   );
@@ -31,7 +24,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     borderWidth: 1,
-    borderColor: Colors.primary500,
+    borderColor: "#ccc",
   },
   pressed: {
     opacity: 0.7,
@@ -40,6 +33,6 @@ const styles = StyleSheet.create({
     marginRight: 6,
   },
   text: {
-    color: Colors.primary500,
+    color: "#333",
   },
 });

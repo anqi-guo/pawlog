@@ -11,7 +11,6 @@ import {
   useIsFocused,
 } from "@react-navigation/native";
 
-import { Colors } from "../../constants/colors";
 import OutlinedButton from "../UI/OutlinedButton";
 import { getAddress, getMapPreview } from "../../util/location";
 
@@ -124,7 +123,7 @@ const styles = StyleSheet.create({
     marginVertical: 8,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: Colors.primary100,
+    backgroundColor: "#f0f0f0",
     borderRadius: 4,
     overflow: "hidden",
   },
