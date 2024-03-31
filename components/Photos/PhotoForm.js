@@ -18,7 +18,7 @@ export default function PhotoForm({ onCreatePlace }) {
   }, []);
 
   function savePhotoHandler() {
-    const placeData = new Photo(enteredTitle, selectedImage, pickedLocation);
+    const placeData = new Photo(selectedImage, pickedLocation);
     onCreatePlace(placeData);
   }
 
