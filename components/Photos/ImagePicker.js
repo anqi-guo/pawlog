@@ -44,20 +44,36 @@ function ImagePicker({ onTakeImage }) {
       allowsEditing: true,
       quality: 0.5, //preventing image to be too large
     });
+    console.log(image);
 
-    setPickedImage(image.uri);
-    onTakeImage(image.uri);
+    if (!image.cancelled && image.assets && image.assets.length > 0) {
+      const uri = image.assets[0].uri;
+      setPickedImage(uri);
+      onTakeImage(uri);
+      // Note: Logging pickedImage here will still show the previous state.
+    }
   }
 
-  let imagePreview = <Text>No image taken yet.</Text>;
+  //   let imagePreview = <Text>No image taken yet.</Text>;
 
-  if (pickedImage) {
-    imagePreview = <Image style={styles.image} source={{ uri: pickedImage }} />;
-  }
+  //   if (pickedImage) {
+  //     imagePreview = <Image style={styles.image} source={{ uri: pickedImage }} />;
+  //   }
 
   return (
     <View>
-      <View style={styles.imagePreview}>{imagePreview}</View>
+      <View style={styles.imagePreview}>
+        {pickedImage ? (
+          <Image
+            style={styles.image}
+            source={{
+              uri: pickedImage,
+            }}
+          />
+        ) : (
+          <Text>No image.</Text>
+        )}
+      </View>
       <OutlinedButton icon="camera" onPress={takeImageHandler}>
         Take Image
       </OutlinedButton>
