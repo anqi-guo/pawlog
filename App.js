@@ -28,7 +28,6 @@ import SignUp from "./screens/SignUp";
 import PhotoForm from "./screens/PhotoForm";
 import * as SplashScreen from "expo-splash-screen";
 import { useFonts } from "expo-font";
-import ItemsProvider from "./store/items-contex";
 
 const Stack = createNativeStackNavigator();
 const BottomTabs = createBottomTabNavigator();
@@ -140,57 +139,55 @@ export default function App() {
   return (
     <View style={styles.container} onLayout={onLayoutRootView}>
       <StatusBar style="auto" />
-      <ItemsProvider>
-        <NavigationContainer>
-          <Stack.Navigator>
-            <Stack.Screen
-              name="Start"
-              component={Start}
-              options={{ headerShown: false }}
-            />
-            <Stack.Screen
-              name="SignUp"
-              component={SignUp}
-              options={{ headerShown: false }}
-            />
-            <Stack.Screen
-              name="LogIn"
-              component={LogIn}
-              options={{ headerShown: false }}
-            />
-            <Stack.Screen
-              name="Back"
-              component={DrawerNavigation}
-              options={{ headerShown: false }} // Hide the header for the Main screen
-            />
-            <Stack.Screen name="MyWalks" component={MyWalks} />
-            <Stack.Screen name="MyProfile" component={MyProfile} />
-            <Stack.Screen name="MyPhotos" component={MyPhotos} />
-            <Stack.Screen name="PhotoForm" component={PhotoForm} />
-            <Stack.Screen
-              name="AddItem"
-              component={AddItem}
-              options={{
-                // presentation: "modal"
-                title: "Add Item",
-              }}
-            />
-            <Stack.Screen
-              name="EditItem"
-              component={EditItem}
-              options={{
-                // headerShown: true,
-                title: "Edit Item",
-                headerStyle: {
-                  //backgroundColor: colors.secondary,
-                },
-                // headerTintColor: colors.white,
-              }}
-            />
-            <Stack.Screen name="Walk Record" component={WalkRecord} />
-          </Stack.Navigator>
-        </NavigationContainer>
-      </ItemsProvider>
+      <NavigationContainer>
+        <Stack.Navigator>
+          <Stack.Screen
+            name="Start"
+            component={Start}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="SignUp"
+            component={SignUp}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="LogIn"
+            component={LogIn}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="Back"
+            component={DrawerNavigation}
+            options={{ headerShown: false }} // Hide the header for the Main screen
+          />
+          <Stack.Screen name="MyWalks" component={MyWalks} />
+          <Stack.Screen name="MyProfile" component={MyProfile} />
+          <Stack.Screen name="MyPhotos" component={MyPhotos} />
+          <Stack.Screen name="PhotoForm" component={PhotoForm} />
+          <Stack.Screen
+            name="AddItem"
+            component={AddItem}
+            options={{
+              // presentation: "modal"
+              title: "Add Item",
+            }}
+          />
+          <Stack.Screen
+            name="EditItem"
+            component={EditItem}
+            options={{
+              // headerShown: true,
+              title: "Edit Item",
+              headerStyle: {
+                //backgroundColor: colors.secondary,
+              },
+              // headerTintColor: colors.white,
+            }}
+          />
+          <Stack.Screen name="Walk Record" component={WalkRecord} />
+        </Stack.Navigator>
+      </NavigationContainer>
     </View>
   );
 }
