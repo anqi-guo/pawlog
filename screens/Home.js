@@ -1,7 +1,11 @@
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 //import moment from "moment";
 import React, { useContext, useState, useEffect, useCallback } from "react";
-import { useNavigation, useFocusEffect, useIsFocused } from "@react-navigation/native";
+import {
+  useNavigation,
+  useFocusEffect,
+  useIsFocused,
+} from "@react-navigation/native";
 import { GlobalStyles } from "../constants/styles";
 import IconButton from "../components/UI/IconButton";
 import WalkReport from "../components/Walk/WalkReport";
@@ -32,16 +36,16 @@ export default function Home() {
   return (
     <View style={styles.container}>
       {isFocused && (
-      <View style={styles.summaryInfo}>
-        <View style={{ flex: 1 }}>
-          <Text style={styles.titleItem}>Weekly Spend</Text>
-          <SpendReport />
+        <View style={styles.summaryInfo}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.titleItem}>Weekly Spend</Text>
+            <SpendReport />
+          </View>
+          <View style={{ flex: 1, marginTop: 10 }}>
+            <Text style={styles.titleItem}>Weekly Walk</Text>
+            <WalkReport />
+          </View>
         </View>
-        <View style={{ flex: 1 , marginTop:10}}>
-          <Text style={styles.titleItem}>Weekly Walk</Text>
-          <WalkReport />
-        </View>
-      </View>
       )}
       <View style={styles.iconContainer}>
         <View style={styles.iconWithLabel}>
@@ -85,7 +89,7 @@ const styles = StyleSheet.create({
   summaryInfo: {
     flex: 5,
     flexDirection: "column",
-    alignItems:'center',
+    alignItems: "center",
     justifyContent: "space-evenly",
     marginLeft: 15,
     marginRight: 10,
@@ -104,8 +108,8 @@ const styles = StyleSheet.create({
     color: GlobalStyles.colors.secondary,
     fontWeight: "bold",
   },
-  titleItem:{
+  titleItem: {
     fontWeight: "bold",
-    fontSize:GlobalStyles.fontSizes.large,
+    fontSize: GlobalStyles.fontSizes.large,
   },
 });

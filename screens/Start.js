@@ -1,14 +1,12 @@
 import { StyleSheet, Text, View, Image, TouchableOpacity } from "react-native";
-import React, { useCallback, useState, useEffect } from "react";
 import { GlobalStyles } from "../constants/styles";
 import { useNavigation } from "@react-navigation/native";
-import { useFonts } from 'expo-font';
-
+import { useFonts } from "expo-font";
 
 export default function Start() {
   const navigation = useNavigation();
   const [fontsLoaded] = useFonts({
-    'mallkis': require('../assets/fonts/MallkisDemoRegular-7BDLE.ttf'), // Load the font file
+    mallkis: require("../assets/fonts/MallkisDemoRegular-7BDLE.ttf"), // Load the font file
   });
 
   if (!fontsLoaded) {
@@ -18,7 +16,7 @@ export default function Start() {
   return (
     <View style={styles.container}>
       <Image
-        source={require('../assets/logo.png')} // Local image
+        source={require("../assets/logo.png")} // Local image
         // source={{ uri: 'https://example.com/path/to/image.jpg' }} // Network image
         style={styles.image}
       />
@@ -35,7 +33,6 @@ export default function Start() {
       >
         <Text style={styles.buttonText}>Log In</Text>
       </TouchableOpacity>
-      
     </View>
   );
 }

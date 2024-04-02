@@ -1,15 +1,14 @@
-import {StyleSheet, Text, View} from 'react-native';
-import {useNavigation} from '@react-navigation/native';
-import ItemList from '../components/Items/ItemsList';
-import IconButton from '../components/UI/IconButton';
-import {GlobalStyles} from '../constants/styles';
+import { StyleSheet, View } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+import ItemList from "../components/Items/ItemsList";
+import IconButton from "../components/UI/IconButton";
+import { GlobalStyles } from "../constants/styles";
 
+export default function Spend() {
+  const navigation = useNavigation();
 
-export default function Spend () {
-  const navigation = useNavigation ();
-
-  function pressHandler () {
-    navigation.navigate ('AddItem');
+  function pressHandler() {
+    navigation.navigate("AddItem");
   }
 
   return (
@@ -21,20 +20,21 @@ export default function Spend () {
 
       <View style={styles.buttonContainer}>
         <IconButton
-        icon="plus-circle" size={60} color="#81b8a8" onPress={pressHandler}
+          icon="plus-circle"
+          size={60}
+          color="#81b8a8"
+          onPress={pressHandler}
         />
-
       </View>
-
     </View>
   );
 }
 
-const styles = StyleSheet.create ({
+const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: GlobalStyles.colors.white,
-    justifyContent: 'space-between',
+    justifyContent: "space-between",
   },
   spendItems: {
     flex: 7,
@@ -43,8 +43,8 @@ const styles = StyleSheet.create ({
   },
   buttonContainer: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     marginBottom: 50,
   },
 });

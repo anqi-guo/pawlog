@@ -6,7 +6,6 @@ import Monitor from "../components/Walk/Monitor";
 import { writeWalkRecord } from "../firebase-files/firebaseHelper";
 import * as turf from "@turf/turf";
 import { useNavigation } from "@react-navigation/native";
-import PhotoForm from "./PhotoForm";
 import {
   launchCameraAsync,
   useCameraPermissions,
@@ -25,6 +24,7 @@ export default function Walk() {
   const [cameraPermissionInformation, requestPermission] =
     useCameraPermissions();
 
+  // Function to open the camera
   const openCamera = async () => {
     const permissionResponse = await requestPermission();
     if (permissionResponse.status !== PermissionStatus.GRANTED) {
@@ -61,6 +61,7 @@ export default function Walk() {
     }
   }, [currentLocation, isTracking]);
 
+  // Function to get the current location
   const getLocation = () => {
     Location.requestForegroundPermissionsAsync()
       .then(({ status }) => {

@@ -2,11 +2,13 @@ import { StyleSheet, Text, View, FlatList, Alert } from "react-native";
 import React, { useEffect, useState } from "react";
 import { GlobalStyles } from "../../constants/styles";
 import SpendLabel from "../../components/Reuseable/SpendLabel";
-import { collection, onSnapshot } from "firebase/firestore";
-import { database } from "../../firebase-files/firebaseSetup";
 import PressableButton from "../UI/PressableButton";
 import { getAllSpendRecords } from "../../firebase-files/firebaseHelper";
-import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native';
+import {
+  useFocusEffect,
+  useIsFocused,
+  useNavigation,
+} from "@react-navigation/native";
 
 //Component for detailed info about an activity on "All Activities" and "Sepcial Activities" screen
 export default function ItemList() {
@@ -28,11 +30,11 @@ export default function ItemList() {
 
   const fetchSpendRecords = async () => {
     const spends = await getAllSpendRecords();
-    const formattedSpends = spends.map(spend => ({
+    const formattedSpends = spends.map((spend) => ({
       id: spend.id,
       category: spend.category,
       date: spend.date.toDate().toDateString(),
-      price: spend.price
+      price: spend.price,
     }));
     setSpendRecord(formattedSpends);
   };
