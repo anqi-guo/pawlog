@@ -5,9 +5,16 @@ import * as Location from "expo-location";
 import Monitor from "../components/Walk/Monitor";
 import { writeWalkRecord } from "../firebase-files/firebaseHelper";
 import * as turf from "@turf/turf";
-import PhotoForm from "../components/Photos/PhotoForm";
+import { useNavigation } from "@react-navigation/native";
+import PhotoForm from "./PhotoForm";
+import {
+  launchCameraAsync,
+  useCameraPermissions,
+  PermissionStatus,
+} from "expo-image-picker";
 
 export default function Walk() {
+  const navigation = useNavigation();
   const [positions, setPositions] = useState([]);
   const [currentLocation, setCurrentLocation] = useState(null);
   const [isTracking, setIsTracking] = useState(false);
@@ -15,6 +22,31 @@ export default function Walk() {
   const [duration, setDuration] = useState(null);
   const [distance, setDistance] = useState(null);
   const [showMonitor, setShowMonitor] = useState(false);
+  const [cameraPermissionInformation, requestPermission] =
+    useCameraPermissions();
+
+  const openCamera = async () => {
+    const permissionResponse = await requestPermission();
+    if (permissionResponse.status !== PermissionStatus.GRANTED) {
+      Alert.alert(
+        "Insufficient Permissions!",
+        "You need to grant camera permissions to use this app."
+      );
+      return;
+    }
+
+    const image = await launchCameraAsync({
+      allowsEditing: true,
+      quality: 0.5,
+    });
+
+    if (!image.cancelled) {
+      navigation.navigate("PhotoForm", {
+        imageUri: image.assets[0].uri,
+        location: currentLocation,
+      });
+    }
+  };
 
   const mapRef = useRef(null);
 
@@ -164,7 +196,9 @@ export default function Walk() {
           <Monitor duration={duration} distance={distance} />
         </View>
       )}
-      <PhotoForm />
+      <TouchableOpacity style={styles.cameraButton} onPress={openCamera}>
+        <Text style={styles.buttonText}>📷</Text>
+      </TouchableOpacity>
     </View>
   );
 }

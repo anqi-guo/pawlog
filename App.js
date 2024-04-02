@@ -29,6 +29,7 @@ import EditItem from "./screens/EditItem";
 import WalkRecord from "./screens/WalkRecord";
 import LogIn from "./screens/LogIn";
 import SignUp from "./screens/SignUp";
+import PhotoForm from "./screens/PhotoForm";
 import * as SplashScreen from "expo-splash-screen";
 import { useFonts } from "expo-font";
 import ItemsProvider from "./store/items-contex";
@@ -169,6 +170,7 @@ export default function App() {
             <Stack.Screen name="MyWalks" component={MyWalks} />
             <Stack.Screen name="MyProfile" component={MyProfile} />
             <Stack.Screen name="MyPhotos" component={MyPhotos} />
+            <Stack.Screen name="PhotoForm" component={PhotoForm} />
             <Stack.Screen
               name="AddItem"
               component={AddItem}
