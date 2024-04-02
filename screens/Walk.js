@@ -196,7 +196,7 @@ export default function Walk() {
           <Monitor duration={duration} distance={distance} />
         </View>
       )}
-      <TouchableOpacity style={styles.cameraButton} onPress={openCamera}>
+      <TouchableOpacity style={styles.button} onPress={openCamera}>
         <Text style={styles.buttonText}>📷</Text>
       </TouchableOpacity>
     </View>

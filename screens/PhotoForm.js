@@ -1,50 +1,41 @@
-import { useCallback, useState } from "react";
-import {
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-  Image,
-} from "react-native";
-import { Photo } from "../components/Photos/Photo";
-import Button from "../components/UI/Button";
-import ImagePicker from "../components/Photos/ImagePicker";
+import { StyleSheet, Text, View, Image, TouchableOpacity } from "react-native";
+import { savePhoto } from "../firebase-files/photoService";
+import { useNavigation } from "@react-navigation/native";
 
 export default function PhotoForm({ route }) {
+  const navigation = useNavigation();
   const { imageUri, location } = route.params;
-  const [selectedImage, setSelectedImage] = useState();
-  //   const [pickedLocation, setPickedLocation] = useState();
   console.log(imageUri);
-  function takeImageHandler(imageUri) {
-    setSelectedImage(imageUri);
-  }
 
-  //   const pickLocationHandler = useCallback((location) => {
-  //     setPickedLocation(location);
-  //   }, []);
-
-  function savePhotoHandler() {
-    console.log("Save photo");
-  }
+  const handleSave = async () => {
+    try {
+      await savePhoto(imageUri, location);
+      navigation.navigate("Walk");
+    } catch (error) {
+      console.error("Error saving photo: ", error);
+    }
+  };
 
   return (
-    <View style={styles.form}>
+    <View style={styles.container}>
       <View style={styles.imagePreview}>
         {imageUri && <Image style={styles.image} source={{ uri: imageUri }} />}
       </View>
       <Text>
         Latitude: {location?.latitude}, Longitude: {location?.longitude}
       </Text>
-      <Button onPress={savePhotoHandler}>Add Photo</Button>
+      <TouchableOpacity onPress={handleSave} style={styles.button}>
+        <Text style={styles.buttonText}>Save Photo</Text>
+      </TouchableOpacity>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  form: {
+  container: {
     flex: 1,
-    padding: 24,
+    alignItems: "center",
+    justifyContent: "center",
   },
   imagePreview: {
     width: "100%",

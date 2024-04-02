@@ -1,20 +1,46 @@
-import { StyleSheet, Text, View } from "react-native";
-import React from "react";
-import { GlobalStyles } from "../constants/styles";
-import PhotosList from "../components/Photos/PhotosList";
+import React, { useEffect, useState } from "react";
+import { View, Text, Image, ScrollView, StyleSheet } from "react-native";
+import { getPhotos } from "../firebase-files/photoService";
 
-export default function MyPhotos() {
+const MyPhotos = () => {
+  const [photos, setPhotos] = useState([]);
+
+  useEffect(() => {
+    const fetchPhotos = async () => {
+      const fetchedPhotos = await getPhotos();
+      setPhotos(fetchedPhotos);
+    };
+
+    fetchPhotos();
+  }, []);
+
   return (
-    <View style={styles.container}>
-      <PhotosList />
-    </View>
+    <ScrollView contentContainerStyle={styles.container}>
+      {photos.map((photo) => (
+        <View key={photo.id} style={styles.photoContainer}>
+          <Image source={{ uri: photo.imageUrl }} style={styles.image} />
+          <Text>
+            Latitude: {photo.location.latitude}, Longitude:{" "}
+            {photo.location.longitude}
+          </Text>
+        </View>
+      ))}
+    </ScrollView>
   );
-}
+};
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
-    backgroundColor: GlobalStyles.colors.white,
-    justifyContent: "center",
+    padding: 10,
+    alignItems: "center",
+  },
+  photoContainer: {
+    marginBottom: 20,
+  },
+  image: {
+    width: 200,
+    height: 200,
   },
 });
+
+export default MyPhotos;
