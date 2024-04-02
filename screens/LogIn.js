@@ -1,76 +1,88 @@
-import { KeyboardAvoidingView, Platform, StyleSheet, Text, View, Image, TextInput } from 'react-native'
-import React, { useState } from 'react'
-import {GlobalStyles} from '../constants/styles';
-import { useNavigation } from '@react-navigation/native';
-import { TouchableOpacity } from 'react-native';
-import { auth } from '../firebase-files/firebaseSetup';
-import { signInWithEmailAndPassword } from 'firebase/auth';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  StyleSheet,
+  Text,
+  View,
+  Image,
+  TextInput,
+} from "react-native";
+import React, { useState } from "react";
+import { GlobalStyles } from "../constants/styles";
+import { useNavigation } from "@react-navigation/native";
+import { TouchableOpacity } from "react-native";
+import { auth } from "../firebase-files/firebaseSetup";
+import { signInWithEmailAndPassword } from "firebase/auth";
 
 export default function LogIn() {
-  const [email, setEmail] = useState ('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   const navigation = useNavigation();
 
+  // Function to handle user login
   async function logInHandler() {
     if (!email || !password) {
-      alert('Please fill in all fields');
+      alert("Please fill in all fields");
       return;
     }
 
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      navigation.replace('Back');
+      navigation.replace("Back");
     } catch (error) {
-      if (error.code === 'auth/wrong-password') {
-        alert('Wrong password');
-      } else if (error.code === 'auth/user-not-found') {
-        alert('User not found');
-      } else if (error.code === 'auth/invalid-email') {
-        alert('Invalid email');
+      if (error.code === "auth/wrong-password") {
+        alert("Wrong password");
+      } else if (error.code === "auth/user-not-found") {
+        alert("User not found");
+      } else if (error.code === "auth/invalid-email") {
+        alert("Invalid email");
       } else {
-        alert('Something went wrong. Please try again');
+        alert("Something went wrong. Please try again");
         console.log(error);
       }
     }
   }
 
-
   return (
-    <KeyboardAvoidingView 
+    <KeyboardAvoidingView
       style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      >
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+    >
       <View style={styles.imageContainer}>
         <Image
-          source={require ('../assets/logo.png')}
+          source={require("../assets/logo.png")}
           style={styles.imageStyle}
         />
       </View>
       <View style={styles.titleContainer}>
         <Text style={styles.titleText}>WELCOME BACK</Text>
         <View style={styles.loginContainer}>
-          <Text style={[styles.plainText, {color:GlobalStyles.colors.dark_grey}]}>First time here? </Text>
-          <TouchableOpacity 
-            onPress={() => navigation.replace('SignUp')}
+          <Text
+            style={[styles.plainText, { color: GlobalStyles.colors.dark_grey }]}
+          >
+            First time here?{" "}
+          </Text>
+          <TouchableOpacity
+            onPress={() => navigation.replace("SignUp")}
             style={styles.loginButton}
-            >
+          >
             <Text style={styles.loginButtonText}>Register</Text>
           </TouchableOpacity>
         </View>
       </View>
       <View style={styles.inputContainer}>
         <TextInput
-          placeholder='email'
+          placeholder="email"
           style={styles.userInfoBox}
-          onChangeText={text => setEmail(text)}
+          onChangeText={(text) => setEmail(text)}
           value={email}
           keyboardType="default"
         />
         <TextInput
-          placeholder='password'
+          placeholder="password"
           style={styles.userInfoBox}
-          onChangeText={text => setPassword (text)}
+          onChangeText={(text) => setPassword(text)}
           value={password}
           keyboardType="default"
           secureTextEntry={true}
@@ -78,10 +90,7 @@ export default function LogIn() {
         {/* User's info will go here */}
       </View>
       <View style={styles.buttonContainer}>
-        <TouchableOpacity
-          style={styles.signUpButton}
-          onPress={logInHandler}
-          >
+        <TouchableOpacity style={styles.signUpButton} onPress={logInHandler}>
           <Text style={styles.signUpText}>Log In</Text>
         </TouchableOpacity>
       </View>
@@ -89,27 +98,26 @@ export default function LogIn() {
   );
 }
 
-const styles = StyleSheet.create ({
+const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
+    justifyContent: "center",
     backgroundColor: GlobalStyles.colors.primary,
     paddingTop: 100,
   },
   imageContainer: {
-    alignItems: 'center',
+    alignItems: "center",
   },
-  titleContainer: {
-  },
+  titleContainer: {},
   inputContainer: {
-    flexDirection: 'column',
-    alignItems: 'center',
+    flexDirection: "column",
+    alignItems: "center",
     marginTop: 30,
-    marginLeft:15,
-    marginRight:10,
+    marginLeft: 15,
+    marginRight: 10,
   },
   buttonContainer: {
-    alignItems: 'center',
+    alignItems: "center",
     marginTop: 20,
     marginHorizontal: 10,
   },
@@ -119,39 +127,39 @@ const styles = StyleSheet.create ({
     height: 200,
     borderRadius: 100, // Make the image circular
   },
-  
+
   titleText: {
     fontFamily: "roboto",
     fontSize: 30,
     color: GlobalStyles.colors.black,
     margin: 10,
-    textAlign: 'center',
+    textAlign: "center",
   },
   loginContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
     marginTop: 20,
   },
-  
+
   userInfoBox: {
     height: 40,
     borderRadius: 20,
     fontSize: GlobalStyles.fontSizes.large,
-    width: '85%',
-    justifyContent: 'center',
+    width: "85%",
+    justifyContent: "center",
     marginBottom: 10,
     color: GlobalStyles.colors.secondary,
     backgroundColor: GlobalStyles.colors.light_grey,
-    paddingLeft: 20
+    paddingLeft: 20,
   },
-  buttonBox:{
-    flex:1,
-    flexDirection: 'column',
+  buttonBox: {
+    flex: 1,
+    flexDirection: "column",
     marginTop: 30,
-    alignItems:'center',
+    alignItems: "center",
   },
-  
+
   loginButton: {
     borderRadius: 5,
   },
@@ -161,21 +169,21 @@ const styles = StyleSheet.create ({
   },
   plainText: {
     fontSize: 12,
-    textAlign: 'center',
-    marginHorizontal: 5
+    textAlign: "center",
+    marginHorizontal: 5,
   },
   signUpButton: {
     backgroundColor: GlobalStyles.colors.secondary,
     borderRadius: 20,
     padding: 10,
-    width: '85%',
-    alignItems: 'center',
-    justifyContent: 'center',
+    width: "85%",
+    alignItems: "center",
+    justifyContent: "center",
     marginTop: 20,
   },
   signUpText: {
     color: GlobalStyles.colors.white,
     fontSize: 15,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
 });

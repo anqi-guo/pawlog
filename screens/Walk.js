@@ -35,6 +35,7 @@ export default function Walk() {
       return;
     }
 
+    // Launch the camera
     const image = await launchCameraAsync({
       allowsEditing: true,
       quality: 0.5,
@@ -50,6 +51,7 @@ export default function Walk() {
 
   const mapRef = useRef(null);
 
+  // Get the current location and start tracking
   useEffect(() => {
     if (!currentLocation) {
       getLocation();
@@ -101,6 +103,7 @@ export default function Walk() {
       });
   };
 
+  // Function to toggle tracking
   const handleToggleTracking = () => {
     if (isTracking) {
       const totalDuration = Math.round((new Date() - startTime) / 1000);
@@ -127,6 +130,7 @@ export default function Walk() {
     setIsTracking((prevIsTracking) => !prevIsTracking);
   };
 
+  // Function to center the map on the current location
   const handleCenterMap = () => {
     if (currentLocation) {
       //console.log(mapRef);
@@ -139,6 +143,7 @@ export default function Walk() {
     }
   };
 
+  // Function to calculate the distance between two points
   const distanceBetween = (from, to) => {
     const options = { units: "meters" };
     const origin = turf.point([from.longitude, from.latitude]);
@@ -146,6 +151,7 @@ export default function Walk() {
     return turf.distance(origin, destination, options);
   };
 
+  // Function to calculate the total distance of the walk
   const calculateTotalDistance = (positions) => {
     try {
       let totalDistance = 0;

@@ -5,6 +5,7 @@ import { getPhotos } from "../firebase-files/photoService";
 const MyPhotos = () => {
   const [photos, setPhotos] = useState([]);
 
+  // Fetch photos from the database
   useEffect(() => {
     const fetchPhotos = async () => {
       const fetchedPhotos = await getPhotos();

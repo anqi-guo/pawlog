@@ -7,6 +7,7 @@ export default function PhotoForm({ route }) {
   const { imageUri, location } = route.params;
   console.log(imageUri);
 
+  // Function to save the photo to the database
   const handleSave = async () => {
     try {
       await savePhoto(imageUri, location);

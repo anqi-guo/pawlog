@@ -17,10 +17,12 @@ export default function ItemList() {
   const [focused, setFocused] = useState(false);
   const isFocused = useIsFocused();
 
+  //useEffect to fetch all the spend records from the database
   useEffect(() => {
     fetchSpendRecords();
   }, []);
 
+  //useFocusEffect to fetch all the spend records from the database
   useFocusEffect(() => {
     if (!isFocused) {
       setFocused(true);
@@ -28,6 +30,7 @@ export default function ItemList() {
     }
   });
 
+  //function to fetch all the spend records from the database
   const fetchSpendRecords = async () => {
     const spends = await getAllSpendRecords();
     const formattedSpends = spends.map((spend) => ({

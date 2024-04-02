@@ -6,6 +6,8 @@ import { getSpendRecordsFromLastWeek } from "../../firebase-files/firebaseHelper
 
 export default function SpendReport() {
   const [data, setData] = useState([]);
+
+  // Fetch spend records from the last week
   useEffect(() => {
     const fetchRecords = async () => {
       const records = await getSpendRecordsFromLastWeek();
@@ -22,6 +24,7 @@ export default function SpendReport() {
     fetchRecords();
   }, []);
 
+  // Group the data by category
   function groupData(data) {
     const groupedData = {};
 

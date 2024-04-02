@@ -16,11 +16,6 @@ import {
 
 export default function ItemForm({ item }) {
   const navigation = useNavigation();
-
-  /*   const costsCtx = useContext (ItemsContext); 
-  const editedId = route.params && route.params.itemId;
-  const isEditing = !!editedId; */
-
   const [category, setCategory] = useState(null);
   const [price, setPrice] = useState("");
   const [show, setShow] = useState(false); //use state for showing calender or not
@@ -38,6 +33,7 @@ export default function ItemForm({ item }) {
     { label: "Supplies", value: "Supplies" },
   ]);
 
+  //useEffect to set the item data to the form
   useEffect(() => {
     // console.log('item666 = ', item);
     if (item) {

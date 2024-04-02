@@ -16,6 +16,7 @@ export default function Home() {
   const [focused, setFocused] = useState(false);
   const isFocused = useIsFocused();
 
+  //useFocusEffect to set the focused state to true
   useFocusEffect(() => {
     if (!isFocused) {
       setFocused(true);
