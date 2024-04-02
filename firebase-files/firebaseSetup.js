@@ -11,6 +11,9 @@ import {
   messagingSenderId,
   appId,
 } from "@env";
+import { initializeAuth, getReactNativePersistence } from "firebase/auth";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
@@ -25,3 +28,4 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
 export const database = getFirestore(app);
+export const auth = initializeAuth(app, { persistence: getReactNativePersistence(AsyncStorage) });

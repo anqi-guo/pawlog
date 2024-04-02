@@ -1,18 +1,52 @@
-import { StyleSheet, Text, View, TouchableOpacity } from 'react-native'
+import { StyleSheet, Text, View, TouchableOpacity } from "react-native";
 import React, { useState, useEffect, useRef } from "react";
 import MapView, { Marker, Polyline } from "react-native-maps";
 import * as Location from "expo-location";
-import Monitor from '../components/Walk/Monitor';
-import { useFocusEffect } from '@react-navigation/native'; // Import useFocusEffect
-
+import Monitor from "../components/Walk/Monitor";
+import { writeWalkRecord } from "../firebase-files/firebaseHelper";
+import * as turf from "@turf/turf";
+import { useNavigation } from "@react-navigation/native";
+import {
+  launchCameraAsync,
+  useCameraPermissions,
+  PermissionStatus,
+} from "expo-image-picker";
 
 export default function Walk() {
+  const navigation = useNavigation();
   const [positions, setPositions] = useState([]);
   const [currentLocation, setCurrentLocation] = useState(null);
   const [isTracking, setIsTracking] = useState(false);
   const [startTime, setStartTime] = useState(null);
   const [duration, setDuration] = useState(null);
+  const [distance, setDistance] = useState(null);
   const [showMonitor, setShowMonitor] = useState(false);
+  const [cameraPermissionInformation, requestPermission] =
+    useCameraPermissions();
+
+  // Function to open the camera
+  const openCamera = async () => {
+    const permissionResponse = await requestPermission();
+    if (permissionResponse.status !== PermissionStatus.GRANTED) {
+      Alert.alert(
+        "Insufficient Permissions!",
+        "You need to grant camera permissions to use this app."
+      );
+      return;
+    }
+
+    const image = await launchCameraAsync({
+      allowsEditing: true,
+      quality: 0.5,
+    });
+
+    if (!image.cancelled) {
+      navigation.navigate("PhotoForm", {
+        imageUri: image.assets[0].uri,
+        location: currentLocation,
+      });
+    }
+  };
 
   const mapRef = useRef(null);
 
@@ -20,13 +54,14 @@ export default function Walk() {
     if (!currentLocation) {
       getLocation();
     }
-    
+
     if (isTracking) {
       const interval = setInterval(getLocation, 1000);
       return () => clearInterval(interval);
     }
   }, [currentLocation, isTracking]);
 
+  // Function to get the current location
   const getLocation = () => {
     Location.requestForegroundPermissionsAsync()
       .then(({ status }) => {
@@ -44,30 +79,47 @@ export default function Walk() {
         if (location) {
           setCurrentLocation(newCoords);
           if (isTracking) {
-            setPositions(prevPositions => {
-              if (prevPositions.length === 0 ||
-                location.coords.latitude !== prevPositions[prevPositions.length - 1].latitude ||
-                location.coords.longitude !== prevPositions[prevPositions.length - 1].longitude) {
+            setPositions((prevPositions) => {
+              if (
+                prevPositions.length === 0 ||
+                location.coords.latitude !==
+                  prevPositions[prevPositions.length - 1].latitude ||
+                location.coords.longitude !==
+                  prevPositions[prevPositions.length - 1].longitude
+              ) {
                 return [...prevPositions, newCoords];
               } else {
                 return prevPositions;
               }
             });
+            handleCenterMap();
           }
         }
       })
-      .catch(error => {
+      .catch((error) => {
         console.log("Error getting location", error);
       });
   };
 
   const handleToggleTracking = () => {
     if (isTracking) {
-      setDuration((new Date() - startTime) / 1000);
+      const totalDuration = Math.round((new Date() - startTime) / 1000);
+      setDuration(totalDuration);
+
+      const totalDistance = Math.round(calculateTotalDistance(positions));
+      setDistance(totalDistance);
+
       setShowMonitor(true);
-      //console.log("Positions array:", positions);
+      handleCenterMap();
+      writeWalkRecord({
+        startTime,
+        positions,
+        distance: totalDistance,
+        duration: totalDuration,
+      });
     } else {
-      setStartTime(new Date());
+      const today = new Date();
+      setStartTime(today);
       setPositions([]);
       handleCenterMap();
       setShowMonitor(false);
@@ -77,12 +129,34 @@ export default function Walk() {
 
   const handleCenterMap = () => {
     if (currentLocation) {
+      //console.log(mapRef);
       mapRef.current.animateToRegion({
         latitude: currentLocation.latitude,
         longitude: currentLocation.longitude,
         latitudeDelta: 0.005,
         longitudeDelta: 0.005,
       });
+    }
+  };
+
+  const distanceBetween = (from, to) => {
+    const options = { units: "meters" };
+    const origin = turf.point([from.longitude, from.latitude]);
+    const destination = turf.point([to.longitude, to.latitude]);
+    return turf.distance(origin, destination, options);
+  };
+
+  const calculateTotalDistance = (positions) => {
+    try {
+      let totalDistance = 0;
+      for (let i = 1; i < positions.length; i++) {
+        const from = positions[i - 1];
+        const to = positions[i];
+        totalDistance += distanceBetween(from, to);
+      }
+      return totalDistance;
+    } catch (error) {
+      return 0;
     }
   };
 
@@ -98,7 +172,6 @@ export default function Walk() {
       <MapView
         ref={mapRef}
         style={styles.map}
-
         initialRegion={{
           latitude: currentLocation.latitude,
           longitude: currentLocation.longitude,
@@ -107,38 +180,33 @@ export default function Walk() {
         }}
         showsUserLocation={true}
         followsUserLocation={true}
+        provider="google"
       >
-        <Polyline 
-          coordinates={positions} 
-          strokeWidth={3} 
-          strokeColor="blue" 
-          lineDashPattern={[1, 5]}
+        <Polyline
+          coordinates={positions}
+          strokeWidth={3}
+          strokeColor="blue"
+          lineDashPattern={[1, 0]}
         />
       </MapView>
-      <TouchableOpacity
-        style={styles.button}
-        onPress={handleToggleTracking}
-      >
-        <Text style={styles.buttonText}>
-          {isTracking ? "End" : "Go"}
-        </Text>
+      <TouchableOpacity style={styles.button} onPress={handleToggleTracking}>
+        <Text style={styles.buttonText}>{isTracking ? "End" : "Go"}</Text>
       </TouchableOpacity>
       {showMonitor && (
-      <View style={styles.monitorContainer}>
-        <Monitor 
-          startTime={startTime}
-          duration={duration} 
-          positions={positions} 
-        />
-      </View>)}
-      
+        <View style={styles.monitorContainer}>
+          <Monitor duration={duration} distance={distance} />
+        </View>
+      )}
+      <TouchableOpacity style={styles.button} onPress={openCamera}>
+        <Text style={styles.buttonText}>📷</Text>
+      </TouchableOpacity>
     </View>
-  )
+  );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1, 
+    flex: 1,
     justifyContent: "flex-end",
     alignItems: "center",
   },
@@ -161,12 +229,12 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
   },
   monitorContainer: {
-    position: 'absolute',
-    width: '100%',
-    top: '10%',
-    backgroundColor: 'rgba(255, 255, 255, 0.7)',
+    position: "absolute",
+    width: "100%",
+    top: "10%",
+    backgroundColor: "rgba(255, 255, 255, 0.7)",
     padding: 10,
     borderRadius: 10,
     zIndex: 100,
   },
-})
+});

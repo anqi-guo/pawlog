@@ -1,7 +1,7 @@
-import React from 'react';
-import ItemForm from "../components/ManageItem/ItemForm";
+import React from "react";
+import ItemForm from "../components/Items/ItemForm";
 
 //Edit Screen that allows user to edit related information for a spending record
-export default function Edit({route}) {
+export default function Edit({ route }) {
   return <ItemForm item={route.params} />;
 }

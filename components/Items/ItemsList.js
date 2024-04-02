@@ -2,44 +2,42 @@ import { StyleSheet, Text, View, FlatList, Alert } from "react-native";
 import React, { useEffect, useState } from "react";
 import { GlobalStyles } from "../../constants/styles";
 import SpendLabel from "../../components/Reuseable/SpendLabel";
-import { useNavigation } from "@react-navigation/native";
-import { collection, onSnapshot } from "firebase/firestore";
-import { database } from "../../firebase-files/firebaseSetup";
 import PressableButton from "../UI/PressableButton";
-import moment from "moment";
+import { getAllSpendRecords } from "../../firebase-files/firebaseHelper";
+import {
+  useFocusEffect,
+  useIsFocused,
+  useNavigation,
+} from "@react-navigation/native";
 
 //Component for detailed info about an activity on "All Activities" and "Sepcial Activities" screen
-export default function ItemList({ type }) {
+export default function ItemList() {
   const navigation = useNavigation();
   const [spendRecord, setSpendRecord] = useState([]);
+  const [focused, setFocused] = useState(false);
+  const isFocused = useIsFocused();
 
   useEffect(() => {
-    // set up a listener to get realtime data from firestore - only after the first render
-    onSnapshot(collection(database, "spendRecord"), (querySnapshot) => {
-      if (querySnapshot.empty) {
-        Alert.alert("You need to add something");
-        return;
-      }
-      // loop through this querySnapshot (forEach) => a bunch of docSnapshot
-      // call .data() on each documentsnapshot
-      let newArray = [];
-      querySnapshot.forEach((doc) => {
-        // update this to also add id of doc to the newArray
-        newArray.push({ ...doc.data(), id: doc.id });
-        // store this data in a new array
-      });
-      // Sort the newArray by date with the most recent date first
-      newArray.sort((a, b) => {
-        // Convert the date strings to moment objects for comparison
-        const momentA = moment(a.date, "ddd MMM DD YYYY"); 
-        const momentB = moment(b.date, "ddd MMM DD YYYY");
-        return momentB - momentA; // For descending order
-      });
-      console.log("Sorted newArray--> ", newArray);
-      //updating the goals array with the new array
-      setSpendRecord(newArray);
-    });
+    fetchSpendRecords();
   }, []);
+
+  useFocusEffect(() => {
+    if (!isFocused) {
+      setFocused(true);
+      fetchSpendRecords();
+    }
+  });
+
+  const fetchSpendRecords = async () => {
+    const spends = await getAllSpendRecords();
+    const formattedSpends = spends.map((spend) => ({
+      id: spend.id,
+      category: spend.category,
+      date: spend.date.toDate().toDateString(),
+      price: spend.price,
+    }));
+    setSpendRecord(formattedSpends);
+  };
 
   const renderItem = ({ item }) => {
     return (

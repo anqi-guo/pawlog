@@ -1,7 +1,3 @@
-// To do:
-// 1, Add styles(colors and fonts from GlobalStyles) to the screens.
-// 2, Add icons to the bottom tabs.
-
 import { StatusBar } from "expo-status-bar";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
@@ -12,13 +8,13 @@ import {
   DrawerItemList,
   DrawerItem,
 } from "@react-navigation/drawer";
-import { AntDesign, FontAwesome } from "@expo/vector-icons";
+import { FontAwesome } from "@expo/vector-icons";
 import { StyleSheet, View } from "react-native";
+import React, { useCallback } from "react";
 
 import Start from "./screens/Start";
 import AddItem from "./screens/AddItem";
 import Home from "./screens/Home";
-import MySpending from "./screens/MySpending";
 import MyWalks from "./screens/MyWalks";
 import Walk from "./screens/Walk";
 import Spend from "./screens/Spend";
@@ -27,16 +23,15 @@ import MyProfile from "./screens/MyProfile";
 import MyPhotos from "./screens/MyPhotos";
 import EditItem from "./screens/EditItem";
 import WalkRecord from "./screens/WalkRecord";
-import WalkReport from "./screens/WalkReport";
-
-import { GlobalStyles } from "./constants/styles";
-import ItemsProvider from "./store/items-contex";
-import { database } from "./firebase-files/firebaseSetup";
+import LogIn from "./screens/LogIn";
+import SignUp from "./screens/SignUp";
+import PhotoForm from "./screens/PhotoForm";
+import * as SplashScreen from "expo-splash-screen";
+import { useFonts } from "expo-font";
 
 const Stack = createNativeStackNavigator();
 const BottomTabs = createBottomTabNavigator();
 const Drawer = createDrawerNavigator();
-console.log(database);
 
 function CustomDrawerContent(props) {
   return (
@@ -111,13 +106,13 @@ function OverviewTabs() {
   );
 }
 
-// Later change to custom drawer icon without header text.
+// Drawer Navigator
 function DrawerNavigation() {
   return (
     <Drawer.Navigator
       drawerContent={(props) => <CustomDrawerContent {...props} />}
     >
-      <Drawer.Screen name="Overview" component={OverviewTabs} />
+      <Drawer.Screen name="PAWLOG" component={OverviewTabs} />
       {/* <Drawer.Screen name="My Profile" component={MyProfile} /> */}
       {/* <Drawer.Screen name="My Photos" component={MyPhotos} /> */}
       {/* <Drawer.Screen name="My Spending" component={MySpending} /> */}
@@ -125,48 +120,74 @@ function DrawerNavigation() {
   );
 }
 
+SplashScreen.preventAutoHideAsync();
+
 export default function App() {
+  const [fontsLoaded, fontError] = useFonts({
+    roboto: require("./assets/fonts/Roboto-Light.ttf"), // Load the font file
+  });
+
+  const onLayoutRootView = useCallback(async () => {
+    if (fontsLoaded || fontError) {
+      await SplashScreen.hideAsync();
+    }
+  }, [fontsLoaded, fontError]);
+
+  if (!fontsLoaded && !fontError) {
+    return null;
+  }
   return (
-    <View style={styles.container}>
+    <View style={styles.container} onLayout={onLayoutRootView}>
       <StatusBar style="auto" />
-      <ItemsProvider>
-        <NavigationContainer>
-          <Stack.Navigator>
-            {/* <Stack.Screen name="Start" component={Start} /> */}
-            <Stack.Screen
-              name="Back"
-              component={DrawerNavigation}
-              options={{ headerShown: false }} // Hide the header for the Main screen
-            />
-            <Stack.Screen name="MyWalks" component={MyWalks} />
-            <Stack.Screen name="MySpending" component={MySpending} />
-            <Stack.Screen name="MyProfile" component={MyProfile} />
-            <Stack.Screen name="MyPhotos" component={MyPhotos} />
-            <Stack.Screen
-              name="AddItem"
-              component={AddItem}
-              options={{
-                // presentation: "modal"
-                title: "Add Item",
-              }}
-            />
-            <Stack.Screen
-              name="EditItem"
-              component={EditItem}
-              options={{
-                // headerShown: true,
-                title: "Edit Item",
-                headerStyle: {
-                  //backgroundColor: colors.secondary,
-                },
-                // headerTintColor: colors.white,
-              }}
-            />
-            <Stack.Screen name="Walk Record" component={WalkRecord} />
-            <Stack.Screen name="Walk Report" component={WalkReport} />
-          </Stack.Navigator>
-        </NavigationContainer>
-      </ItemsProvider>
+      <NavigationContainer>
+        <Stack.Navigator>
+          <Stack.Screen
+            name="Start"
+            component={Start}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="SignUp"
+            component={SignUp}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="LogIn"
+            component={LogIn}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="Back"
+            component={DrawerNavigation}
+            options={{ headerShown: false }} // Hide the header for the Main screen
+          />
+          <Stack.Screen name="MyWalks" component={MyWalks} />
+          <Stack.Screen name="MyProfile" component={MyProfile} />
+          <Stack.Screen name="MyPhotos" component={MyPhotos} />
+          <Stack.Screen name="PhotoForm" component={PhotoForm} />
+          <Stack.Screen
+            name="AddItem"
+            component={AddItem}
+            options={{
+              // presentation: "modal"
+              title: "Add Item",
+            }}
+          />
+          <Stack.Screen
+            name="EditItem"
+            component={EditItem}
+            options={{
+              // headerShown: true,
+              title: "Edit Item",
+              headerStyle: {
+                //backgroundColor: colors.secondary,
+              },
+              // headerTintColor: colors.white,
+            }}
+          />
+          <Stack.Screen name="Walk Record" component={WalkRecord} />
+        </Stack.Navigator>
+      </NavigationContainer>
     </View>
   );
 }

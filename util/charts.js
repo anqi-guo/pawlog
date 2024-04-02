@@ -16,7 +16,7 @@ const chartConfig = {
 const colors = ["#f08080", "#ffd700", "#20b2aa", "#87ceeb", "#9370db"];
 
 export function BarChartComponent({ data, title, color }) {
-  console.log(data);
+  //console.log("barchart:", data);
   const chartConfig = {
     backgroundGradientFrom: "#ffffff", // Start background color
     backgroundGradientTo: "#ffffff", // End background color
@@ -27,7 +27,6 @@ export function BarChartComponent({ data, title, color }) {
 
   return (
     <View>
-      <Text style={styles.title}>{title}</Text>
       <BarChart
         data={data}
         width={screenWidth}
@@ -44,23 +43,20 @@ export function BarChartComponent({ data, title, color }) {
   );
 }
 
-export function PieChartComponent({ oldData }) {
-  console.log("pie chart old data", oldData);
-
-  const formattedData = oldData.map((item, index) => {
-    return {
-      amount: item.amount,
-      name: item.title,
-      color: colors[index % colors.length],
-    };
-  });
+export function PieChartComponent(data) {
+  if (data.data) {
+    const convertedData = Object.entries(data.data).map(([name, cost], index) => ({
+      name: name,
+      amount: cost,
+      color: colors[index % colors.length]
+    }));
 
   return (
     <View>
       <PieChart
         yAxisLabel="$"
         yAxisSuffix="k"
-        data={formattedData}
+        data={convertedData}
         width={screenWidth}
         height={200}
         chartConfig={chartConfig}
@@ -70,7 +66,9 @@ export function PieChartComponent({ oldData }) {
         absolute
       />
     </View>
-  );
+  );} else {
+    return <Text>No data</Text>;
+  } 
 }
 
 const styles = StyleSheet.create({

@@ -1,119 +1,52 @@
 import { StyleSheet, Text, View } from "react-native";
-import moment from "moment";
-import React, { useState, useEffect, useCallback } from "react";
-import { useNavigation, useFocusEffect } from "@react-navigation/native";
+//import moment from "moment";
+import React, { useContext, useState, useEffect, useCallback } from "react";
+import {
+  useNavigation,
+  useFocusEffect,
+  useIsFocused,
+} from "@react-navigation/native";
 import { GlobalStyles } from "../constants/styles";
-import PressableButton from "../components/UI/PressableButton";
-import { ButtonStyles } from "../constants/buttonStyles";
 import IconButton from "../components/UI/IconButton";
-import { getFirestore, collection, getDocs } from "firebase/firestore";
+import WalkReport from "../components/Walk/WalkReport";
+import SpendReport from "../components/Spend/SpendReport";
 
 export default function Home() {
   const navigation = useNavigation();
-  const [spendTotal, setSpendTotal] = useState(0);
-  const [weeklySpendRecords, setWeeklySpendRecords] = useState([]);
-  const [weeklyWalkRecords, setWeeklyWalkRecords] = useState([]);
+  const [focused, setFocused] = useState(false);
+  const isFocused = useIsFocused();
 
-  const fetchRecords = useCallback(async () => {
-    // Place fetchSpendRecords() and fetchWalkRecords() logic here
-    await fetchSpendRecords();
-    // await fetchWalkRecords(); 
-  }, []);
-
-  // Use useFocusEffect to fetch data every time the screen is focused
-  useFocusEffect(
-    useCallback(() => {
-      fetchRecords();
-    }, [fetchRecords])
-  );
-
-  async function fetchSpendRecords() {
-    const db = getFirestore();
-    const spendRecordCollectionRef = collection(db, "spendRecord");
-    let totalPrice = 0;
-    const snapshot = await getDocs(spendRecordCollectionRef);
-    let dataArray = [];
-    snapshot.forEach((doc) => {
-      const data = doc.data();
-      dataArray.push(data);
-    });
-
-    const filteredData = dataArray.filter((item) => {
-      const itemDate = moment(item.date, "ddd MMM DD YYYY");
-      const today = moment();
-      const sevenDaysAgo = moment().subtract(7, "days"); //date range: past 7 days include today
-
-      return itemDate.isBetween(sevenDaysAgo, today, "day", "[]"); // '[]' includes start and end date
-    });
-    // console.log("dataArray666 = ", dataArray)
-    // console.log("filteredData->", filteredData);
-    // amount: item.amount,
-    // name: item.title,
-    let group = {};
-    filteredData.forEach((v) => {
-      if (group[v.category]) {
-        group[v.category].push(v);
-      } else {
-        group[v.category] = [];
-        group[v.category].push(v);
-      }
-    });
-    let needArr = [];
-    for (let key in group) {
-      let val = group[key];
-      let amount = 0;
-      val.forEach((v) => {
-        amount += Number(v.price);
-      });
-      totalPrice += amount;
-      needArr.push({
-        amount,
-        title: key,
-      });
+  useFocusEffect(() => {
+    if (!isFocused) {
+      setFocused(true);
     }
-    // console.log("needArr = ", needArr)
-    // Update the state with the fetched records
-    setWeeklySpendRecords(needArr);
-    setSpendTotal(totalPrice);
+  });
+  function findParkHandler() {
+    console.log("findParkHandler");
   }
 
-  async function fetchWalkRecords() {}
+  function findVetHandler() {
+    console.log("findVetHandler");
+  }
 
-  const spendReportHandler = () => {
-    navigation.navigate("MySpending", {weeklySpendRecords, spendTotal});
-  };
-
-  const walkReportHandler = () => {
-    navigation.navigate("Walk Report", weeklyWalkRecords);
-  };
-
-  const findParkHandler = () => {
-    return;
-  };
-
-  const findVetHandler = () => {
-    return;
-  };
-
-  const findGroceryHandler = () => {
-    return;
-  };
+  function findGroceryHandler() {
+    console.log("findGroceryHandler");
+  }
 
   return (
     <View style={styles.container}>
-      <View style={styles.summaryInfo}>
-        <PressableButton
-          onPressFunction={spendReportHandler}
-          children="Spending Report"
-          customStyle={ButtonStyles.saveButton}
-        />
-        <Text style={styles.summaryText}>Past 7 Days Spend: ${spendTotal}</Text>
-        <PressableButton
-          onPressFunction={walkReportHandler}
-          children="Walk Report"
-          customStyle={ButtonStyles.saveButton}
-        />
-      </View>
+      {isFocused && (
+        <View style={styles.summaryInfo}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.titleItem}>Weekly Spend</Text>
+            <SpendReport />
+          </View>
+          <View style={{ flex: 1, marginTop: 10 }}>
+            <Text style={styles.titleItem}>Weekly Walk</Text>
+            <WalkReport />
+          </View>
+        </View>
+      )}
       <View style={styles.iconContainer}>
         <View style={styles.iconWithLabel}>
           <IconButton
@@ -124,7 +57,6 @@ export default function Home() {
           />
           <Text style={styles.iconLabel}>Parks</Text>
         </View>
-
         <View style={styles.iconWithLabel}>
           <IconButton
             icon="hospital-o"
@@ -134,7 +66,6 @@ export default function Home() {
           />
           <Text style={styles.iconLabel}>Vet</Text>
         </View>
-
         <View style={styles.iconWithLabel}>
           <IconButton
             icon="shopping-basket"
@@ -158,16 +89,15 @@ const styles = StyleSheet.create({
   summaryInfo: {
     flex: 5,
     flexDirection: "column",
-    alignItems:'center',
+    alignItems: "center",
     justifyContent: "space-evenly",
-    marginTop: 30,
     marginLeft: 15,
     marginRight: 10,
   },
   iconContainer: {
     flexDirection: "row",
     justifyContent: "space-around",
-    marginBottom: 30,
+    marginVertical: 20,
   },
   iconWithLabel: {
     flexDirection: "column",
@@ -178,7 +108,8 @@ const styles = StyleSheet.create({
     color: GlobalStyles.colors.secondary,
     fontWeight: "bold",
   },
-  summaryText:{
-
-  }
+  titleItem: {
+    fontWeight: "bold",
+    fontSize: GlobalStyles.fontSizes.large,
+  },
 });

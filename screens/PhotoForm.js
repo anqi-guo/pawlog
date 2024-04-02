@@ -1,0 +1,54 @@
+import { StyleSheet, Text, View, Image, TouchableOpacity } from "react-native";
+import { savePhoto } from "../firebase-files/photoService";
+import { useNavigation } from "@react-navigation/native";
+
+export default function PhotoForm({ route }) {
+  const navigation = useNavigation();
+  const { imageUri, location } = route.params;
+  console.log(imageUri);
+
+  const handleSave = async () => {
+    try {
+      await savePhoto(imageUri, location);
+      navigation.navigate("Walk");
+    } catch (error) {
+      console.error("Error saving photo: ", error);
+    }
+  };
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.imagePreview}>
+        {imageUri && <Image style={styles.image} source={{ uri: imageUri }} />}
+      </View>
+      <Text>
+        Latitude: {location?.latitude}, Longitude: {location?.longitude}
+      </Text>
+      <TouchableOpacity onPress={handleSave} style={styles.button}>
+        <Text style={styles.buttonText}>Save Photo</Text>
+      </TouchableOpacity>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  imagePreview: {
+    width: "100%",
+    height: 200,
+    marginVertical: 8,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#f0f0f0",
+    borderRadius: 4,
+    overflow: "hidden",
+  },
+  image: {
+    width: "100%",
+    height: "100%",
+  },
+});
