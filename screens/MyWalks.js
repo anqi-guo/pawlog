@@ -6,39 +6,39 @@ import {
   TouchableOpacity,
 } from "react-native";
 import React, { useEffect, useState } from "react";
-import { getAllWalkRecords } from "../firebase-files/firebaseHelper";
 import { useNavigation } from "@react-navigation/native";
+import { onSnapshot, collection, doc } from "firebase/firestore";
+import { database, auth } from "../firebase-files/firebaseSetup";
 
 export default function MyWalks() {
   const [myWalks, setMyWalks] = useState([]);
   const navigation = useNavigation();
 
-  // Fetch all walk records from the database
   useEffect(() => {
-    const fetchWalkRecords = async () => {
-      const walks = await getAllWalkRecords();
-      const formattedWalks = walks.map((walk) => ({
-        id: walk.id,
-        duration: walk.duration,
-        distance: walk.distance,
-        startTime: formatDate(new Date(walk.startTime.seconds * 1000)),
-        positions: walk.positions.map((position) => ({
-          latitude: position.latitude,
-          longitude: position.longitude,
-        })),
-      }));
-      setMyWalks(formattedWalks);
-    };
-    fetchWalkRecords();
+    const unsubscribe = onSnapshot(collection(doc(database, "users", auth.currentUser.uid), "walkRecord"), 
+      (snapshot) => { 
+        const formattedData = snapshot.docs
+          .map((doc) => {
+            const { distance, duration, positions, startTime } = doc.data();
+            return {
+              id: doc.id,
+              distance,
+              duration,
+              positions,
+              startTime: startTime.toDate(),
+            };
+          })
+          .sort((a, b) => b.startTime.getTime() - a.startTime.getTime());
+          const formattedWalks = formattedData.map(walk => ({
+            ...walk,
+            startTime: walk.startTime.toDateString() 
+          }));
+          setMyWalks(formattedWalks);
+      },
+      (error) => console.log(error.message) 
+    );
+    return () => unsubscribe();
   }, []);
-
-  // Function to format date
-  const formatDate = (date) => {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0"); // Adding 1 because months are 0-indexed
-    const day = String(date.getDate()).padStart(2, "0");
-    return `${year}-${month}-${day}`;
-  };
 
   // Function to handle press on a walk record
   const pressHandler = (walkId) => {

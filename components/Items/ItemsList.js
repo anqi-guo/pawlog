@@ -20,11 +20,16 @@ export default function ItemList() {
           return {
             id: doc.id,
             category,
-            date: date.toDate().toDateString(),
+            date: date.toDate(),
             price
           };
-        });
-        setSpendRecord(formattedData);
+        })
+        .sort((a, b) => b.date.getTime() - a.date.getTime());
+        const formattedSpends = formattedData.map(spend => ({
+          ...spend,
+          date: spend.date.toDateString() 
+        }));
+        setSpendRecord(formattedSpends);
       },
       (error) => console.log(error.message) 
     );
