@@ -1,12 +1,17 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text } from "react-native";
 import React from "react";
 import { GlobalStyles } from "../../constants/styles";
-import {ButtonStyles} from "../../constants/buttonStyles";
+import { ButtonStyles } from "../../constants/buttonStyles";
 
-export default function PressableButton({ customStyle, onPressFunction, children, listBtn}) {
+export default function PressableButton({
+  customStyle,
+  onPressFunction,
+  children,
+  listBtn,
+}) {
   return (
     <Pressable
-      android_ripple={{color: GlobalStyles.colors.primary}}
+      android_ripple={{ color: GlobalStyles.colors.primary }}
       onPress={onPressFunction}
       style={({ pressed }) => [
         ButtonStyles.defaultButton,
@@ -14,14 +19,13 @@ export default function PressableButton({ customStyle, onPressFunction, children
         customStyle,
       ]}
     >
-      {listBtn ? children : (
-     <Text style={ButtonStyles.buttonTitle}>{children}</Text>
+      {listBtn ? (
+        children
+      ) : (
+        <Text style={ButtonStyles.buttonTitle}>{children}</Text>
       )}
-
     </Pressable>
   );
 }
 
-const styles = StyleSheet.create({
-
-});
+const styles = StyleSheet.create({});

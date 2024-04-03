@@ -7,16 +7,15 @@ import {
 } from "firebase/storage";
 import { database, auth } from "./firebaseSetup";
 import {
-  getFirestore,
   collection,
   addDoc,
   getDocs,
   doc,
   deleteDoc,
-  getDoc,
   updateDoc,
 } from "firebase/firestore";
 
+// Function to save a photo to Firestore and Firebase Storage
 export async function savePhoto(imageUri, location) {
   try {
     // Step 1: Create a new document in Firestore to generate a unique ID
@@ -70,6 +69,7 @@ export async function getPhotos() {
   return photos;
 }
 
+// Function to delete a photo from Firestore and Firebase Storage
 export async function deletePhoto(photoId) {
   try {
     // Construct the file path using the photoId

@@ -4,6 +4,7 @@ import * as Location from "expo-location";
 const useAddress = (latitude, longitude) => {
   const [address, setAddress] = useState("");
 
+  // Get the address from the latitude and longitude
   useEffect(() => {
     (async () => {
       if (!latitude || !longitude) {

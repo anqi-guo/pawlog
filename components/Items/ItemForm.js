@@ -126,7 +126,6 @@ export default function ItemForm({ item }) {
   };
 
   //Add "Delete" button to navigation and handle delete action
-  //Add "Delete" button to navigation and handle delete action
   useEffect(() => {
     navigation.setOptions({
       headerRight: () => (

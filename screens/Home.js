@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 //import moment from "moment";
-import React, { useContext, useState, useEffect, useCallback } from "react";
+import React, { useState } from "react";
 import {
   useNavigation,
   useFocusEffect,

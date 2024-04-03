@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import { FontAwesome } from "@expo/vector-icons";
 
 export default function IconButton({ icon, size, color, onPress }) {

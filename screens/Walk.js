@@ -28,7 +28,6 @@ export default function Walk() {
 
   useEffect(() => {
     if (route.params?.photo) {
-      // Assuming route.params.photo contains the location and imageUrl
       setMarkedPhoto(route.params.photo);
     }
   }, [route.params?.photo]);

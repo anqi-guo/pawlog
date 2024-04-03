@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
   View,
   Text,
@@ -16,13 +16,14 @@ const Photo = ({ photo, onDeleted }) => {
   const [marked, setMarked] = useState(false);
   const address = useAddress(photo.location.latitude, photo.location.longitude);
 
+  // Function to mark the photo on the map
   const handleMark = () => {
     // Navigate to Walk screen and pass the entire photo object
     navigation.navigate("Walk", { photo: photo });
     setMarked(true);
   };
 
-  // Define the handleDelete function
+  // Function to delete the photo
   const handleDelete = async () => {
     try {
       await deletePhoto(photo.id); // Call deletePhoto with the photo's ID

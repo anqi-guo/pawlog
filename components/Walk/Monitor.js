@@ -1,12 +1,6 @@
-import Reac, { useEffect } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from "react-native";
 
-
-export default function Monitor({ 
-  duration, 
-  distance
-}) {
-
+export default function Monitor({ duration, distance }) {
   return (
     <View style={styles.container}>
       <Text style={styles.text}>Duration: {duration} seconds</Text>
@@ -17,7 +11,7 @@ export default function Monitor({
 
 const styles = StyleSheet.create({
   container: {
-    alignItems: 'center',
+    alignItems: "center",
     marginTop: 20,
   },
   text: {

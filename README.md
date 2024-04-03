@@ -50,11 +50,9 @@ Store photos taken by the user and potentially with timestamps and GPS coordinat
 
 - Create: Users can upload photos.
 
-- Read: Displaying photos in the app, for instance, in a gallery view on the MyPhotos screen.
+- Read: Displaying photos in a gallery view on the MyPhotos screen.
 
-- Update: Editing photo metadata or replacing a photo with a new version would involve update operations.
-
-- Delete: Users likely have the ability to delete photos from their gallery, requiring delete operations.
+- Delete: Users have the ability to delete photos from their gallery.
 
 ### 5. Notification:
 
@@ -87,6 +85,9 @@ The app includes a feature for notifications.
 - Set up the three Navigators.
 - Made the Spend feature work with basic CRUD.
 - Fixed errors in the Spend feature.
+- Added camera feature and saved photos with location information.
+- Displayed a list of photos and locations in MyPhotos screen.
+- User can mark a photo on the interactive map and delete photos.
 
 ### Anqi Guo
 
@@ -128,25 +129,31 @@ The app includes a feature for notifications.
 2. Navigating to the "Walk" tab located at the bottom of the screen reveals a map interface alongside a "Go" button. Initiating the tracking process by tapping "Go" triggers the application to start recording the user's movement and time. As the user progresses, their route is dynamically displayed on the map. Once the walk is completed, tapping the "End" button stops the tracking process, and the walk's distance and duration are promptly displayed at the top of the screen.
 3. Accessing the side menu, users can find an option labeled "My Walks." Selecting this option presents a list of all previously recorded walks. Tapping on a specific walk within the list provides users with detailed information about that particular walk.
 
+### Camera feature is working:
+
+1. On the Walk page, user can press the camera icon button and take a photo.
+2. User can see the preview of the photo and the location, and save the photo in database.
+3. On the MyPhotos page, it displays the photos added by the user.
+4. Press "mark the photo", the photo can be marked on the interactive map so the user can use it as a destination reference .
+5. The photos can be deleted.
+6. The locations are human readable addresses transfered from latitude and longitude.
+
 ## Todo
 
 1. Finish Authentication and Map features.
 
 - Make sure user use strong password, if not, give more specific alert.
 - User can only get their own data.
-- Apply interactive map.
 
 2. Connect user data with profile screen and finish CRUD.
 
 - User can see their Name and Email after login, and can edit and delete.
 
-3. Work on the camera feature and MyPhotos page.
+3. Style the camera feature and MyPhotos page.
 
-4. Add Markers on the map.
+4. Work on Notification.
 
-5. Work on Notification.
-
-6. Work on External API.
+5. Work on External API.
 
 - Consider add total spend and walk data in home page, replace the location logos.
 - Consider add current weather in home page, and push notifications with weather info.
