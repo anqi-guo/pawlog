@@ -10,7 +10,7 @@ import {
 } from "@react-navigation/drawer";
 import { FontAwesome } from "@expo/vector-icons";
 import { StyleSheet, View } from "react-native";
-import React, { useCallback } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 
 import Start from "./screens/Start";
 import AddItem from "./screens/AddItem";
@@ -28,6 +28,8 @@ import SignUp from "./screens/SignUp";
 import PhotoForm from "./screens/PhotoForm";
 import * as SplashScreen from "expo-splash-screen";
 import { useFonts } from "expo-font";
+import { onAuthStateChanged, signOut } from "firebase/auth";
+import { auth } from "./firebase-files/firebaseSetup";
 
 const Stack = createNativeStackNavigator();
 const BottomTabs = createBottomTabNavigator();
@@ -122,10 +124,20 @@ function DrawerNavigation() {
 
 SplashScreen.preventAutoHideAsync();
 
+
 export default function App() {
-  const [fontsLoaded, fontError] = useFonts({
-    roboto: require("./assets/fonts/Roboto-Light.ttf"), // Load the font file
-  });
+  const [fontsLoaded, fontError] = useFonts({roboto: require("./assets/fonts/Roboto-Light.ttf"),});
+  const [userLoggedIn, setUserLoggedIn] = useState(false);
+
+  useEffect(() => {
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        setUserLoggedIn(true);
+      } else {
+        setUserLoggedIn(false);
+      }
+    });
+  }, []);
 
   const onLayoutRootView = useCallback(async () => {
     if (fontsLoaded || fontError) {
@@ -136,56 +148,61 @@ export default function App() {
   if (!fontsLoaded && !fontError) {
     return null;
   }
+
+  const AuthStack = (
+    <>
+      <Stack.Screen
+        name="Start"
+        component={Start}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="SignUp"
+        component={SignUp}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="LogIn"
+        component={LogIn}
+        options={{ headerShown: false }}
+      />
+    </>
+  );
+
+  const MainStack = (
+    <>
+      <Stack.Screen
+        name="Back"
+        component={DrawerNavigation}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen name="MyWalks" component={MyWalks} />
+      <Stack.Screen name="MyProfile" component={MyProfile} />
+      <Stack.Screen name="MyPhotos" component={MyPhotos} />
+      <Stack.Screen name="PhotoForm" component={PhotoForm} />
+      <Stack.Screen
+        name="AddItem"
+        component={AddItem}
+        options={{
+          // presentation: "modal"
+          title: "Add Item",
+        }}
+      />
+      <Stack.Screen
+        name="EditItem"
+        component={EditItem}
+        options={{title: "Edit Item",}}
+      />
+      <Stack.Screen name="Walk Record" component={WalkRecord} />
+    </>
+  );
+
   return (
     <View style={styles.container} onLayout={onLayoutRootView}>
       <StatusBar style="auto" />
       <NavigationContainer>
         <Stack.Navigator>
-          <Stack.Screen
-            name="Start"
-            component={Start}
-            options={{ headerShown: false }}
-          />
-          <Stack.Screen
-            name="SignUp"
-            component={SignUp}
-            options={{ headerShown: false }}
-          />
-          <Stack.Screen
-            name="LogIn"
-            component={LogIn}
-            options={{ headerShown: false }}
-          />
-          <Stack.Screen
-            name="Back"
-            component={DrawerNavigation}
-            options={{ headerShown: false }} // Hide the header for the Main screen
-          />
-          <Stack.Screen name="MyWalks" component={MyWalks} />
-          <Stack.Screen name="MyProfile" component={MyProfile} />
-          <Stack.Screen name="MyPhotos" component={MyPhotos} />
-          <Stack.Screen name="PhotoForm" component={PhotoForm} />
-          <Stack.Screen
-            name="AddItem"
-            component={AddItem}
-            options={{
-              // presentation: "modal"
-              title: "Add Item",
-            }}
-          />
-          <Stack.Screen
-            name="EditItem"
-            component={EditItem}
-            options={{
-              // headerShown: true,
-              title: "Edit Item",
-              headerStyle: {
-                //backgroundColor: colors.secondary,
-              },
-              // headerTintColor: colors.white,
-            }}
-          />
-          <Stack.Screen name="Walk Record" component={WalkRecord} />
+          {userLoggedIn ? MainStack : AuthStack}
         </Stack.Navigator>
       </NavigationContainer>
     </View>
