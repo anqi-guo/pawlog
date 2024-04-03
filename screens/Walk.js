@@ -173,6 +173,7 @@ export default function Walk() {
       </View>
     );
   }
+
   return (
     <View style={styles.container}>
       <MapView

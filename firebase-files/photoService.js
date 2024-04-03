@@ -44,3 +44,24 @@ export async function getPhotos() {
   });
   return photos;
 }
+
+// Function to delete a photo from Firestore and Storage
+export async function deletePhoto(photoId) {
+  try {
+    // Delete from Firestore
+    await deleteDoc(
+      doc(database, "users", auth.currentUser.uid, "photos", photoId)
+    );
+
+    // Delete from Storage
+    const storage = getStorage();
+    await deleteObject(
+      ref(storage, `photos/${auth.currentUser.uid}/${photoId}`)
+    );
+
+    console.log("Photo deleted successfully");
+  } catch (error) {
+    console.error("Error deleting photo: ", error);
+    throw error; // Rethrow the error so it can be caught by the caller
+  }
+}
