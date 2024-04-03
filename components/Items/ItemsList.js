@@ -3,44 +3,33 @@ import React, { useEffect, useState } from "react";
 import { GlobalStyles } from "../../constants/styles";
 import SpendLabel from "../../components/Reuseable/SpendLabel";
 import PressableButton from "../UI/PressableButton";
-import { getAllSpendRecords } from "../../firebase-files/firebaseHelper";
-import {
-  useFocusEffect,
-  useIsFocused,
-  useNavigation,
-} from "@react-navigation/native";
+import { useNavigation } from "@react-navigation/native";
+import { onSnapshot, collection, doc } from "firebase/firestore";
+import { database, auth } from "../../firebase-files/firebaseSetup";
 
 //Component for detailed info about an activity on "All Activities" and "Sepcial Activities" screen
 export default function ItemList() {
   const navigation = useNavigation();
   const [spendRecord, setSpendRecord] = useState([]);
-  const [focused, setFocused] = useState(false);
-  const isFocused = useIsFocused();
 
-  //useEffect to fetch all the spend records from the database
   useEffect(() => {
-    fetchSpendRecords();
+    const unsubscribe = onSnapshot(collection(doc(database, "users", auth.currentUser.uid), "spendRecord"), 
+      (snapshot) => { 
+        const formattedData = snapshot.docs.map((doc) => {
+          const { category, date, price } = doc.data();
+          return {
+            id: doc.id,
+            category,
+            date: date.toDate().toDateString(),
+            price
+          };
+        });
+        setSpendRecord(formattedData);
+      },
+      (error) => console.log(error.message) 
+    );
+    return () => unsubscribe();
   }, []);
-
-  //useFocusEffect to fetch all the spend records from the database
-  useFocusEffect(() => {
-    if (!isFocused) {
-      setFocused(true);
-      fetchSpendRecords();
-    }
-  });
-
-  //function to fetch all the spend records from the database
-  const fetchSpendRecords = async () => {
-    const spends = await getAllSpendRecords();
-    const formattedSpends = spends.map((spend) => ({
-      id: spend.id,
-      category: spend.category,
-      date: spend.date.toDate().toDateString(),
-      price: spend.price,
-    }));
-    setSpendRecord(formattedSpends);
-  };
 
   const renderItem = ({ item }) => {
     return (
