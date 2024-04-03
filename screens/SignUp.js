@@ -14,6 +14,7 @@ import { TouchableOpacity } from "react-native";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase-files/firebaseSetup";
 import { writeUserToDB } from "../firebase-files/firebaseHelper";
+import { updateProfile } from "firebase/auth";
 
 export default function SignUp() {
   const [fullName, setFullName] = useState("");
@@ -36,6 +37,9 @@ export default function SignUp() {
     }
     try {
       await createUserWithEmailAndPassword(auth, email, password);
+      await updateProfile(auth.currentUser, {
+        displayName: fullName,
+      });
       writeUserToDB({ fullName: fullName });
       navigation.replace("Back");
     } catch (error) {
