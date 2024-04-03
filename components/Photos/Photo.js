@@ -1,10 +1,36 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { View, Text, Image, TouchableOpacity, StyleSheet } from "react-native";
 import { useNavigation } from "@react-navigation/native";
+import * as Location from "expo-location";
 
 const Photo = ({ photo }) => {
   const navigation = useNavigation();
   const [marked, setMarked] = useState(false);
+  const [address, setAddress] = useState(""); // Add state for the address
+
+  useEffect(() => {
+    (async () => {
+      // Ensure you have permission to use location services
+      let { status } = await Location.requestForegroundPermissionsAsync();
+      if (status !== "granted") {
+        console.log("Permission to access location was denied");
+        return;
+      }
+
+      // Perform reverse geocoding to fetch the address
+      let results = await Location.reverseGeocodeAsync({
+        latitude: photo.location.latitude,
+        longitude: photo.location.longitude,
+      });
+      if (results.length > 0) {
+        let { street, city, region, country } = results[0];
+        let readableAddress = `${street ? street + ", " : ""}${
+          city ? city + ", " : ""
+        }${region ? region + ", " : ""}${country}`;
+        setAddress(readableAddress);
+      }
+    })();
+  }, [photo.location]);
 
   const handleMark = () => {
     // Navigate to Walk screen and pass the entire photo object
@@ -15,10 +41,7 @@ const Photo = ({ photo }) => {
   return (
     <View style={styles.photoContainer}>
       <Image source={{ uri: photo.imageUrl }} style={styles.image} />
-      <Text>
-        Latitude: {photo.location.latitude}, Longitude:{" "}
-        {photo.location.longitude}
-      </Text>
+      <Text>{address || "Resolving address..."}</Text>
       <TouchableOpacity
         style={styles.button}
         onPress={handleMark}
