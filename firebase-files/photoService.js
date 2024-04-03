@@ -65,3 +65,25 @@ export async function deletePhoto(photoId) {
     throw error; // Rethrow the error so it can be caught by the caller
   }
 }
+
+export const markPhotoOnMap = async (photo) => {
+  await addDoc(collection(database, "markedPhotos"), {
+    imageUrl: photo.imageUrl,
+    location: photo.location,
+    timestamp: new Date(),
+  });
+};
+
+export const getMarkedPhotos = async () => {
+  const querySnapshot = await getDocs(collection(database, "markedPhotos"));
+  const photos = [];
+  querySnapshot.forEach((doc) => {
+    const data = doc.data();
+    photos.push({
+      id: doc.id,
+      ...data,
+      location: data.location, // Make sure this matches your data structure
+    });
+  });
+  return photos;
+};
