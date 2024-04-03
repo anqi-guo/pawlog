@@ -1,11 +1,11 @@
-import { StyleSheet, Text, View, TouchableOpacity } from "react-native";
+import { StyleSheet, Text, View, TouchableOpacity, Image } from "react-native";
 import React, { useState, useEffect, useRef } from "react";
 import MapView, { Marker, Polyline } from "react-native-maps";
 import * as Location from "expo-location";
 import Monitor from "../components/Walk/Monitor";
 import { writeWalkRecord } from "../firebase-files/firebaseHelper";
 import * as turf from "@turf/turf";
-import { useNavigation } from "@react-navigation/native";
+import { useRoute, useNavigation } from "@react-navigation/native";
 import {
   launchCameraAsync,
   useCameraPermissions,
@@ -14,6 +14,7 @@ import {
 
 export default function Walk() {
   const navigation = useNavigation();
+  const route = useRoute();
   const [positions, setPositions] = useState([]);
   const [currentLocation, setCurrentLocation] = useState(null);
   const [isTracking, setIsTracking] = useState(false);
@@ -23,6 +24,13 @@ export default function Walk() {
   const [showMonitor, setShowMonitor] = useState(false);
   const [cameraPermissionInformation, requestPermission] =
     useCameraPermissions();
+  const [markedPhoto, setMarkedPhoto] = useState(null);
+
+  useEffect(() => {
+    if (route.params?.photo) {
+      setMarkedPhoto(route.params.photo);
+    }
+  }, [route.params?.photo]);
 
   // Function to open the camera
   const openCamera = async () => {
@@ -173,6 +181,7 @@ export default function Walk() {
       </View>
     );
   }
+
   return (
     <View style={styles.container}>
       <MapView
@@ -188,6 +197,23 @@ export default function Walk() {
         followsUserLocation={true}
         provider="google"
       >
+        {markedPhoto && (
+          <Marker
+            coordinate={{
+              latitude: markedPhoto.location.latitude,
+              longitude: markedPhoto.location.longitude,
+            }}
+          >
+            <View style={styles.customMarker}>
+              <Image
+                source={{ uri: markedPhoto.imageUrl }}
+                style={styles.markerImage}
+              />
+              {/* Optionally display the address or other info here */}
+            </View>
+          </Marker>
+        )}
+
         <Polyline
           coordinates={positions}
           strokeWidth={3}
@@ -242,5 +268,22 @@ const styles = StyleSheet.create({
     padding: 10,
     borderRadius: 10,
     zIndex: 100,
+  },
+  customMarker: {
+    alignItems: "center",
+    width: 100, // Adjust size as needed
+    padding: 5,
+  },
+  markerImage: {
+    width: 40, // Adjust size as needed
+    height: 40, // Adjust size as needed
+    borderRadius: 20, // Half of width/height to make it round
+    borderWidth: 2,
+    borderColor: "white",
+  },
+  markerText: {
+    color: "#333",
+    fontSize: 12, // Adjust as needed
+    marginTop: 5,
   },
 });

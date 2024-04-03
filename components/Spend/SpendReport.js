@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from "react-native";
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { PieChartComponent } from "../../util/charts";
 import { GlobalStyles } from "../../constants/styles";
 import { getSpendRecordsFromLastWeek } from "../../firebase-files/firebaseHelper";

@@ -1,4 +1,3 @@
-import React from "react";
 import ItemForm from "../components/Items/ItemForm";
 
 //AddItem Screen that allows user to add a spending record

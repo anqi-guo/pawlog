@@ -1,11 +1,17 @@
-import React, { useEffect, useState } from "react";
-import { View, Text, Image, ScrollView, StyleSheet } from "react-native";
+import { useEffect, useState } from "react";
+import { View, FlatList, StyleSheet } from "react-native";
 import { getPhotos } from "../firebase-files/photoService";
+import Photo from "../components/Photos/Photo";
 
 const MyPhotos = () => {
   const [photos, setPhotos] = useState([]);
 
-  // Fetch photos from the database
+  const handlePhotoDeleted = (deletedPhotoId) => {
+    setPhotos((currentPhotos) =>
+      currentPhotos.filter((photo) => photo.id !== deletedPhotoId)
+    );
+  };
+
   useEffect(() => {
     const fetchPhotos = async () => {
       const fetchedPhotos = await getPhotos();
@@ -16,31 +22,26 @@ const MyPhotos = () => {
   }, []);
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      {photos.map((photo) => (
-        <View key={photo.id} style={styles.photoContainer}>
-          <Image source={{ uri: photo.imageUrl }} style={styles.image} />
-          <Text>
-            Latitude: {photo.location.latitude}, Longitude:{" "}
-            {photo.location.longitude}
-          </Text>
-        </View>
-      ))}
-    </ScrollView>
+    <View style={styles.container}>
+      <FlatList
+        data={photos}
+        keyExtractor={(item) => item.id.toString()}
+        renderItem={({ item }) => (
+          <Photo photo={item} onDeleted={handlePhotoDeleted} />
+        )}
+        contentContainerStyle={styles.listContainer}
+      />
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
+    flex: 1,
+  },
+  listContainer: {
     padding: 10,
     alignItems: "center",
-  },
-  photoContainer: {
-    marginBottom: 20,
-  },
-  image: {
-    width: 200,
-    height: 200,
   },
 });
 

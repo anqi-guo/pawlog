@@ -1,4 +1,3 @@
-import React from "react";
 import ItemForm from "../components/Items/ItemForm";
 
 //Edit Screen that allows user to edit related information for a spending record
