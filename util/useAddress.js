@@ -18,13 +18,25 @@ const useAddress = (latitude, longitude) => {
         return;
       }
 
-      // Perform reverse geocoding to fetch the address
       let results = await Location.reverseGeocodeAsync({ latitude, longitude });
       if (results.length > 0) {
-        let { street, city, region, country } = results[0];
-        let readableAddress = `${street ? street + ", " : ""}${
-          city ? city + ", " : ""
-        }${region ? region + ", " : ""}${country}`;
+        const firstResult = results[0];
+        const addressParts = [];
+
+        // Include more specific parts of the address if they exist
+        if (firstResult.name) {
+          addressParts.push(firstResult.name);
+        } else if (firstResult.street) {
+          addressParts.push(firstResult.street);
+        }
+        // if (firstResult.street) addressParts.push(firstResult.street);
+        if (firstResult.city) addressParts.push(firstResult.city);
+        if (firstResult.region) addressParts.push(firstResult.region);
+        // if (firstResult.postalCode) addressParts.push(firstResult.postalCode);
+        if (firstResult.country) addressParts.push(firstResult.country);
+
+        // Join the parts with commas to form a full address string
+        let readableAddress = addressParts.join(", ");
         setAddress(readableAddress);
       }
     })();
