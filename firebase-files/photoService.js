@@ -1,28 +1,53 @@
-import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import {
+  getStorage,
+  ref,
+  uploadBytes,
+  getDownloadURL,
+  deleteObject,
+} from "firebase/storage";
 import { database, auth } from "./firebaseSetup";
-import { collection, addDoc, getDocs } from "firebase/firestore";
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs,
+  doc,
+  deleteDoc,
+  getDoc,
+  updateDoc,
+} from "firebase/firestore";
 
-// Function to upload image to Firebase Storage and save metadata in Firestore
 export async function savePhoto(imageUri, location) {
   try {
-    // Upload to Storage
+    // Step 1: Create a new document in Firestore to generate a unique ID
+    const docRef = await addDoc(
+      collection(database, "users", auth.currentUser.uid, "photos"),
+      {
+        // Initial data can be empty or any placeholder values
+        timestamp: new Date(),
+      }
+    );
+
+    // Step 2: Use the generated document ID to create a file name
+    const photoId = docRef.id; // Firestore document ID
+    const fileName = `photos/${auth.currentUser.uid}/${photoId}`;
+    const storageRef = ref(getStorage(), fileName);
+
+    // Step 3: Upload the photo to Firebase Storage
     const response = await fetch(imageUri);
     const blob = await response.blob();
-    const storage = getStorage();
-    const fileName = `photos/${
-      auth.currentUser.uid
-    }/${new Date().toISOString()}.jpg`;
-    const storageRef = ref(storage, fileName);
     await uploadBytes(storageRef, blob);
+
+    // Step 4: Get the photo URL after uploading
     const photoURL = await getDownloadURL(storageRef);
 
-    // Save metadata in Firestore
-    await addDoc(
-      collection(database, "users", auth.currentUser.uid, "photos"),
+    // Step 5: Update the Firestore document with the photo metadata
+    await updateDoc(
+      doc(database, "users", auth.currentUser.uid, "photos", photoId),
       {
         imageUrl: photoURL,
         location: location,
-        timestamp: new Date(),
+        storagePath: fileName, // Storing the storage path is optional but helpful for deletion
       }
     );
 
@@ -45,24 +70,24 @@ export async function getPhotos() {
   return photos;
 }
 
-// Function to delete a photo from Firestore and Storage
 export async function deletePhoto(photoId) {
   try {
-    // Delete from Firestore
+    // Construct the file path using the photoId
+    const filePath = `photos/${auth.currentUser.uid}/${photoId}`;
+    const storageRef = ref(getStorage(), filePath);
+
+    // Delete the file from Storage
+    await deleteObject(storageRef);
+
+    // Delete the Firestore document
     await deleteDoc(
       doc(database, "users", auth.currentUser.uid, "photos", photoId)
-    );
-
-    // Delete from Storage
-    const storage = getStorage();
-    await deleteObject(
-      ref(storage, `photos/${auth.currentUser.uid}/${photoId}`)
     );
 
     console.log("Photo deleted successfully");
   } catch (error) {
     console.error("Error deleting photo: ", error);
-    throw error; // Rethrow the error so it can be caught by the caller
+    throw error;
   }
 }
 

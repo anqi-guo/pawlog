@@ -1,9 +1,17 @@
 import React, { useState, useEffect } from "react";
-import { View, Text, Image, TouchableOpacity, StyleSheet } from "react-native";
+import {
+  View,
+  Text,
+  Image,
+  TouchableOpacity,
+  StyleSheet,
+  Alert,
+} from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import * as Location from "expo-location";
+import { deletePhoto } from "../../firebase-files/photoService";
 
-const Photo = ({ photo }) => {
+const Photo = ({ photo, onDeleted }) => {
   const navigation = useNavigation();
   const [marked, setMarked] = useState(false);
   const [address, setAddress] = useState(""); // Add state for the address
@@ -38,6 +46,18 @@ const Photo = ({ photo }) => {
     setMarked(true);
   };
 
+  // Define the handleDelete function
+  const handleDelete = async () => {
+    try {
+      await deletePhoto(photo.id); // Call deletePhoto with the photo's ID
+      Alert.alert("Deleted", "The photo has been deleted successfully.", [
+        { text: "OK", onPress: () => onDeleted(photo.id) }, // Call the onDeleted function passed as a prop
+      ]);
+    } catch (error) {
+      Alert.alert("Error", "Failed to delete the photo.");
+    }
+  };
+
   return (
     <View style={styles.photoContainer}>
       <Image source={{ uri: photo.imageUrl }} style={styles.image} />
@@ -50,6 +70,9 @@ const Photo = ({ photo }) => {
         <Text style={styles.buttonText}>
           {marked ? "Marked" : "Mark on Map"}
         </Text>
+      </TouchableOpacity>
+      <TouchableOpacity style={styles.button} onPress={handleDelete}>
+        <Text style={styles.buttonText}>Delete</Text>
       </TouchableOpacity>
     </View>
   );

@@ -6,6 +6,12 @@ import Photo from "../components/Photos/Photo";
 const MyPhotos = () => {
   const [photos, setPhotos] = useState([]);
 
+  const handlePhotoDeleted = (deletedPhotoId) => {
+    setPhotos((currentPhotos) =>
+      currentPhotos.filter((photo) => photo.id !== deletedPhotoId)
+    );
+  };
+
   useEffect(() => {
     const fetchPhotos = async () => {
       const fetchedPhotos = await getPhotos();
@@ -20,7 +26,9 @@ const MyPhotos = () => {
       <FlatList
         data={photos}
         keyExtractor={(item) => item.id.toString()}
-        renderItem={({ item }) => <Photo photo={item} />}
+        renderItem={({ item }) => (
+          <Photo photo={item} onDeleted={handlePhotoDeleted} />
+        )}
         contentContainerStyle={styles.listContainer}
       />
     </View>
