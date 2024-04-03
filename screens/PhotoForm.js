@@ -1,11 +1,12 @@
 import { StyleSheet, Text, View, Image, TouchableOpacity } from "react-native";
 import { savePhoto } from "../firebase-files/photoService";
 import { useNavigation } from "@react-navigation/native";
+import useAddress from "../util/useAddress";
 
 export default function PhotoForm({ route }) {
   const navigation = useNavigation();
   const { imageUri, location } = route.params;
-  console.log(imageUri);
+  const address = useAddress(location?.latitude, location?.longitude);
 
   // Function to save the photo to the database
   const handleSave = async () => {
@@ -22,9 +23,7 @@ export default function PhotoForm({ route }) {
       <View style={styles.imagePreview}>
         {imageUri && <Image style={styles.image} source={{ uri: imageUri }} />}
       </View>
-      <Text>
-        Latitude: {location?.latitude}, Longitude: {location?.longitude}
-      </Text>
+      <Text>{address || "Resolving address..."}</Text>
       <TouchableOpacity onPress={handleSave} style={styles.button}>
         <Text style={styles.buttonText}>Save Photo</Text>
       </TouchableOpacity>

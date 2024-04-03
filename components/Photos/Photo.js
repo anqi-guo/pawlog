@@ -8,37 +8,13 @@ import {
   Alert,
 } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import * as Location from "expo-location";
 import { deletePhoto } from "../../firebase-files/photoService";
+import useAddress from "../../util/useAddress";
 
 const Photo = ({ photo, onDeleted }) => {
   const navigation = useNavigation();
   const [marked, setMarked] = useState(false);
-  const [address, setAddress] = useState(""); // Add state for the address
-
-  useEffect(() => {
-    (async () => {
-      // Ensure you have permission to use location services
-      let { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== "granted") {
-        console.log("Permission to access location was denied");
-        return;
-      }
-
-      // Perform reverse geocoding to fetch the address
-      let results = await Location.reverseGeocodeAsync({
-        latitude: photo.location.latitude,
-        longitude: photo.location.longitude,
-      });
-      if (results.length > 0) {
-        let { street, city, region, country } = results[0];
-        let readableAddress = `${street ? street + ", " : ""}${
-          city ? city + ", " : ""
-        }${region ? region + ", " : ""}${country}`;
-        setAddress(readableAddress);
-      }
-    })();
-  }, [photo.location]);
+  const address = useAddress(photo.location.latitude, photo.location.longitude);
 
   const handleMark = () => {
     // Navigate to Walk screen and pass the entire photo object
