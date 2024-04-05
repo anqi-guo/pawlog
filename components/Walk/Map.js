@@ -55,6 +55,15 @@ export default function Map({ params }) {
           strokeColor="blue"
           lineDashPattern={[1, 0]}
         />
+        <Marker
+          coordinate={positions[0]}
+          title="Start"
+          pinColor="green"
+        />
+        <Marker
+          coordinate={positions[positions.length - 1]}
+          title="End"
+        />
       </MapView>
       <View style={styles.monitorContainer}>
         <Monitor
