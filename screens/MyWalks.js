@@ -32,7 +32,7 @@ export default function MyWalks() {
           .sort((a, b) => b.startTime.getTime() - a.startTime.getTime());
           const formattedWalks = formattedData.map(walk => ({
             ...walk,
-            startTime: walk.startTime.toDateString() 
+            startTime: walk.startTime.toLocaleString() 
           }));
           setMyWalks(formattedWalks);
       },
