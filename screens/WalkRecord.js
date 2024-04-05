@@ -1,17 +1,26 @@
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, View, Image } from "react-native";
 import { useRoute } from "@react-navigation/native";
 import React, { useState, useEffect } from "react";
 import MapView, { Marker, Polyline } from "react-native-maps";
 import { GlobalStyles } from "../constants/styles";
+import { getPhotosOfWalk } from "../firebase-files/photoService";
 
 export default function WalkRecord() {
   const route = useRoute();
-  const {positions, startTime, endTime} = route.params.data[0];
+
+  const {positions, startTime, endTime, photoWalkId} = route.params.data[0];
   const [region, setRegion] = useState({});
+  const [photos, setPhotos] = useState([]);
 
   useEffect(() => {
     zoom();
+    getPhotoFromDB();
   }, []);
+
+  async function getPhotoFromDB() {
+    const photos = await getPhotosOfWalk(photoWalkId);
+    setPhotos(photos);
+  }
 
   const zoom = () => {
     // Calculate bounding box
@@ -62,6 +71,20 @@ export default function WalkRecord() {
           title="End"
           description={endTime}
         />
+        {photos.map((photo, index) => (
+          <Marker
+            key={index}
+            coordinate={{ latitude: photo.location.latitude, longitude: photo.location.longitude }}
+            title={`Photo ${index + 1}`}
+          >
+            <View style={styles.customMarker}>
+              <Image
+                source={{ uri: photo.imageUrl }}
+                style={styles.markerImage}
+              />
+            </View>
+          </Marker>
+        ))}
       </MapView>
     </View>
   );
@@ -75,5 +98,22 @@ const styles = StyleSheet.create({
   },
   map: {
     ...StyleSheet.absoluteFillObject,
-  }
+  },
+  customMarker: {
+    alignItems: "center",
+    width: 100, // Adjust size as needed
+    padding: 5,
+  },
+  markerImage: {
+    width: 40, // Adjust size as needed
+    height: 40, // Adjust size as needed
+    borderRadius: 20, // Half of width/height to make it round
+    borderWidth: 2,
+    borderColor: "white",
+  },
+  markerText: {
+    color: "#333",
+    fontSize: 12, // Adjust as needed
+    marginTop: 5,
+  },
 });

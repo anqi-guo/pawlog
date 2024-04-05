@@ -13,10 +13,12 @@ import {
   doc,
   deleteDoc,
   updateDoc,
+  query,
+  where,
 } from "firebase/firestore";
 
 // Function to save a photo to Firestore and Firebase Storage
-export async function savePhoto(imageUri, location) {
+export async function savePhoto(imageUri, location, photoWalkId) {
   try {
     // Step 1: Create a new document in Firestore to generate a unique ID
     const docRef = await addDoc(
@@ -46,6 +48,7 @@ export async function savePhoto(imageUri, location) {
       {
         imageUrl: photoURL,
         location: location,
+        photoWalkId: photoWalkId,
         storagePath: fileName, // Storing the storage path is optional but helpful for deletion
       }
     );
@@ -68,6 +71,21 @@ export async function getPhotos() {
   });
   return photos;
 }
+
+export async function getPhotosOfWalk(photoWalkId) {
+  const photos = [];
+  const querySnapshot = await getDocs(
+    query(
+      collection(database, "users", auth.currentUser.uid, "photos"),
+      where("photoWalkId", "==", photoWalkId)
+    )
+  );
+  querySnapshot.forEach((doc) => {
+    photos.push({ id: doc.id, ...doc.data() });
+  });
+  return photos;
+}
+
 
 // Function to delete a photo from Firestore and Firebase Storage
 export async function deletePhoto(photoId) {

@@ -20,14 +20,15 @@ export default function MyWalks() {
       (snapshot) => { 
         const formattedData = snapshot.docs
           .map((doc) => {
-            const { distance, duration, positions, startTime, endTime } = doc.data();
+            const { distance, duration, positions, startTime, endTime, photoWalkId } = doc.data();
             return {
               id: doc.id,
               distance,
               duration,
               positions,
               startTime: startTime.toDate(),
-              endTime
+              endTime,
+              photoWalkId
             };
           })
           .sort((a, b) => b.startTime.getTime() - a.startTime.getTime());

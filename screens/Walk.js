@@ -27,6 +27,9 @@ export default function Walk() {
   const [cameraPermissionInformation, requestPermission] =
     useCameraPermissions();
   const [markedPhoto, setMarkedPhoto] = useState(null);
+  const [photoWalkId, setPhotoWalkId] = useState(0);
+
+  console.log(photoWalkId);
 
   useEffect(() => {
     if (route.params?.photo) {
@@ -55,6 +58,7 @@ export default function Walk() {
       navigation.navigate("PhotoForm", {
         imageUri: image.assets[0].uri,
         location: currentLocation,
+        photoWalkId,
       });
     }
   };
@@ -116,6 +120,7 @@ export default function Walk() {
   // Function to toggle tracking
   const handleToggleTracking = () => {
     if (isTracking) {
+      setPhotoWalkId(0);
       if (positions.length < 2) {
         alert("You need to walk more to record a walk!");
       } else {
@@ -135,9 +140,11 @@ export default function Walk() {
           positions,
           distance: totalDistance,
           duration: totalDuration,
+          photoWalkId
         });
       }
     } else {
+      setPhotoWalkId(new Date().toISOString());
       setStartTime(new Date());
       setPositions([]);
       handleCenterMap();
@@ -205,23 +212,6 @@ export default function Walk() {
         followsUserLocation={true}
         provider="google"
       >
-        {markedPhoto && (
-          <Marker
-            coordinate={{
-              latitude: markedPhoto.location.latitude,
-              longitude: markedPhoto.location.longitude,
-            }}
-          >
-            <View style={styles.customMarker}>
-              <Image
-                source={{ uri: markedPhoto.imageUrl }}
-                style={styles.markerImage}
-              />
-              {/* Optionally display the address or other info here */}
-            </View>
-          </Marker>
-        )}
-
         <Polyline
           coordinates={positions}
           strokeWidth={3}
@@ -278,22 +268,5 @@ const styles = StyleSheet.create({
     padding: 10,
     borderRadius: 10,
     zIndex: 100,
-  },
-  customMarker: {
-    alignItems: "center",
-    width: 100, // Adjust size as needed
-    padding: 5,
-  },
-  markerImage: {
-    width: 40, // Adjust size as needed
-    height: 40, // Adjust size as needed
-    borderRadius: 20, // Half of width/height to make it round
-    borderWidth: 2,
-    borderColor: "white",
-  },
-  markerText: {
-    color: "#333",
-    fontSize: 12, // Adjust as needed
-    marginTop: 5,
-  },
+  }
 });

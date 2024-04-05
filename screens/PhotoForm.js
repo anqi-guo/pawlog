@@ -5,13 +5,13 @@ import useAddress from "../util/useAddress";
 
 export default function PhotoForm({ route }) {
   const navigation = useNavigation();
-  const { imageUri, location } = route.params;
+  const { imageUri, location, photoWalkId } = route.params;
   const address = useAddress(location?.latitude, location?.longitude);
 
   // Function to save the photo to the database
   const handleSave = async () => {
     try {
-      await savePhoto(imageUri, location);
+      await savePhoto(imageUri, location, photoWalkId);
       navigation.navigate("Walk");
     } catch (error) {
       console.error("Error saving photo: ", error);
