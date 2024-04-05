@@ -10,19 +10,31 @@ import { useNavigation } from "@react-navigation/native";
 import { onSnapshot, collection, doc } from "firebase/firestore";
 import { database, auth } from "../firebase-files/firebaseSetup";
 import { GlobalStyles } from "../constants/styles";
-import { AntDesign } from '@expo/vector-icons';
-import { deleteWalkRecordFromDB, updateWalkRecordToDB } from "../firebase-files/firebaseHelper";
+import { AntDesign } from "@expo/vector-icons";
+import {
+  deleteFromDB,
+  updateToDB,
+} from "../firebase-files/firebaseHelper";
 
 export default function MyWalks() {
   const [myWalks, setMyWalks] = useState([]);
   const navigation = useNavigation();
 
   useEffect(() => {
-    const unsubscribe = onSnapshot(collection(doc(database, "users", auth.currentUser.uid), "walkRecord"), 
-      (snapshot) => { 
+    const unsubscribe = onSnapshot(
+      collection(doc(database, "users", auth.currentUser.uid), "walkRecord"),
+      (snapshot) => {
         const formattedData = snapshot.docs
           .map((doc) => {
-            const { distance, duration, positions, startTime, endTime, photoWalkId, like } = doc.data();
+            const {
+              distance,
+              duration,
+              positions,
+              startTime,
+              endTime,
+              photoWalkId,
+              like,
+            } = doc.data();
             return {
               id: doc.id,
               distance,
@@ -31,18 +43,18 @@ export default function MyWalks() {
               startTime: startTime.toDate(),
               endTime,
               photoWalkId,
-              like
+              like,
             };
           })
           .sort((a, b) => b.startTime.getTime() - a.startTime.getTime());
-          const formattedWalks = formattedData.map(walk => ({
-            ...walk,
-            startTime: walk.startTime.toLocaleString(),
-            endTime: walk.endTime.toDate().toLocaleString()
-          }));
-          setMyWalks(formattedWalks);
+        const formattedWalks = formattedData.map((walk) => ({
+          ...walk,
+          startTime: walk.startTime.toLocaleString(),
+          endTime: walk.endTime.toDate().toLocaleString(),
+        }));
+        setMyWalks(formattedWalks);
       },
-      (error) => console.log(error.message) 
+      (error) => console.log(error.message)
     );
     return () => unsubscribe();
   }, []);
@@ -56,13 +68,12 @@ export default function MyWalks() {
   };
 
   function deleteWalkHandler(walkId) {
-    deleteWalkRecordFromDB(walkId);
+    deleteFromDB("walkRecord", walkId);
   }
 
   function likeWalkHandler(walkId, updatedLike) {
-    updateWalkRecordToDB(walkId, {like: updatedLike});
+    updateToDB("walkRecord", walkId, { like: updatedLike });
   }
-
 
   return (
     <View style={styles.container}>
@@ -80,11 +91,15 @@ export default function MyWalks() {
               <Text style={styles.text}>Distance: {item.distance} meters</Text>
             </View>
             <View style={styles.buttonContainer}>
-            <TouchableOpacity
+              <TouchableOpacity
                 onPress={() => likeWalkHandler(item.id, !item.like)}
                 style={styles.button}
               >
-                <AntDesign name={item.like ? "heart" : "hearto"} size={24} color={item.like ? "red" : "green"} />
+                <AntDesign
+                  name={item.like ? "heart" : "hearto"}
+                  size={24}
+                  color={item.like ? "red" : "green"}
+                />
               </TouchableOpacity>
               <TouchableOpacity
                 onPress={() => deleteWalkHandler(item.id)}

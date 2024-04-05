@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from "react";
 import MapView, { Marker, Polyline } from "react-native-maps";
 import * as Location from "expo-location";
 import Monitor from "../components/Walk/Monitor";
-import { writeWalkRecord } from "../firebase-files/firebaseHelper";
+import { writeToDB } from "../firebase-files/firebaseHelper";
 import * as turf from "@turf/turf";
 import { useRoute, useNavigation } from "@react-navigation/native";
 import {
@@ -131,8 +131,10 @@ export default function Walk() {
         setDistance(totalDistance);
 
         setShowMonitor(true);
+        
         handleCenterMap();
-        writeWalkRecord({
+
+        writeToDB("walkRecord", {
           startTime,
           endTime: now,
           positions,

@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { useState, useEffect } from "react";
 import { PieChartComponent } from "../../util/charts";
 import { GlobalStyles } from "../../constants/styles";
-import { getSpendRecordsFromLastWeek } from "../../firebase-files/firebaseHelper";
+import { getRecordsFromLastWeek } from "../../firebase-files/firebaseHelper";
 
 export default function SpendReport() {
   const [data, setData] = useState([]);
@@ -10,7 +10,7 @@ export default function SpendReport() {
   // Fetch spend records from the last week
   useEffect(() => {
     const fetchRecords = async () => {
-      const records = await getSpendRecordsFromLastWeek();
+      const records = await getRecordsFromLastWeek("spendRecord", "date");
       const formattedData = records.map((item) => {
         return {
           category: item.category,

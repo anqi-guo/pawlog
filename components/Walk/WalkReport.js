@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, Pressable } from "react-native";
 import React, { useEffect, useState } from "react";
-import { getWalkRecordsFromLastWeek } from "../../firebase-files/firebaseHelper";
+import { getRecordsFromLastWeek } from "../../firebase-files/firebaseHelper";
 import { BarChartComponent } from "../../util/charts";
 import { GlobalStyles } from "../../constants/styles";
 import { G } from "react-native-svg";
@@ -18,7 +18,7 @@ export default function WalkReport() {
 
   useEffect(() => {
     const fetchRecords = async () => {
-      const records = await getWalkRecordsFromLastWeek();
+      const records = await getRecordsFromLastWeek("walkRecord", "startTime");
       const formattedData = records.map((item) => {
         return {
           startDate: item.startTime.toDate().toISOString().slice(5, 10),
