@@ -2,17 +2,15 @@ import { StyleSheet, Text, View } from "react-native";
 //import moment from "moment";
 import React, { useState } from "react";
 import {
-  useNavigation,
   useFocusEffect,
   useIsFocused,
 } from "@react-navigation/native";
 import { GlobalStyles } from "../constants/styles";
-import IconButton from "../components/UI/IconButton";
 import WalkReport from "../components/Walk/WalkReport";
 import SpendReport from "../components/Spend/SpendReport";
+import Weather from "../components/Weather";
 
 export default function Home() {
-  const navigation = useNavigation();
   const [focused, setFocused] = useState(false);
   const isFocused = useIsFocused();
 
@@ -36,10 +34,11 @@ export default function Home() {
 
   return (
     <View style={styles.container}>
+      <Weather />
       {isFocused && (
         <View style={styles.summaryInfo}>
           <View style={{ flex: 1 }}>
-            <Text style={styles.titleItem}>Weekly Spend</Text>
+            <Text style={styles.titleItem}>Weekly Report</Text>
             <SpendReport />
           </View>
           <View style={{ flex: 1, marginTop: 10 }}>
@@ -48,36 +47,7 @@ export default function Home() {
           </View>
         </View>
       )}
-      <View style={styles.iconContainer}>
-        <View style={styles.iconWithLabel}>
-          <IconButton
-            icon="tree"
-            size={60}
-            color="#81b8a8"
-            onPress={findParkHandler}
-          />
-          <Text style={styles.iconLabel}>Parks</Text>
-        </View>
-        <View style={styles.iconWithLabel}>
-          <IconButton
-            icon="hospital-o"
-            size={60}
-            color="#81b8a8"
-            onPress={findVetHandler}
-          />
-          <Text style={styles.iconLabel}>Vet</Text>
-        </View>
-        <View style={styles.iconWithLabel}>
-          <IconButton
-            icon="shopping-basket"
-            size={50}
-            color="#81b8a8"
-            onPress={findGroceryHandler}
-          />
-          <Text style={styles.iconLabel}>Groceries</Text>
-        </View>
-      </View>
-    </View>
+     </View>
   );
 }
 
@@ -112,5 +82,8 @@ const styles = StyleSheet.create({
   titleItem: {
     fontWeight: "bold",
     fontSize: GlobalStyles.fontSizes.large,
+    alignSelf: "center",
+    margin: 10,
+
   },
 });

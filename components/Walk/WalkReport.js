@@ -3,7 +3,6 @@ import React, { useEffect, useState } from "react";
 import { getRecordsFromLastWeek } from "../../firebase-files/firebaseHelper";
 import { BarChartComponent } from "../../util/charts";
 import { GlobalStyles } from "../../constants/styles";
-import { G } from "react-native-svg";
 
 export default function WalkReport() {
   const [distance, setDistance] = useState({
