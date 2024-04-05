@@ -5,14 +5,13 @@ import { GlobalStyles } from "../../constants/styles";
 
 export default function Map({params}) {
   const {positions, startTime, endTime} = params;
-
   const [region, setRegion] = useState({});
 
   useEffect(() => {
-    MapComponent();
+    zoom();
   }, []);
 
-  const MapComponent = () => {
+  const zoom = () => {
     // Calculate bounding box
     const minLat = Math.min(...positions.map(coord => coord.latitude));
     const maxLat = Math.max(...positions.map(coord => coord.latitude));
