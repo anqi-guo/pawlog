@@ -11,6 +11,8 @@ import {
   useCameraPermissions,
   PermissionStatus,
 } from "expo-image-picker";
+import { GlobalStyles } from "../constants/styles";
+import { FontAwesome5 } from '@expo/vector-icons';
 
 export default function Walk() {
   const navigation = useNavigation();
@@ -114,23 +116,29 @@ export default function Walk() {
   // Function to toggle tracking
   const handleToggleTracking = () => {
     if (isTracking) {
-      const totalDuration = Math.round((new Date() - startTime) / 1000);
-      setDuration(totalDuration);
+      if (positions.length < 2) {
+        alert("You need to walk more to record a walk!");
+      } else {
+        const now = new Date();
 
-      const totalDistance = Math.round(calculateTotalDistance(positions));
-      setDistance(totalDistance);
+        const totalDuration = Math.round((now - startTime) / 1000);
+        setDuration(totalDuration);
 
-      setShowMonitor(true);
-      handleCenterMap();
-      writeWalkRecord({
-        startTime,
-        positions,
-        distance: totalDistance,
-        duration: totalDuration,
-      });
+        const totalDistance = Math.round(calculateTotalDistance(positions));
+        setDistance(totalDistance);
+
+        setShowMonitor(true);
+        handleCenterMap();
+        writeWalkRecord({
+          startTime,
+          endTime: now,
+          positions,
+          distance: totalDistance,
+          duration: totalDuration,
+        });
+      }
     } else {
-      const today = new Date();
-      setStartTime(today);
+      setStartTime(new Date());
       setPositions([]);
       handleCenterMap();
       setShowMonitor(false);
@@ -221,17 +229,19 @@ export default function Walk() {
           lineDashPattern={[1, 0]}
         />
       </MapView>
-      <TouchableOpacity style={styles.button} onPress={handleToggleTracking}>
-        <Text style={styles.buttonText}>{isTracking ? "End" : "Go"}</Text>
-      </TouchableOpacity>
       {showMonitor && (
         <View style={styles.monitorContainer}>
           <Monitor duration={duration} distance={distance} />
         </View>
       )}
-      <TouchableOpacity style={styles.button} onPress={openCamera}>
-        <Text style={styles.buttonText}>📷</Text>
-      </TouchableOpacity>
+      <View style={{ flexDirection: "row" }}>
+        <TouchableOpacity style={styles.button} onPress={handleToggleTracking}>
+          <Text style={styles.buttonText}>{isTracking ? "End" : "Go"}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.button} onPress={openCamera}>
+        <FontAwesome5 name="camera-retro" size={24} color="white" />
+        </TouchableOpacity>
+      </View>
     </View>
   );
 }
@@ -246,7 +256,7 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFillObject,
   },
   button: {
-    backgroundColor: "blue",
+    backgroundColor: GlobalStyles.colors.secondary,
     padding: 10,
     borderRadius: 40,
     width: 80,

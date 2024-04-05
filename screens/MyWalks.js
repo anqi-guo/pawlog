@@ -20,19 +20,21 @@ export default function MyWalks() {
       (snapshot) => { 
         const formattedData = snapshot.docs
           .map((doc) => {
-            const { distance, duration, positions, startTime } = doc.data();
+            const { distance, duration, positions, startTime, endTime } = doc.data();
             return {
               id: doc.id,
               distance,
               duration,
               positions,
               startTime: startTime.toDate(),
+              endTime
             };
           })
           .sort((a, b) => b.startTime.getTime() - a.startTime.getTime());
           const formattedWalks = formattedData.map(walk => ({
             ...walk,
-            startTime: walk.startTime.toLocaleString() 
+            startTime: walk.startTime.toLocaleString(),
+            endTime: walk.endTime.toDate().toLocaleString()
           }));
           setMyWalks(formattedWalks);
       },

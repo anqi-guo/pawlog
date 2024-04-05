@@ -1,17 +1,10 @@
 import { StyleSheet, View } from "react-native";
 import React, { useState, useEffect } from "react";
 import MapView, { Marker, Polyline } from "react-native-maps";
-import Monitor from "./Monitor";
-import { G } from "react-native-svg";
 import { GlobalStyles } from "../../constants/styles";
 
-export default function Map({ params }) {
-  const { 
-    positions, 
-    startTime, 
-    duration, 
-    distance,
-  } = params;
+export default function Map({params}) {
+  const {positions, startTime, endTime} = params;
 
   const [region, setRegion] = useState({});
 
@@ -60,11 +53,13 @@ export default function Map({ params }) {
         <Marker
           coordinate={positions[0]}
           title="Start"
+          description={startTime}
           pinColor="green"
         />
         <Marker
           coordinate={positions[positions.length - 1]}
           title="End"
+          description={endTime}
         />
       </MapView>
     </View>
