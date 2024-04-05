@@ -22,7 +22,7 @@ export default function WalkRecord() {
     setPhotos(photos);
   }
 
-  const zoom = () => {
+  function zoom() {
     // Calculate bounding box
     const minLat = Math.min(...positions.map(coord => coord.latitude));
     const maxLat = Math.max(...positions.map(coord => coord.latitude));
@@ -75,7 +75,6 @@ export default function WalkRecord() {
           <Marker
             key={index}
             coordinate={{ latitude: photo.location.latitude, longitude: photo.location.longitude }}
-            title={`Photo ${index + 1}`}
           >
             <View style={styles.customMarker}>
               <Image

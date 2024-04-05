@@ -7,21 +7,11 @@ import {
   StyleSheet,
   Alert,
 } from "react-native";
-import { useNavigation } from "@react-navigation/native";
 import { deletePhoto } from "../../firebase-files/photoService";
 import useAddress from "../../util/useAddress";
 
 const Photo = ({ photo, onDeleted }) => {
-  const navigation = useNavigation();
-  const [marked, setMarked] = useState(false);
   const address = useAddress(photo.location.latitude, photo.location.longitude);
-
-  // Function to mark the photo on the map
-  const handleMark = () => {
-    // Navigate to Walk screen and pass the entire photo object
-    navigation.navigate("Walk", { photo: photo });
-    setMarked(true);
-  };
 
   // Function to delete the photo
   const handleDelete = async () => {
@@ -39,15 +29,6 @@ const Photo = ({ photo, onDeleted }) => {
     <View style={styles.photoContainer}>
       <Image source={{ uri: photo.imageUrl }} style={styles.image} />
       <Text>{address || "Resolving address..."}</Text>
-      <TouchableOpacity
-        style={styles.button}
-        onPress={handleMark}
-        disabled={marked}
-      >
-        <Text style={styles.buttonText}>
-          {marked ? "Marked" : "Mark on Map"}
-        </Text>
-      </TouchableOpacity>
       <TouchableOpacity style={styles.button} onPress={handleDelete}>
         <Text style={styles.buttonText}>Delete</Text>
       </TouchableOpacity>
