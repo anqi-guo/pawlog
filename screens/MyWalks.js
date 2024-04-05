@@ -62,7 +62,7 @@ export default function MyWalks() {
             style={styles.walkItem}
           >
             <Text style={styles.headerText}>{item.startTime}</Text>
-            <Text style={styles.text}>Duration: {item.duration} seconds</Text>
+            <Text style={styles.text}>Duration: {item.duration} minutes</Text>
             <Text style={styles.text}>Distance: {item.distance} meters</Text>
           </TouchableOpacity>
         )}
@@ -74,11 +74,10 @@ export default function MyWalks() {
 const styles = StyleSheet.create({
   walkItem: {
     padding: 10,
-    borderWidth: 1,
-    borderColor: GlobalStyles.colors.secondary,
     borderRadius: 10,
     backgroundColor: GlobalStyles.colors.white,
-    margin: 5,
+    marginHorizontal: 10,
+    marginTop: 10,
   },
   headerText: {
     fontSize: 20,

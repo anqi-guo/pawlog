@@ -121,7 +121,7 @@ export default function Walk() {
       } else {
         const now = new Date();
 
-        const totalDuration = Math.round((now - startTime) / 1000);
+        const totalDuration = Math.round((now - startTime) / (1000 * 60));
         setDuration(totalDuration);
 
         const totalDistance = Math.round(calculateTotalDistance(positions));
