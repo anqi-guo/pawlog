@@ -33,17 +33,48 @@ export default function Weather() {
     }
   }
 
+  const weatherEmoji = {
+    overcast: "🌥",
+    cloudy: "⛅",
+    sunny: "🌞",
+    partly_cloudy: "🌤",
+    rain: "🌧",
+    snow: "🌨",
+    fog: "🌫",
+    moon: "🌝",
+    thunderstorms: "🌩",
+    tornado: "🌪",
+    hurricane: "🌀",
+  }
+
+  function getWeatherEmoji(condition) {
+    // Convert condition to lowercase and split into words
+    const words = condition.toLowerCase().split(' ');
+
+    // Join the words with underscores
+    const joinedWords = words.join('_');
+
+    // Check if the condition exists in the map
+    if (joinedWords in weatherEmoji) {
+      return weatherEmoji[joinedWords]; // Return corresponding emoji
+    } else {
+      return condition; // Return question mark emoji for unknown conditions
+    }
+  }
+
   if (!weather) {
     return (
       <View>
-        <Text>Loading...</Text>
+        <Text>Loading Weather...</Text>
       </View>
     );
   }
+
   
   return (
     <View>
       <Text>City: {weather.location.name}</Text>
+      <Text>Condition: {getWeatherEmoji(weather.current.condition.text)}</Text>
       <Text>Current Temperature: {weather.current.temp_c}</Text>
       <Text>Feels Like: {weather.current.feelslike_c}</Text>
       <Text>Wind: {weather.current.wind_kph}</Text>
