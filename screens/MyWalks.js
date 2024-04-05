@@ -10,6 +10,8 @@ import { useNavigation } from "@react-navigation/native";
 import { onSnapshot, collection, doc } from "firebase/firestore";
 import { database, auth } from "../firebase-files/firebaseSetup";
 import { GlobalStyles } from "../constants/styles";
+import { AntDesign } from '@expo/vector-icons';
+import { deleteWalkRecordFromDB, updateWalkRecordToDB } from "../firebase-files/firebaseHelper";
 
 export default function MyWalks() {
   const [myWalks, setMyWalks] = useState([]);
@@ -20,7 +22,7 @@ export default function MyWalks() {
       (snapshot) => { 
         const formattedData = snapshot.docs
           .map((doc) => {
-            const { distance, duration, positions, startTime, endTime, photoWalkId } = doc.data();
+            const { distance, duration, positions, startTime, endTime, photoWalkId, like } = doc.data();
             return {
               id: doc.id,
               distance,
@@ -28,7 +30,8 @@ export default function MyWalks() {
               positions,
               startTime: startTime.toDate(),
               endTime,
-              photoWalkId
+              photoWalkId,
+              like
             };
           })
           .sort((a, b) => b.startTime.getTime() - a.startTime.getTime());
@@ -45,12 +48,21 @@ export default function MyWalks() {
   }, []);
 
   // Function to handle press on a walk record
-  const pressHandler = (walkId) => {
+  const pressWalkHandler = (walkId) => {
     //console.log("walkId = ", walkId);
     navigation.navigate("Walk Record", {
       data: myWalks.filter((walk) => walk.id === walkId),
     });
   };
+
+  function deleteWalkHandler(walkId) {
+    deleteWalkRecordFromDB(walkId);
+  }
+
+  function likeWalkHandler(walkId, updatedLike) {
+    updateWalkRecordToDB(walkId, {like: updatedLike});
+  }
+
 
   return (
     <View style={styles.container}>
@@ -59,12 +71,28 @@ export default function MyWalks() {
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
           <TouchableOpacity
-            onPress={() => pressHandler(item.id)}
+            onPress={() => pressWalkHandler(item.id)}
             style={styles.walkItem}
           >
-            <Text style={styles.headerText}>{item.startTime}</Text>
-            <Text style={styles.text}>Duration: {item.duration} minutes</Text>
-            <Text style={styles.text}>Distance: {item.distance} meters</Text>
+            <View>
+              <Text style={styles.headerText}>{item.startTime}</Text>
+              <Text style={styles.text}>Duration: {item.duration} minutes</Text>
+              <Text style={styles.text}>Distance: {item.distance} meters</Text>
+            </View>
+            <View style={styles.buttonContainer}>
+            <TouchableOpacity
+                onPress={() => likeWalkHandler(item.id, !item.like)}
+                style={styles.button}
+              >
+                <AntDesign name={item.like ? "heart" : "hearto"} size={24} color={item.like ? "red" : "green"} />
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => deleteWalkHandler(item.id)}
+                style={styles.button}
+              >
+                <AntDesign name="delete" size={24} color="black" />
+              </TouchableOpacity>
+            </View>
           </TouchableOpacity>
         )}
       />
@@ -79,6 +107,7 @@ const styles = StyleSheet.create({
     backgroundColor: GlobalStyles.colors.white,
     marginHorizontal: 10,
     marginTop: 10,
+    flexDirection: "row",
   },
   headerText: {
     fontSize: 20,
@@ -91,5 +120,12 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: GlobalStyles.colors.secondary,
     marginHorizontal: 5,
+  },
+  buttonContainer: {
+    flex: 1,
+    flexDirection: "column",
+    alignItems: "flex-end",
+    justifyContent: "space-evenly",
+    marginRight: 10,
   },
 });

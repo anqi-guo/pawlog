@@ -11,7 +11,7 @@ import { FontAwesome } from "@expo/vector-icons";
 import {
   writeSpendRecord,
   updateSpendRecordToDB,
-  deleteSpendRecordToDB,
+  deleteSpendRecordFromDB,
 } from "../../firebase-files/firebaseHelper";
 
 export default function ItemForm({ item }) {
@@ -118,7 +118,7 @@ export default function ItemForm({ item }) {
       {
         text: "Yes",
         onPress: () => {
-          deleteSpendRecordToDB(item.id);
+          deleteSpendRecordFromDB(item.id);
           navigation.goBack();
         },
       },

@@ -92,29 +92,30 @@ export async function getWalkRecord(id) {
   return await readFromDB("walkRecord", id);
 }
 
-export async function getWalkRecordsFromLastWeek() {
+
+export async function getRecordsFromLastWeek(collectionName, dateAttribute) {
   const startDate = new Date();
   startDate.setDate(startDate.getDate() - 7);
-  return await readFromDB("walkRecord", null, [
-    where("startTime", ">=", startDate),
+  return await readFromDB(collectionName, null, [
+    where(dateAttribute, ">=", startDate),
   ]);
+}
+
+export async function getWalkRecordsFromLastWeek() {
+  return await getRecordsFromLastWeek("walkRecord", "startTime");
 }
 
 export async function getSpendRecordsFromLastWeek() {
-  const startDate = new Date();
-  startDate.setDate(startDate.getDate() - 7);
-  return await readFromDB("spendRecord", null, [
-    where("date", ">=", startDate),
-  ]);
+  return await getRecordsFromLastWeek("spendRecord", "date");
 }
 
 // Update
-export async function updateSpendRecordToDB(documentId, data) {
+export async function updateRecordToDB(collectionName, documentId, data) {
   const docRef = doc(
     database,
     "users",
     auth.currentUser.uid,
-    "spendRecord",
+    collectionName,
     documentId
   );
 
@@ -125,18 +126,34 @@ export async function updateSpendRecordToDB(documentId, data) {
   }
 }
 
+export async function updateSpendRecordToDB(documentId, data) {
+  updateRecordToDB("spendRecord", documentId, data);
+}
+
+export async function updateWalkRecordToDB(documentId, data) {
+  updateRecordToDB("walkRecord", documentId, data);
+} 
+
 // Delete
-export async function deleteSpendRecordToDB(id) {
+export async function deleteRecordFromDB(collectionName, id) {
   try {
     const docRef = doc(
       database,
       "users",
       auth.currentUser.uid,
-      "spendRecord",
+      collectionName,
       id
     );
     await deleteDoc(docRef);
   } catch (err) {
     console.log(err);
   }
+}
+
+export async function deleteSpendRecordFromDB(id) {
+  deleteRecordFromDB("spendRecord", id);
+}
+
+export async function deleteWalkRecordFromDB(id) {
+  deleteRecordFromDB("walkRecord", id);
 }

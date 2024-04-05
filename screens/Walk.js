@@ -29,8 +29,6 @@ export default function Walk() {
   const [markedPhoto, setMarkedPhoto] = useState(null);
   const [photoWalkId, setPhotoWalkId] = useState(0);
 
-  console.log(photoWalkId);
-
   useEffect(() => {
     if (route.params?.photo) {
       setMarkedPhoto(route.params.photo);
@@ -140,7 +138,8 @@ export default function Walk() {
           positions,
           distance: totalDistance,
           duration: totalDuration,
-          photoWalkId
+          photoWalkId,
+          like: false,
         });
       }
     } else {
