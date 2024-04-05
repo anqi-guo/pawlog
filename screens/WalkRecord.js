@@ -56,7 +56,7 @@ export default function WalkRecord() {
       >
         <Polyline
           coordinates={positions}
-          strokeWidth={5}
+          strokeWidth={8}
           strokeColor={GlobalStyles.colors.secondary}
           lineDashPattern={[1, 0]}
         />
@@ -100,19 +100,19 @@ const styles = StyleSheet.create({
   },
   customMarker: {
     alignItems: "center",
-    width: 100, // Adjust size as needed
+    width: 100, 
     padding: 5,
   },
   markerImage: {
-    width: 40, // Adjust size as needed
-    height: 40, // Adjust size as needed
-    borderRadius: 20, // Half of width/height to make it round
+    width: 40, 
+    height: 40, 
+    borderRadius: 20, 
     borderWidth: 2,
     borderColor: "white",
   },
   markerText: {
     color: "#333",
-    fontSize: 12, // Adjust as needed
+    fontSize: 12, 
     marginTop: 5,
   },
 });

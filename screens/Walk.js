@@ -131,7 +131,7 @@ export default function Walk() {
         setDistance(totalDistance);
 
         setShowMonitor(true);
-        
+
         handleCenterMap();
 
         writeToDB("walkRecord", {
@@ -215,7 +215,7 @@ export default function Walk() {
       >
         <Polyline
           coordinates={positions}
-          strokeWidth={3}
+          strokeWidth={8}
           strokeColor={GlobalStyles.colors.secondary}
           lineDashPattern={[1, 0]}
         />
