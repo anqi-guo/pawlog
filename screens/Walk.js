@@ -225,7 +225,7 @@ export default function Walk() {
         <Polyline
           coordinates={positions}
           strokeWidth={3}
-          strokeColor="blue"
+          strokeColor={GlobalStyles.colors.secondary}
           lineDashPattern={[1, 0]}
         />
       </MapView>

@@ -47,7 +47,7 @@ export default function Map({params}) {
         <Polyline
           coordinates={positions}
           strokeWidth={3}
-          strokeColor="blue"
+          strokeColor={GlobalStyles.colors.secondary}
           lineDashPattern={[1, 0]}
         />
         <Marker
