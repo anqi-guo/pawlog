@@ -108,16 +108,6 @@ export async function getSpendRecordsFromLastWeek() {
   ]);
 }
 
-export async function getAllWalkRecords() {
-  return await readFromDB("walkRecord", null,
-    [orderBy("startTime", "desc")]);
-}
-
-export async function getAllSpendRecords() {
-  return await readFromDB("spendRecord", null, 
-    [orderBy("date", "desc")]);
-}
-
 // Update
 export async function updateSpendRecordToDB(documentId, data) {
   const docRef = doc(
