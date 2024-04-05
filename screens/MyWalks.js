@@ -9,6 +9,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigation } from "@react-navigation/native";
 import { onSnapshot, collection, doc } from "firebase/firestore";
 import { database, auth } from "../firebase-files/firebaseSetup";
+import { GlobalStyles } from "../constants/styles";
 
 export default function MyWalks() {
   const [myWalks, setMyWalks] = useState([]);
@@ -58,10 +59,8 @@ export default function MyWalks() {
             onPress={() => pressHandler(item.id)}
             style={styles.walkItem}
           >
-            <Text>
-              [{item.startTime}][{item.duration} seconds][{item.distance}{" "}
-              meters]
-            </Text>
+            <Text style={styles.headerText}>{item.startTime}</Text>
+            <Text style={styles.text}>Duration: {item.duration} seconds; Distance: {item.distance} meters</Text>
           </TouchableOpacity>
         )}
       />
@@ -72,7 +71,21 @@ export default function MyWalks() {
 const styles = StyleSheet.create({
   walkItem: {
     padding: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: "#ccc",
+    borderWidth: 1,
+    borderColor: GlobalStyles.colors.secondary,
+    borderRadius: 10,
+    backgroundColor: GlobalStyles.colors.white,
+    margin: 5,
+  },
+  headerText: {
+    fontSize: 20,
+    color: GlobalStyles.colors.secondary,
+    fontWeight: "bold",
+    margin: 5,
+  },
+  text: {
+    fontSize: 16,
+    color: GlobalStyles.colors.secondary,
+    margin: 5,
   },
 });
