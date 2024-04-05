@@ -67,14 +67,6 @@ export default function Map({ params }) {
           title="End"
         />
       </MapView>
-      <View style={styles.monitorContainer}>
-        <Monitor
-          startTime={startTime}
-          duration={duration}
-          positions={positions}
-          distance={distance}
-        />
-      </View>
     </View>
   );
 }
