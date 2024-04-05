@@ -2,6 +2,8 @@ import { StyleSheet, View } from "react-native";
 import React, { useState, useEffect } from "react";
 import MapView, { Marker, Polyline } from "react-native-maps";
 import Monitor from "./Monitor";
+import { G } from "react-native-svg";
+import { GlobalStyles } from "../../constants/styles";
 
 export default function Map({ params }) {
   const { 
@@ -90,9 +92,9 @@ const styles = StyleSheet.create({
     position: "absolute",
     width: "100%",
     top: "10%",
-    backgroundColor: "rgba(255, 255, 255, 0.7)",
+    backgroundColor: GlobalStyles.colors.white,
     padding: 10,
-    borderRadius: 10,
     zIndex: 100,
+    opacity: 0.8,
   },
 });
