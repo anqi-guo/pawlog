@@ -11,13 +11,15 @@ export default function Monitor({ duration, distance }) {
   );
 }
 
+
 const styles = StyleSheet.create({
   container: {
-    alignItems: "center",
     marginTop: 20,
   },
   text: {
     fontSize: 18,
     marginBottom: 10,
+    fontWeight: "bold",
+    marginLeft: 35,
   },
 });
