@@ -84,7 +84,8 @@ const styles = StyleSheet.create({
     fontSize: 20,
     color: GlobalStyles.colors.secondary,
     fontWeight: "bold",
-    margin: 5,
+    marginHorizontal: 5,
+    marginBottom: 10,
   },
   text: {
     fontSize: 16,

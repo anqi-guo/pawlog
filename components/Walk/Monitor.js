@@ -20,6 +20,6 @@ const styles = StyleSheet.create({
     fontSize: 18,
     marginBottom: 10,
     fontWeight: "bold",
-    marginLeft: 35,
+    marginLeft: 90,
   },
 });

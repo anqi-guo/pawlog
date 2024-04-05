@@ -51,7 +51,7 @@ export default function Walk() {
       quality: 0.5,
     });
 
-    if (!image.cancelled) {
+    if (!image.canceled) {
       navigation.navigate("PhotoForm", {
         imageUri: image.assets[0].uri,
         location: currentLocation,
