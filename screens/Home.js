@@ -4,14 +4,28 @@ import { GlobalStyles } from "../constants/styles";
 import WalkReport from "../components/Walk/WalkReport";
 import SpendReport from "../components/Spend/SpendReport";
 import Weather from "../components/Weather";
+import {
+  useFocusEffect,
+  useIsFocused,
+} from "@react-navigation/native";
 
 export default function Home() {
   const { width, height } = Dimensions.get("window");
+  const [focused, setFocused] = useState(false);
+  const isFocused = useIsFocused();
+
+  useFocusEffect(() => {
+    if (!isFocused) {
+      setFocused(true);
+    }
+  });
+
   return (
     <View style={styles.container}>
       <View style={{ height: height * 0.2 }}>
         <Weather />
       </View>
+      {isFocused && (
       <ScrollView>
         <View style={{ height: height * 0.4 }}>
           <SpendReport />
@@ -22,7 +36,7 @@ export default function Home() {
         <View style={{ height: height * 0.4 }}>
           <WalkReport attribute="duration" />
         </View>
-      </ScrollView>
+      </ScrollView> )}
     </View>
   );
 }
