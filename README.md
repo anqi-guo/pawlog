@@ -157,3 +157,9 @@ The app includes a feature for notifications.
 
 - Consider add total spend and walk data in home page, replace the location logos.
 - Consider add current weather in home page, and push notifications with weather info.
+
+## API Key
+weatherApiKey="8ec483ffe9a4481fa9c212728240504"
+
+## Firebase Rule
+allow create, read, write, delete: if request.auth != null

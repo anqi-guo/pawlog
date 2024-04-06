@@ -21,7 +21,7 @@ export default function Weather() {
       
       const location = await Location.getCurrentPositionAsync({});
       
-      const apiUrl = `${weatherApi}/v1/forecast.json?key=${weatherApiKey}&q=${location.coords.latitude},${location.coords.longitude}&aqi=no`;
+      const apiUrl = `https://api.weatherapi.com/v1/forecast.json?key=${weatherApiKey}&q=${location.coords.latitude},${location.coords.longitude}&aqi=no`;
       
       const response = await axios.get(apiUrl);
       
