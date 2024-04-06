@@ -87,13 +87,11 @@ export default function WalkReport({ attribute }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: GlobalStyles.colors.light_grey,
+    //backgroundColor: GlobalStyles.colors.lime,
     justifyContent: "center",
     alignItems: "center",
     marginHorizontal: 10,
     marginBottom: 10,
-    borderRadius: 10,
-    padding: 10,
   },
   title: {
     fontSize: 20,
