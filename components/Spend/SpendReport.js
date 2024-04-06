@@ -2,26 +2,33 @@ import { StyleSheet, Text, View } from "react-native";
 import { useState, useEffect } from "react";
 import { PieChartComponent } from "../../util/charts";
 import { GlobalStyles } from "../../constants/styles";
-import { getRecordsFromLastWeek } from "../../firebase-files/firebaseHelper";
+import { database, auth} from "../../firebase-files/firebaseSetup";
+import { collection, query, where, onSnapshot } from "firebase/firestore";
 
 export default function SpendReport() {
   const [data, setData] = useState([]);
 
-  // Fetch spend records from the last week
   useEffect(() => {
-    const fetchRecords = async () => {
-      const records = await getRecordsFromLastWeek("spendRecord", "date");
-      const formattedData = records.map((item) => {
-        return {
-          category: item.category,
-          amount: item.price,
-        };
-      });
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() - 7);
+    const q = query(collection(database, "users", auth.currentUser.uid, "spendRecord"), where("date", ">=", startDate));
+    const unsubscribe = onSnapshot(q, (querySnapshot) => {
+        const records = querySnapshot.docs.map((doc) => doc.data());
+        const formattedData = records.map((item) => {
+          return {
+            category: item.category,
+            amount: item.price,
+          };
+        });
 
-      const groupedData = groupData(formattedData);
-      setData(groupedData);
-    };
-    fetchRecords();
+        const groupedData = groupData(formattedData);
+        setData(groupedData);
+      },
+      (error) => {
+        console.log("Error fetching spend records:", error);
+      }
+    );
+    return () => unsubscribe();
   }, []);
 
   // Group the data by category

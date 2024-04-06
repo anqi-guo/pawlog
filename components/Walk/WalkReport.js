@@ -1,8 +1,9 @@
 import { StyleSheet, Text, View, Pressable } from "react-native";
 import React, { useEffect, useState } from "react";
-import { getRecordsFromLastWeek } from "../../firebase-files/firebaseHelper";
 import { BarChartComponent } from "../../util/charts";
 import { GlobalStyles } from "../../constants/styles";
+import { database, auth} from "../../firebase-files/firebaseSetup";
+import { collection, query, where, onSnapshot } from "firebase/firestore";
 
 export default function WalkReport() {
   const [distance, setDistance] = useState({
@@ -16,8 +17,11 @@ export default function WalkReport() {
   const [distanceVisible, setDistanceVisible] = useState(true);
 
   useEffect(() => {
-    const fetchRecords = async () => {
-      const records = await getRecordsFromLastWeek("walkRecord", "startTime");
+    const startDate = new Date();
+    startDate.setDate(startDate.getDate() - 7);
+    const q = query(collection(database, "users", auth.currentUser.uid, "walkRecord"), where("startTime", ">=", startDate));
+    const unsubscribe = onSnapshot(q, (querySnapshot) => {
+      const records = querySnapshot.docs.map((doc) => doc.data());
       const formattedData = records.map((item) => {
         return {
           startDate: item.startTime.toDate().toISOString().slice(5, 10),
@@ -31,8 +35,9 @@ export default function WalkReport() {
 
       setDistance(formattedDistance);
       setDuration(formattedDuration);
-    };
-    fetchRecords();
+      }
+    );
+    return () => unsubscribe();
   }, []);
 
   function groupData(dataArray, key) {

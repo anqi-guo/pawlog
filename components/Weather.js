@@ -11,8 +11,6 @@ export default function Weather() {
     getWeather();
   }, []);
 
-  console.log(weather);
-
   async function getWeather() {
     try {
       const { status } = await Location.requestForegroundPermissionsAsync();
@@ -23,7 +21,7 @@ export default function Weather() {
       
       const location = await Location.getCurrentPositionAsync({});
       
-      const apiUrl = `${weatherApi}/v1/current.json?key=${weatherApiKey}&q=${location.coords.latitude},${location.coords.longitude}&aqi=no`;
+      const apiUrl = `${weatherApi}/v1/forecast.json?key=${weatherApiKey}&q=${location.coords.latitude},${location.coords.longitude}&aqi=no`;
       
       const response = await axios.get(apiUrl);
       
@@ -72,14 +70,53 @@ export default function Weather() {
 
   
   return (
-    <View>
-      <Text>City: {weather.location.name}</Text>
-      <Text>Condition: {getWeatherEmoji(weather.current.condition.text)}</Text>
-      <Text>Current Temperature: {weather.current.temp_c}</Text>
-      <Text>Feels Like: {weather.current.feelslike_c}</Text>
-      <Text>Wind: {weather.current.wind_kph}</Text>
+    <View style={styles.container}>
+      <View style={{flex:1, justifyContent: "center"}}>
+        <Text style={styles.cityText}>{weather.location.name}</Text>
+        <Text style={styles.tempText}>{weather.current.temp_c}˚</Text>
+      </View>
+      <View style={{flex:1, alignItems:"flex-end", justifyContent: "center"}}>
+        <Text style={styles.weatherIcon}>{getWeatherEmoji(weather.current.condition.text)}</Text>
+        <Text style={styles.conditionText}>{weather.current.condition.text}</Text>
+        <Text style={styles.forecastText}>H: {weather.forecast.forecastday[0].day.maxtemp_c}˚ L: {weather.forecast.forecastday[0].day.mintemp_c}˚</Text>
+      </View>
     </View>
   )
 }
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    flexDirection: "row",
+    padding: 15,
+    justifyContent: "space-between",
+    backgroundColor: "#76b5c5",
+    margin: 10,
+    borderRadius: 10,
+  },
+  cityText: {
+    color:"white", 
+    fontWeight:"bold", 
+    fontSize:20
+  },
+  tempText: {
+    color: "white",
+    fontSize: 50,
+    fontWeight: "bold",
+  },
+  weatherIcon: {
+    fontSize: 25,
+  },
+  conditionText: {
+    color: "white",
+    fontSize: 15,
+    fontWeight: "bold",
+  },
+  forecastText: {
+    marginTop: 5,
+    color: "white",
+    fontSize: 15,
+    fontWeight: "bold",
+  },
+
+})
