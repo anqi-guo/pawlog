@@ -46,14 +46,19 @@ const Photo = ({ photo, onDeleted }) => {
         />
     </TouchableHighlight>
     <Modal visible={isFullScreen} animationType="fade">
-      <TouchableHighlight onPress={() => setIsFullScreen(false)} style={styles.modalContainer}>
+      <TouchableHighlight 
+        onPress={() => setIsFullScreen(false)} 
+        style={styles.modalContainer}
+      >
         <Image 
           source={{ uri: photo.imageUrl }} 
           style={styles.fullScreenImage} 
           resizeMode="contain"   
         />
       </TouchableHighlight>
-      <Text style={{backgroundColor:"white"}}>{address}</Text>
+      <View style={styles.address}>
+        <Text>📍{address}</Text>
+      </View>
     </Modal>
     </View>
   );
@@ -87,10 +92,12 @@ const styles = StyleSheet.create({
     width: Dimensions.get('window').width,
     height: Dimensions.get('window').height,
   },
-  closeButton: {
+  address: {
     position: 'absolute',
-    top: 20,
-    right: 20,
+    top: 130,
+    left: 40,
+    backgroundColor: 'white',
+    padding: 10,
   },
 });
 
