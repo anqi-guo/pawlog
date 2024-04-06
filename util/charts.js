@@ -8,6 +8,7 @@ import {
   ContributionGraph,
   StackedBarChart,
 } from "react-native-chart-kit";
+import { GlobalStyles } from "../constants/styles";
 
 const screenWidth = Dimensions.get("window").width;
 const chartConfig = {
@@ -16,10 +17,9 @@ const chartConfig = {
 const colors = ["#f08080", "#ffd700", "#20b2aa", "#87ceeb", "#9370db"];
 
 export function BarChartComponent({ data, title, color }) {
-  //console.log("barchart:", data);
   const chartConfig = {
-    backgroundGradientFrom: "#ffffff", // Start background color
-    backgroundGradientTo: "#ffffff", // End background color
+    backgroundGradientFrom: GlobalStyles.colors.light_grey, // Start background color
+    backgroundGradientTo: GlobalStyles.colors.light_grey, // End background color
     color: (opacity = 1) => colors[color], // Color of the bars
     labelColor: (opacity = 1) => `rgba(0, 0, 0, 1)`,
     barPercentage: 0.7,

@@ -1,113 +1,97 @@
 import { StyleSheet, Text, View, Pressable } from "react-native";
 import React, { useEffect, useState } from "react";
-import { BarChartComponent } from "../../util/charts";
 import { GlobalStyles } from "../../constants/styles";
-import { database, auth} from "../../firebase-files/firebaseSetup";
+import { database, auth } from "../../firebase-files/firebaseSetup";
 import { collection, query, where, onSnapshot } from "firebase/firestore";
+import { BarChart } from "react-native-gifted-charts";
+import { getMonday, capitalizeFirstLetter } from "../../util/helper";
 
-export default function WalkReport() {
-  const [distance, setDistance] = useState({
-    labels: [],
-    datasets: [{ data: [] }],
-  });
-  const [duration, setDuration] = useState({
-    labels: [],
-    datasets: [{ data: [] }],
-  });
-  const [distanceVisible, setDistanceVisible] = useState(true);
+export default function WalkReport({ attribute }) {
+  const [data, setData] = useState([]);
+  const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
   useEffect(() => {
-    const startDate = new Date();
-    startDate.setDate(startDate.getDate() - 7);
-    const q = query(collection(database, "users", auth.currentUser.uid, "walkRecord"), where("startTime", ">=", startDate));
+    const startDate = getMonday();
+    const q = query(
+      collection(database, "users", auth.currentUser.uid, "walkRecord"),
+      where("startTime", ">=", startDate)
+    );
     const unsubscribe = onSnapshot(q, (querySnapshot) => {
       const records = querySnapshot.docs.map((doc) => doc.data());
-      const formattedData = records.map((item) => {
+      const ungroupedData = records.map((item) => {
         return {
-          startDate: item.startTime.toDate().toISOString().slice(5, 10),
-          distance: item.distance,
-          duration: item.duration,
+          label: weekdays[item.startTime.toDate().getDay()],
+          value: item[attribute],
         };
       });
-
-      const formattedDistance = groupData(formattedData, "distance");
-      const formattedDuration = groupData(formattedData, "duration");
-
-      setDistance(formattedDistance);
-      setDuration(formattedDuration);
-      }
-    );
+      const groupedData = groupData(ungroupedData);
+      setData(groupedData);
+    });
     return () => unsubscribe();
   }, []);
 
-  function groupData(dataArray, key) {
-    const groupedData = { labels: [], datasets: [{ data: [] }] };
-    // Get all unique dates
-    dataArray.forEach((item) => {
-      if (!groupedData.labels.includes(item.startDate)) {
-        groupedData.labels.push(item.startDate);
-        groupedData.datasets[0].data.push(0); // Initialize data array with 0 for each unique date
-      }
-
-      // Find index of startDate in labels array
-      const index = groupedData.labels.indexOf(item.startDate);
-
-      // Add data
-      groupedData.datasets[0].data[index] += item[key];
-    });
-
-    return groupedData;
+  function initializeWeekdaysArray() {
+    return weekdays.map((day) => ({
+      label: day,
+      value: 0,
+    }));
   }
 
-  //console.log("distance:", distance);
+  function groupData(inputData) {
+    // Initialize an object to store cumulative distances by startDate
+    const data = {};
+
+    // Iterate over each item in the input data
+    inputData.forEach((item) => {
+      if (!data[item.label]) {
+        data[item.label] = 0; // Initialize cumulative distance to zero for new startDate
+      }
+      data[item.label] += item.value; // Add distance to cumulative total for the startDate
+    });
+
+    const weeklyData = initializeWeekdaysArray();
+    weeklyData.forEach((day, index) => {
+      if (data[day.label]) {
+        day.value = data[day.label];
+      }
+    });
+
+    return weeklyData;
+  }
 
   return (
-    <View>
-      <View style={styles.walkButtonContainer}>
-        <Pressable
-          onPress={() => setDistanceVisible(true)}
-          style={[
-            {
-              backgroundColor: distanceVisible
-                ? "white"
-                : GlobalStyles.colors.light_grey,
-            },
-            styles.walkButton,
-          ]}
-        >
-          <Text>Distance</Text>
-        </Pressable>
-        <Pressable
-          onPress={() => setDistanceVisible(false)}
-          style={[
-            {
-              backgroundColor: distanceVisible
-                ? GlobalStyles.colors.light_grey
-                : "white",
-            },
-            styles.walkButton,
-          ]}
-        >
-          <Text>Duration</Text>
-        </Pressable>
-      </View>
-      {distanceVisible ? (
-        <BarChartComponent data={distance} color={3} />
-      ) : (
-        <BarChartComponent data={duration} color={4} />
-      )}
+    <View style={styles.container}>
+      <Text style={styles.title}>
+        Weekly {capitalizeFirstLetter(attribute)} Report
+      </Text>
+      <BarChart
+        barWidth={22}
+        noOfSections={3}
+        barBorderRadius={4}
+        frontColor="#177AD5"
+        data={data}
+        yAxisThickness={0}
+        xAxisThickness={0}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  walkButtonContainer: {
-    flexDirection: "row",
-    justifyContent: "space-around",
-  },
-  walkButton: {
+  container: {
     flex: 1,
+    backgroundColor: GlobalStyles.colors.light_grey,
+    justifyContent: "center",
     alignItems: "center",
-    paddingVertical: 10,
+    marginHorizontal: 10,
+    marginBottom: 10,
+    borderRadius: 10,
+    padding: 10,
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginBottom: 30,
   },
 });

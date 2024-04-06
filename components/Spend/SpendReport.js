@@ -2,17 +2,22 @@ import { StyleSheet, Text, View } from "react-native";
 import { useState, useEffect } from "react";
 import { PieChartComponent } from "../../util/charts";
 import { GlobalStyles } from "../../constants/styles";
-import { database, auth} from "../../firebase-files/firebaseSetup";
+import { database, auth } from "../../firebase-files/firebaseSetup";
 import { collection, query, where, onSnapshot } from "firebase/firestore";
+import { getMonday } from "../../util/helper";
 
 export default function SpendReport() {
   const [data, setData] = useState([]);
 
   useEffect(() => {
-    const startDate = new Date();
-    startDate.setDate(startDate.getDate() - 7);
-    const q = query(collection(database, "users", auth.currentUser.uid, "spendRecord"), where("date", ">=", startDate));
-    const unsubscribe = onSnapshot(q, (querySnapshot) => {
+    const startDate = getMonday();
+    const q = query(
+      collection(database, "users", auth.currentUser.uid, "spendRecord"),
+      where("date", ">=", startDate)
+    );
+    const unsubscribe = onSnapshot(
+      q,
+      (querySnapshot) => {
         const records = querySnapshot.docs.map((doc) => doc.data());
         const formattedData = records.map((item) => {
           return {
@@ -47,6 +52,7 @@ export default function SpendReport() {
   // console.log("spend report:",data)
   return (
     <View style={styles.container}>
+      <Text style={styles.title}>Weekly Spend Report</Text>
       <PieChartComponent data={data} />
     </View>
   );
@@ -55,14 +61,16 @@ export default function SpendReport() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: GlobalStyles.colors.white,
+    backgroundColor: GlobalStyles.colors.light_grey,
     justifyContent: "center",
+    marginHorizontal: 10,
+    marginBottom: 10,
+    borderRadius: 10,
   },
   title: {
     fontSize: 20,
     fontWeight: "bold",
     textAlign: "center",
     marginBottom: 10,
-    marginTop: 30,
   },
 });

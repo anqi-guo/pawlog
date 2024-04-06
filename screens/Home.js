@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View, ScrollView, Dimensions } from "react-native";
 import React, { useState } from "react";
 import { GlobalStyles } from "../constants/styles";
 import WalkReport from "../components/Walk/WalkReport";
@@ -6,21 +6,24 @@ import SpendReport from "../components/Spend/SpendReport";
 import Weather from "../components/Weather";
 
 export default function Home() {
-
+  const { width, height } = Dimensions.get("window");
   return (
     <View style={styles.container}>
-      <Weather />
-      <View style={styles.summaryInfo}>
-        <View style={{ flex: 1 }}>
-          <Text style={styles.titleItem}>Weekly Report</Text>
+      <View style={{ height: height * 0.2 }}>
+        <Weather />
+      </View>
+      <ScrollView>
+        <View style={{ height: height * 0.4 }}>
           <SpendReport />
         </View>
-        <View style={{ flex: 1, marginTop: 10 }}>
-          <Text style={styles.titleItem}>Weekly Walk</Text>
-          <WalkReport />
+        <View style={{ height: height * 0.4 }}>
+          <WalkReport attribute="distance" />
         </View>
-      </View>
-     </View>
+        <View style={{ height: height * 0.4 }}>
+          <WalkReport attribute="duration" />
+        </View>
+      </ScrollView>
+    </View>
   );
 }
 
@@ -30,14 +33,13 @@ const styles = StyleSheet.create({
     backgroundColor: GlobalStyles.colors.white,
     justifyContent: "center",
   },
-  summaryInfo: {
-    flex: 5,
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "space-evenly",
-    marginLeft: 15,
-    marginRight: 10,
-  },
+  // summaryInfo: {
+  //   flexDirection: "column",
+  //   alignItems: "center",
+  //   justifyContent: "space-evenly",
+  //   marginLeft: 15,
+  //   marginRight: 10,
+  // },
   iconContainer: {
     flexDirection: "row",
     justifyContent: "space-around",
@@ -57,6 +59,5 @@ const styles = StyleSheet.create({
     fontSize: GlobalStyles.fontSizes.large,
     alignSelf: "center",
     margin: 10,
-
   },
 });

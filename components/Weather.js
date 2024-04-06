@@ -39,7 +39,7 @@ export default function Weather() {
     rain: "🌧",
     snow: "🌨",
     fog: "🌫",
-    moon: "🌝",
+    clear: "🌝",
     thunderstorms: "🌩",
     tornado: "🌪",
     hurricane: "🌀",
@@ -62,7 +62,7 @@ export default function Weather() {
 
   if (!weather) {
     return (
-      <View>
+      <View style={styles.container}>
         <Text>Loading Weather...</Text>
       </View>
     );
