@@ -24,9 +24,12 @@ export default function PhotoForm({ route }) {
         {imageUri && <Image style={styles.image} source={{ uri: imageUri }} />}
       </View>
       <Text>{address || "Resolving address..."}</Text>
+      <View>
       <TouchableOpacity onPress={handleSave} style={styles.button}>
         <Text style={styles.buttonText}>Save Photo</Text>
       </TouchableOpacity>
+      </View>
+
     </View>
   );
 }
