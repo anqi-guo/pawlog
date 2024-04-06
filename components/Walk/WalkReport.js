@@ -68,10 +68,17 @@ export default function WalkReport({ attribute }) {
         barWidth={22}
         noOfSections={3}
         barBorderRadius={4}
-        frontColor="#177AD5"
+        frontColor={GlobalStyles.colors.primary}
         data={data}
         yAxisThickness={0}
         xAxisThickness={0}
+        focusBarOnPress={true}
+        focusedBarConfig={{color: GlobalStyles.colors.secondary, thickness: 2}}
+        disableScroll={true}
+        renderTooltip={(item) => {
+          return <Text>{item.value}</Text>;
+        }}
+        yAxisExtraHeight={20}
       />
     </View>
   );
