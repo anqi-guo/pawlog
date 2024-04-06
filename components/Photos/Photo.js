@@ -3,15 +3,20 @@ import {
   View,
   Text,
   Image,
-  TouchableOpacity,
+  TouchableHighlight,
   StyleSheet,
   Alert,
+  Dimensions,
+  Modal
 } from "react-native";
 import { deletePhoto } from "../../firebase-files/photoService";
 import useAddress from "../../util/useAddress";
+import { add } from "@shopify/react-native-skia";
 
 const Photo = ({ photo, onDeleted }) => {
   const address = useAddress(photo.location.latitude, photo.location.longitude);
+  const width = Dimensions.get("window").width;
+  const [isFullScreen, setIsFullScreen] = useState(false);
 
   // Function to delete the photo
   const handleDelete = async () => {
@@ -25,13 +30,31 @@ const Photo = ({ photo, onDeleted }) => {
     }
   };
 
+  function fullImageHandler() {
+    setIsFullScreen(true);
+  }
+
   return (
-    <View style={styles.photoContainer}>
-      <Image source={{ uri: photo.imageUrl }} style={styles.image} />
-      <Text>{address || "Resolving address..."}</Text>
-      <TouchableOpacity style={styles.button} onPress={handleDelete}>
-        <Text style={styles.buttonText}>Delete</Text>
-      </TouchableOpacity>
+    <View>
+    <TouchableHighlight 
+      onPress={fullImageHandler}
+      onLongPress={handleDelete}
+    >
+      <Image 
+        source={{ uri: photo.imageUrl }} 
+        style={{width:width/3, height:width/3}} 
+        />
+    </TouchableHighlight>
+    <Modal visible={isFullScreen} animationType="fade">
+      <TouchableHighlight onPress={() => setIsFullScreen(false)} style={styles.modalContainer}>
+        <Image 
+          source={{ uri: photo.imageUrl }} 
+          style={styles.fullScreenImage} 
+          resizeMode="contain"   
+        />
+      </TouchableHighlight>
+      <Text style={{backgroundColor:"white"}}>{address}</Text>
+    </Modal>
     </View>
   );
 };
@@ -42,8 +65,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   image: {
-    width: 200,
-    height: 200,
+    width: 100,
+    height: 100,
   },
   button: {
     marginTop: 10,
@@ -53,6 +76,21 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: "white",
+  },
+  modalContainer: {
+    flex: 1,
+    backgroundColor: 'black',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  fullScreenImage: {
+    width: Dimensions.get('window').width,
+    height: Dimensions.get('window').height,
+  },
+  closeButton: {
+    position: 'absolute',
+    top: 20,
+    right: 20,
   },
 });
 

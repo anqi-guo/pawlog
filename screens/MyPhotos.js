@@ -24,6 +24,8 @@ const MyPhotos = () => {
   return (
     <View style={styles.container}>
       <FlatList
+        horizontal={false}
+        numColumns={3}
         data={photos}
         keyExtractor={(item) => item.id.toString()}
         renderItem={({ item }) => (
@@ -39,10 +41,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  listContainer: {
-    padding: 10,
-    alignItems: "center",
-  },
+  
 });
 
 export default MyPhotos;
