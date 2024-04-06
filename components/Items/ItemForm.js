@@ -264,10 +264,4 @@ const styles = StyleSheet.create({
     marginTop: 10,
     justifyContent: "space-around",
   },
-  deleteArea: {
-    flex: 1,
-    alignItems: "center",
-    flexDirection: "column",
-    justifyContent: "space-evenly",
-  },
 });
