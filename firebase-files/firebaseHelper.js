@@ -23,7 +23,6 @@ export async function writeToDB(collectionName, data) {
         collection(database, "users", auth.currentUser.uid, collectionName),
         data
       );
-      // console.log(`writing to ${collectionName}: ${docRef.id}`);
     } else {
       const docRef = await setDoc(
         doc(database, "users", auth.currentUser.uid),
@@ -32,30 +31,17 @@ export async function writeToDB(collectionName, data) {
           fullName: data.fullName,
         }
       );
-      // console.log(`writing to users: ${docRef.id}`);
     }
   } catch (err) {
     console.log(err);
   }
 }
 
-export async function writeSpendRecord(data) {
-  writeToDB("spendRecord", data);
-}
-
-export async function writeWalkRecord(data) {
-  writeToDB("walkRecord", data);
-}
-
-export async function writeUserToDB(data) {
-  writeToDB("users", data);
-}
-
 // Read
 export async function readFromDB(
   collectionName,
   documentId,
-  queryConditions = null,
+  queryConditions = null
 ) {
   try {
     const parentDocRef = doc(database, "users", auth.currentUser.uid);
@@ -88,43 +74,21 @@ export async function readFromDB(
   }
 }
 
-export async function getWalkRecord(id) {
-  return await readFromDB("walkRecord", id);
-}
-
-export async function getWalkRecordsFromLastWeek() {
+export async function getRecordsFromLastWeek(collectionName, dateAttribute) {
   const startDate = new Date();
   startDate.setDate(startDate.getDate() - 7);
-  return await readFromDB("walkRecord", null, [
-    where("startTime", ">=", startDate),
+  return await readFromDB(collectionName, null, [
+    where(dateAttribute, ">=", startDate),
   ]);
-}
-
-export async function getSpendRecordsFromLastWeek() {
-  const startDate = new Date();
-  startDate.setDate(startDate.getDate() - 7);
-  return await readFromDB("spendRecord", null, [
-    where("date", ">=", startDate),
-  ]);
-}
-
-export async function getAllWalkRecords() {
-  return await readFromDB("walkRecord", null,
-    [orderBy("startTime", "desc")]);
-}
-
-export async function getAllSpendRecords() {
-  return await readFromDB("spendRecord", null, 
-    [orderBy("date", "desc")]);
 }
 
 // Update
-export async function updateSpendRecordToDB(documentId, data) {
+export async function updateToDB(collectionName, documentId, data) {
   const docRef = doc(
     database,
     "users",
     auth.currentUser.uid,
-    "spendRecord",
+    collectionName,
     documentId
   );
 
@@ -136,14 +100,14 @@ export async function updateSpendRecordToDB(documentId, data) {
 }
 
 // Delete
-export async function deleteSpendRecordToDB(id) {
+export async function deleteFromDB(collectionName, documentId) {
   try {
     const docRef = doc(
       database,
       "users",
       auth.currentUser.uid,
-      "spendRecord",
-      id
+      collectionName,
+      documentId
     );
     await deleteDoc(docRef);
   } catch (err) {

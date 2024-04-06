@@ -13,7 +13,7 @@ import { useNavigation } from "@react-navigation/native";
 import { TouchableOpacity } from "react-native";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase-files/firebaseSetup";
-import { writeUserToDB } from "../firebase-files/firebaseHelper";
+import { writeToDB } from "../firebase-files/firebaseHelper";
 import { updateProfile } from "firebase/auth";
 
 export default function SignUp() {
@@ -40,7 +40,7 @@ export default function SignUp() {
       await updateProfile(auth.currentUser, {
         displayName: fullName,
       });
-      writeUserToDB({ fullName: fullName });
+      writeToDB("users", { fullName: fullName })
       navigation.replace("Back");
     } catch (error) {
       if (error.code === "auth/email-already-in-use") {

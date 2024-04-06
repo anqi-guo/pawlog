@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
   button: {
     backgroundColor: GlobalStyles.colors.secondary,
     padding: 10,
-    width: 100,
+    width: 120,
   },
   buttonText: {
     color: "white",

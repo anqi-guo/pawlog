@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from "react";
 import MapView, { Marker, Polyline } from "react-native-maps";
 import * as Location from "expo-location";
 import Monitor from "../components/Walk/Monitor";
-import { writeWalkRecord } from "../firebase-files/firebaseHelper";
+import { writeToDB } from "../firebase-files/firebaseHelper";
 import * as turf from "@turf/turf";
 import { useRoute, useNavigation } from "@react-navigation/native";
 import {
@@ -11,6 +11,8 @@ import {
   useCameraPermissions,
   PermissionStatus,
 } from "expo-image-picker";
+import { GlobalStyles } from "../constants/styles";
+import { FontAwesome5 } from '@expo/vector-icons';
 
 export default function Walk() {
   const navigation = useNavigation();
@@ -25,6 +27,7 @@ export default function Walk() {
   const [cameraPermissionInformation, requestPermission] =
     useCameraPermissions();
   const [markedPhoto, setMarkedPhoto] = useState(null);
+  const [photoWalkId, setPhotoWalkId] = useState(0);
 
   useEffect(() => {
     if (route.params?.photo) {
@@ -49,10 +52,11 @@ export default function Walk() {
       quality: 0.5,
     });
 
-    if (!image.cancelled) {
+    if (!image.canceled) {
       navigation.navigate("PhotoForm", {
         imageUri: image.assets[0].uri,
         location: currentLocation,
+        photoWalkId,
       });
     }
   };
@@ -114,23 +118,35 @@ export default function Walk() {
   // Function to toggle tracking
   const handleToggleTracking = () => {
     if (isTracking) {
-      const totalDuration = Math.round((new Date() - startTime) / 1000);
-      setDuration(totalDuration);
+      setPhotoWalkId(0);
+      if (positions.length < 2) {
+        alert("You need to walk more to record a walk!");
+      } else {
+        const now = new Date();
 
-      const totalDistance = Math.round(calculateTotalDistance(positions));
-      setDistance(totalDistance);
+        const totalDuration = Math.round((now - startTime) / (1000 * 60));
+        setDuration(totalDuration);
 
-      setShowMonitor(true);
-      handleCenterMap();
-      writeWalkRecord({
-        startTime,
-        positions,
-        distance: totalDistance,
-        duration: totalDuration,
-      });
+        const totalDistance = Math.round(calculateTotalDistance(positions));
+        setDistance(totalDistance);
+
+        setShowMonitor(true);
+
+        handleCenterMap();
+
+        writeToDB("walkRecord", {
+          startTime,
+          endTime: now,
+          positions,
+          distance: totalDistance,
+          duration: totalDuration,
+          photoWalkId,
+          like: false,
+        });
+      }
     } else {
-      const today = new Date();
-      setStartTime(today);
+      setPhotoWalkId(new Date().toISOString());
+      setStartTime(new Date());
       setPositions([]);
       handleCenterMap();
       setShowMonitor(false);
@@ -197,41 +213,26 @@ export default function Walk() {
         followsUserLocation={true}
         provider="google"
       >
-        {markedPhoto && (
-          <Marker
-            coordinate={{
-              latitude: markedPhoto.location.latitude,
-              longitude: markedPhoto.location.longitude,
-            }}
-          >
-            <View style={styles.customMarker}>
-              <Image
-                source={{ uri: markedPhoto.imageUrl }}
-                style={styles.markerImage}
-              />
-              {/* Optionally display the address or other info here */}
-            </View>
-          </Marker>
-        )}
-
         <Polyline
           coordinates={positions}
-          strokeWidth={3}
-          strokeColor="blue"
+          strokeWidth={8}
+          strokeColor={GlobalStyles.colors.secondary}
           lineDashPattern={[1, 0]}
         />
       </MapView>
-      <TouchableOpacity style={styles.button} onPress={handleToggleTracking}>
-        <Text style={styles.buttonText}>{isTracking ? "End" : "Go"}</Text>
-      </TouchableOpacity>
       {showMonitor && (
         <View style={styles.monitorContainer}>
           <Monitor duration={duration} distance={distance} />
         </View>
       )}
-      <TouchableOpacity style={styles.button} onPress={openCamera}>
-        <Text style={styles.buttonText}>📷</Text>
-      </TouchableOpacity>
+      <View style={{ flexDirection: "row" }}>
+        <TouchableOpacity style={styles.button} onPress={handleToggleTracking}>
+          <Text style={styles.buttonText}>{isTracking ? "End" : "Go"}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.button} onPress={openCamera}>
+        <FontAwesome5 name="camera-retro" size={24} color="white" />
+        </TouchableOpacity>
+      </View>
     </View>
   );
 }
@@ -246,7 +247,7 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFillObject,
   },
   button: {
-    backgroundColor: "blue",
+    backgroundColor: GlobalStyles.colors.secondary,
     padding: 10,
     borderRadius: 40,
     width: 80,
@@ -268,22 +269,5 @@ const styles = StyleSheet.create({
     padding: 10,
     borderRadius: 10,
     zIndex: 100,
-  },
-  customMarker: {
-    alignItems: "center",
-    width: 100, // Adjust size as needed
-    padding: 5,
-  },
-  markerImage: {
-    width: 40, // Adjust size as needed
-    height: 40, // Adjust size as needed
-    borderRadius: 20, // Half of width/height to make it round
-    borderWidth: 2,
-    borderColor: "white",
-  },
-  markerText: {
-    color: "#333",
-    fontSize: 12, // Adjust as needed
-    marginTop: 5,
-  },
+  }
 });

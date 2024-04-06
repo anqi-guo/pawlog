@@ -2,26 +2,38 @@ import { StyleSheet, Text, View } from "react-native";
 import { useState, useEffect } from "react";
 import { PieChartComponent } from "../../util/charts";
 import { GlobalStyles } from "../../constants/styles";
-import { getSpendRecordsFromLastWeek } from "../../firebase-files/firebaseHelper";
+import { database, auth } from "../../firebase-files/firebaseSetup";
+import { collection, query, where, onSnapshot } from "firebase/firestore";
+import { getMonday } from "../../util/helper";
 
 export default function SpendReport() {
   const [data, setData] = useState([]);
 
-  // Fetch spend records from the last week
   useEffect(() => {
-    const fetchRecords = async () => {
-      const records = await getSpendRecordsFromLastWeek();
-      const formattedData = records.map((item) => {
-        return {
-          category: item.category,
-          amount: item.price,
-        };
-      });
+    const startDate = getMonday();
+    const q = query(
+      collection(database, "users", auth.currentUser.uid, "spendRecord"),
+      where("date", ">=", startDate)
+    );
+    const unsubscribe = onSnapshot(
+      q,
+      (querySnapshot) => {
+        const records = querySnapshot.docs.map((doc) => doc.data());
+        const formattedData = records.map((item) => {
+          return {
+            category: item.category,
+            amount: item.price,
+          };
+        });
 
-      const groupedData = groupData(formattedData);
-      setData(groupedData);
-    };
-    fetchRecords();
+        const groupedData = groupData(formattedData);
+        setData(groupedData);
+      },
+      (error) => {
+        console.log("Error fetching spend records:", error);
+      }
+    );
+    return () => unsubscribe();
   }, []);
 
   // Group the data by category
@@ -40,6 +52,7 @@ export default function SpendReport() {
   // console.log("spend report:",data)
   return (
     <View style={styles.container}>
+      <Text style={styles.title}>Weekly Spend Report</Text>
       <PieChartComponent data={data} />
     </View>
   );
@@ -48,14 +61,16 @@ export default function SpendReport() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: GlobalStyles.colors.white,
+    backgroundColor: GlobalStyles.colors.light_grey,
     justifyContent: "center",
+    marginHorizontal: 10,
+    marginBottom: 10,
+    borderRadius: 10,
   },
   title: {
     fontSize: 20,
     fontWeight: "bold",
     textAlign: "center",
     marginBottom: 10,
-    marginTop: 30,
   },
 });

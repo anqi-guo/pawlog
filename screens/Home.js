@@ -1,82 +1,42 @@
-import { StyleSheet, Text, View } from "react-native";
-//import moment from "moment";
+import { StyleSheet, Text, View, ScrollView, Dimensions } from "react-native";
 import React, { useState } from "react";
+import { GlobalStyles } from "../constants/styles";
+import WalkReport from "../components/Walk/WalkReport";
+import SpendReport from "../components/Spend/SpendReport";
+import Weather from "../components/Weather";
 import {
-  useNavigation,
   useFocusEffect,
   useIsFocused,
 } from "@react-navigation/native";
-import { GlobalStyles } from "../constants/styles";
-import IconButton from "../components/UI/IconButton";
-import WalkReport from "../components/Walk/WalkReport";
-import SpendReport from "../components/Spend/SpendReport";
 
 export default function Home() {
-  const navigation = useNavigation();
+  const { width, height } = Dimensions.get("window");
   const [focused, setFocused] = useState(false);
   const isFocused = useIsFocused();
 
-  //useFocusEffect to set the focused state to true
   useFocusEffect(() => {
     if (!isFocused) {
       setFocused(true);
     }
   });
-  function findParkHandler() {
-    console.log("findParkHandler");
-  }
-
-  function findVetHandler() {
-    console.log("findVetHandler");
-  }
-
-  function findGroceryHandler() {
-    console.log("findGroceryHandler");
-  }
 
   return (
     <View style={styles.container}>
-      {isFocused && (
-        <View style={styles.summaryInfo}>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.titleItem}>Weekly Spend</Text>
-            <SpendReport />
-          </View>
-          <View style={{ flex: 1, marginTop: 10 }}>
-            <Text style={styles.titleItem}>Weekly Walk</Text>
-            <WalkReport />
-          </View>
-        </View>
-      )}
-      <View style={styles.iconContainer}>
-        <View style={styles.iconWithLabel}>
-          <IconButton
-            icon="tree"
-            size={60}
-            color="#81b8a8"
-            onPress={findParkHandler}
-          />
-          <Text style={styles.iconLabel}>Parks</Text>
-        </View>
-        <View style={styles.iconWithLabel}>
-          <IconButton
-            icon="hospital-o"
-            size={60}
-            color="#81b8a8"
-            onPress={findVetHandler}
-          />
-          <Text style={styles.iconLabel}>Vet</Text>
-        </View>
-        <View style={styles.iconWithLabel}>
-          <IconButton
-            icon="shopping-basket"
-            size={50}
-            color="#81b8a8"
-            onPress={findGroceryHandler}
-          />
-          <Text style={styles.iconLabel}>Groceries</Text>
-        </View>
+      <View style={{ height: height * 0.2 }}>
+        <Weather />
       </View>
+      {isFocused && (
+      <ScrollView>
+        <View style={{ height: height * 0.4 }}>
+          <SpendReport />
+        </View>
+        <View style={{ height: height * 0.4 }}>
+          <WalkReport attribute="distance" />
+        </View>
+        <View style={{ height: height * 0.4 }}>
+          <WalkReport attribute="duration" />
+        </View>
+      </ScrollView> )}
     </View>
   );
 }
@@ -87,14 +47,13 @@ const styles = StyleSheet.create({
     backgroundColor: GlobalStyles.colors.white,
     justifyContent: "center",
   },
-  summaryInfo: {
-    flex: 5,
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "space-evenly",
-    marginLeft: 15,
-    marginRight: 10,
-  },
+  // summaryInfo: {
+  //   flexDirection: "column",
+  //   alignItems: "center",
+  //   justifyContent: "space-evenly",
+  //   marginLeft: 15,
+  //   marginRight: 10,
+  // },
   iconContainer: {
     flexDirection: "row",
     justifyContent: "space-around",
@@ -112,5 +71,7 @@ const styles = StyleSheet.create({
   titleItem: {
     fontWeight: "bold",
     fontSize: GlobalStyles.fontSizes.large,
+    alignSelf: "center",
+    margin: 10,
   },
 });

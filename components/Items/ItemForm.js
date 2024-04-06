@@ -9,9 +9,9 @@ import { useNavigation } from "@react-navigation/native";
 import { useEffect } from "react";
 import { FontAwesome } from "@expo/vector-icons";
 import {
-  writeSpendRecord,
-  updateSpendRecordToDB,
-  deleteSpendRecordToDB,
+  writeToDB,
+  updateToDB,
+  deleteFromDB,
 } from "../../firebase-files/firebaseHelper";
 
 export default function ItemForm({ item }) {
@@ -97,13 +97,13 @@ export default function ItemForm({ item }) {
         {
           text: "Yes",
           onPress: () => {
-            updateSpendRecordToDB(item.id, spendingItem);
+            updateToDB("spendRecord", item.id, spendingItem);
             navigation.goBack();
           },
         },
       ]);
     } else {
-      writeSpendRecord(spendingItem); //add a spending to database
+      writeToDB("spendRecord", spendingItem); //add a spending to database
       navigation.goBack(); //go back to previous page after "save"
     }
   };
@@ -118,7 +118,7 @@ export default function ItemForm({ item }) {
       {
         text: "Yes",
         onPress: () => {
-          deleteSpendRecordToDB(item.id);
+          deleteFromDB("spendRecord", item.id);
           navigation.goBack();
         },
       },
