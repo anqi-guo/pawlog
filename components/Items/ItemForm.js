@@ -66,7 +66,7 @@ export default function ItemForm({ item }) {
       setInputDate(selectedDate);
     }
     setShow(false); //hide calender after use
-
+    
   };
 
   //handle cancel
@@ -259,6 +259,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
     color: GlobalStyles.colors.secondary,
     backgroundColor: GlobalStyles.colors.white,
+    padding: 10,
   },
   dateText: {
     fontSize: GlobalStyles.fontSizes.large,
