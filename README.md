@@ -14,25 +14,24 @@ Experience Pawlog, where every step is cherished, and managing your dog's needs 
 
 Stores user-specific information such as email, phone number, username, and potentially a user profile picture.
 
-- Create: Users are created upon signing up, initializing a user profile with information like email, phone number, and username. This operation would add a new document to the users collection.
+- Create: Users are created upon signing up, initializing a user profile with username, email, and password. This operation would add a new document to the users collection.
 
 - Read: User profiles are read during login sessions or when displaying user profile information on the MyProfile screen.
 
-- Update: Updating user profiles with new information (e.g., changing the email, phone number, or uploading a new profile picture) suggests an update operation on the users collection.
-
 - Delete: The ability for a user to delete their account would necessitate a delete operation on their document within the users collection.
+
 
 ### 2. Spending Records (spendRecord):
 
 Tracks user spending, with each record containing information such as category, amount spent (price), and date of expenditure.
 
-- Create: New spending records are added by the user through the AddItem screen, representing a create operation.
+- Create: New spending records are added by the user through the "Add An Item" screen, representing a create operation.
 
-- Read: Spending records are read and displayed in various parts of the app. In the Spend screen, a list of spending is displayed. In the MySpending screen, spending over time is visualized.
+- Read: Spending records are read and displayed in various parts of the app. In the "Spend" screen, a list of spending is displayed. On home screen, spending in recent 7 days is visualized by category.
 
-- Update: Editing a spending record through an EditItem screen would involve an update operation on specific documents within the spendRecord collection.
+- Update: Editing a spending record through an "Edit Item" screen would involve an update operation on specific documents within the spendRecord collection.
 
-- Delete: The ability to remove a spending record would require a delete operation.
+- Delete: Spending items can be delete by clicking the trash icon. The corresponding record will be removed from database. 
 
 ### 3. Walk Records (walkRecord):
 
@@ -113,6 +112,10 @@ The app includes a feature for notifications.
 1. A new user can create their profile by putting email address and create a password
 2. Existing user can directly "log in".
 3. User data are connected to Firebase, under "users" collection.
+4. User can see his/her profile under "My Profile" screen.
+5. A user can delete his/her profile using "Delete Profile" on "My Profile" screen.
+6. A user can sign out on "My Profile" screen.
+
 
 ### The Spend feature is working:
 
@@ -125,23 +128,22 @@ The app includes a feature for notifications.
 
 ### Walking feature description:
 
-1. On the Home page, it displays walking records in the past 7 days using a bar chart.
+1. On the Home page, it displays walk distance and duration data in recent 7 days using bar charts.
 2. Navigating to the "Walk" tab located at the bottom of the screen reveals a map interface alongside a "Go" button. Initiating the tracking process by tapping "Go" triggers the application to start recording the user's movement and time. As the user progresses, their route is dynamically displayed on the map. Once the walk is completed, tapping the "End" button stops the tracking process, and the walk's distance and duration are promptly displayed at the top of the screen.
 3. Accessing the side menu, users can find an option labeled "My Walks." Selecting this option presents a list of all previously recorded walks. Tapping on a specific walk within the list provides users with detailed information about that particular walk.
+4. On "My Walks" screen, a user can like or delete walk records.
 
 ### Camera feature is working:
 
 1. On the Walk page, user can press the camera icon button and take a photo.
 2. User can see the preview of the photo and the location, and save the photo in database.
-3. On the MyPhotos page, it displays the photos added by the user.
-4. Press "mark the photo", the photo can be marked on the interactive map so the user can use it as a destination reference .
+3. On the "My Photos" page, it displays the photos added by the user.
 5. The photos can be deleted.
-6. The locations are human readable addresses transfered from latitude and longitude.
+6. The locations are readable physical addresses transfered from latitude and longitude.
 
 ## Todo
 
 1. Finish Authentication and Map features.
-
 - Make sure user use strong password, if not, give more specific alert.
 - User can only get their own data.
 

@@ -30,7 +30,7 @@ export default function Home () {
           <View
             style={{
               height: height * 0.4,
-              backgroundColor: GlobalStyles.colors.primary,
+              backgroundColor: GlobalStyles.colors.white,
               marginHorizontal: 10,
               borderRadius: 10,
               marginBottom: 10,
@@ -41,7 +41,7 @@ export default function Home () {
           <View
             style={{
               height: height * 0.4,
-              backgroundColor: GlobalStyles.colors.primary,
+              backgroundColor: GlobalStyles.colors.white,
               marginHorizontal: 10,
               borderRadius: 10,
               marginBottom: 10,
@@ -57,7 +57,7 @@ export default function Home () {
 const styles = StyleSheet.create ({
   container: {
     flex: 1,
-    backgroundColor: GlobalStyles.colors.white,
+    backgroundColor: GlobalStyles.colors.accent,
     justifyContent: 'center',
   },
   iconContainer: {

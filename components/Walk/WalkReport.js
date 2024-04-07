@@ -10,8 +10,15 @@ export default function WalkReport({ attribute }) {
   const [data, setData] = useState([]);
   const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
+  function getMonday(d = new Date()) {
+    const day = d.getDay();
+    const diff = d.getDate() - day + (day === 0 ? -6 : 1); // adjust when day is Sunday
+    return new Date(d.setDate(diff));
+  }
+
   useEffect(() => {
     const startDate = getMonday();
+    console.log("Monday is", startDate);
     const q = query(
       collection(database, "users", auth.currentUser.uid, "walkRecord"),
       where("startTime", ">=", startDate)
