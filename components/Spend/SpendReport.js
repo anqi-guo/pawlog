@@ -9,6 +9,13 @@ import { getMonday } from "../../util/helper";
 export default function SpendReport() {
   const [data, setData] = useState([]);
 
+  //get the most recent Monday for displaying weekly data
+  function getMonday(d = new Date()) {
+    const day = d.getDay();
+    const diff = d.getDate() - day + (day === 0 ? -6 : 1); // adjust when day is Sunday
+    return new Date(d.setDate(diff));
+  }
+
   useEffect(() => {
     const startDate = getMonday();
     const q = query(
