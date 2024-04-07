@@ -9,6 +9,13 @@ import { getMonday } from "../../util/helper";
 export default function SpendReport() {
   const [data, setData] = useState([]);
 
+  //get the most recent Monday for displaying weekly data
+  function getMonday(d = new Date()) {
+    const day = d.getDay();
+    const diff = d.getDate() - day + (day === 0 ? -6 : 1); // adjust when day is Sunday
+    return new Date(d.setDate(diff));
+  }
+
   useEffect(() => {
     const startDate = getMonday();
     const q = query(
@@ -61,9 +68,11 @@ export default function SpendReport() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: GlobalStyles.colors.light_grey,
+    backgroundColor: GlobalStyles.colors.white,
     justifyContent: "center",
+    alignItems:'center',
     marginHorizontal: 10,
+    marginTop: 10,
     marginBottom: 10,
     borderRadius: 10,
   },
@@ -72,5 +81,6 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     textAlign: "center",
     marginBottom: 10,
+    color:GlobalStyles.colors.dark_grey,
   },
 });

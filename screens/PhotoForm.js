@@ -2,6 +2,9 @@ import { StyleSheet, Text, View, Image, TouchableOpacity } from "react-native";
 import { savePhoto } from "../firebase-files/photoService";
 import { useNavigation } from "@react-navigation/native";
 import useAddress from "../util/useAddress";
+import { ButtonStyles } from "../constants/buttonStyles";
+import PressableButton from "../components/UI/PressableButton";
+
 
 export default function PhotoForm({ route }) {
   const navigation = useNavigation();
@@ -24,9 +27,17 @@ export default function PhotoForm({ route }) {
         {imageUri && <Image style={styles.image} source={{ uri: imageUri }} />}
       </View>
       <Text>{address || "Resolving address..."}</Text>
-      <TouchableOpacity onPress={handleSave} style={styles.button}>
+      <View style={styles.buttonBox}>
+      <PressableButton
+              customStyle={ButtonStyles.saveButton}
+              onPressFunction={handleSave}
+              children={"Save Photo"}
+            />
+{/*       <TouchableOpacity onPress={handleSave} style={styles.button}>
         <Text style={styles.buttonText}>Save Photo</Text>
-      </TouchableOpacity>
+      </TouchableOpacity> */}
+      </View>
+
     </View>
   );
 }
@@ -50,5 +61,11 @@ const styles = StyleSheet.create({
   image: {
     width: "100%",
     height: "100%",
+  },
+  buttonBox: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 10,
+    justifyContent: "space-around",
   },
 });

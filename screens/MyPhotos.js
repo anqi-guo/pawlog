@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { View, FlatList, StyleSheet } from "react-native";
 import { getPhotos } from "../firebase-files/photoService";
 import Photo from "../components/Photos/Photo";
+import { GlobalStyles } from "../constants/styles";
 
 const MyPhotos = () => {
   const [photos, setPhotos] = useState([]);

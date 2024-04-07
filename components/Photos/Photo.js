@@ -19,7 +19,7 @@ const Photo = ({ photo, onDeleted }) => {
   const [isFullScreen, setIsFullScreen] = useState(false);
 
   // Function to delete the photo
-  const handleDelete = async () => {
+/*   const handleDelete = async () => {
     try {
       await deletePhoto(photo.id); // Call deletePhoto with the photo's ID
       Alert.alert("Deleted", "The photo has been deleted successfully.", [
@@ -28,6 +28,25 @@ const Photo = ({ photo, onDeleted }) => {
     } catch (error) {
       Alert.alert("Error", "Failed to delete the photo.");
     }
+  }; */
+
+  const handleDelete = () => {
+    // Show confirmation dialog
+    Alert.alert(
+      "Confirm Delete",
+      "Are you sure you want to delete the photo?",
+      [
+        // User presses "No", do nothing
+        {
+          text: "No",
+          onPress: () => console.log("Cancel Pressed"),
+          style: "cancel"
+        },
+        // User presses "Yes", proceed with deletion
+        { text: "Yes", onPress: () => onDeleted(photo.id) }
+      ],
+      { cancelable: false } // Prevents the alert from being dismissed by tapping outside of the alert box
+    );
   };
 
   function fullImageHandler() {

@@ -9,9 +9,17 @@ import { getMonday, capitalizeFirstLetter } from "../../util/helper";
 export default function WalkReport({ attribute }) {
   const [data, setData] = useState([]);
   const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  
+  //get the most recent Monday for displaying weekly data
+  function getMonday(d = new Date()) {
+    const day = d.getDay();
+    const diff = d.getDate() - day + (day === 0 ? -6 : 1); // adjust when day is Sunday
+    return new Date(d.setDate(diff));
+  }
 
   useEffect(() => {
     const startDate = getMonday();
+    console.log("Monday is", startDate);
     const q = query(
       collection(database, "users", auth.currentUser.uid, "walkRecord"),
       where("startTime", ">=", startDate)
@@ -68,7 +76,7 @@ export default function WalkReport({ attribute }) {
         barWidth={22}
         noOfSections={3}
         barBorderRadius={4}
-        frontColor={GlobalStyles.colors.primary}
+        frontColor={GlobalStyles.colors.accent}
         data={data}
         yAxisThickness={0}
         xAxisThickness={0}
@@ -87,18 +95,16 @@ export default function WalkReport({ attribute }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: GlobalStyles.colors.light_grey,
     justifyContent: "center",
     alignItems: "center",
     marginHorizontal: 10,
     marginBottom: 10,
-    borderRadius: 10,
-    padding: 10,
   },
   title: {
     fontSize: 20,
     fontWeight: "bold",
     textAlign: "center",
     marginBottom: 30,
+    color: GlobalStyles.colors.dark_grey,
   },
 });

@@ -176,9 +176,9 @@ export default function App() {
         component={DrawerNavigation}
         options={{ headerShown: false }}
       />
-      <Stack.Screen name="MyWalks" component={MyWalks} />
-      <Stack.Screen name="MyProfile" component={MyProfile} />
-      <Stack.Screen name="MyPhotos" component={MyPhotos} />
+      <Stack.Screen name="MyWalks" component={MyWalks} options={{ title: 'My Walks' }} />
+      <Stack.Screen name="MyProfile" component={MyProfile} options={{ title: 'My Profile' }} />
+      <Stack.Screen name="MyPhotos" component={MyPhotos} options={{ title: 'My Photos' }} />
       <Stack.Screen name="PhotoForm" component={PhotoForm} />
       <Stack.Screen
         name="AddItem"
