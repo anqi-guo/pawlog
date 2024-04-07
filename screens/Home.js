@@ -28,24 +28,12 @@ export default function Home () {
             <SpendReport />
           </View>
           <View
-            style={{
-              height: height * 0.4,
-              backgroundColor: GlobalStyles.colors.white,
-              marginHorizontal: 10,
-              borderRadius: 10,
-              marginBottom: 10,
-            }}
+            style={[styles.walkReportContainer, {height: height * 0.4}]}
           >
             <WalkReport attribute="distance" />
           </View>
           <View
-            style={{
-              height: height * 0.4,
-              backgroundColor: GlobalStyles.colors.white,
-              marginHorizontal: 10,
-              borderRadius: 10,
-              marginBottom: 10,
-            }}
+            style={[styles.walkReportContainer, {height: height * 0.4}]}
           >
             <WalkReport attribute="duration" />
           </View>
@@ -79,5 +67,11 @@ const styles = StyleSheet.create ({
     fontSize: GlobalStyles.fontSizes.large,
     alignSelf: 'center',
     margin: 10,
+  },
+  walkReportContainer: {
+    backgroundColor: GlobalStyles.colors.white,
+    marginHorizontal: 10,
+    borderRadius: 10,
+    marginBottom: 10,
   },
 });
