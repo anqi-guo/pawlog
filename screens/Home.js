@@ -19,7 +19,7 @@ export default function Home () {
 
   return (
     <View style={styles.container}>
-      <View style={{height: height * 0.2}}>
+      <View style={{height: height * 0.15}}>
         <Weather />
       </View>
       {isFocused &&
@@ -30,7 +30,7 @@ export default function Home () {
           <View
             style={{
               height: height * 0.4,
-              backgroundColor: GlobalStyles.colors.peach,
+              backgroundColor: GlobalStyles.colors.primary,
               marginHorizontal: 10,
               borderRadius: 10,
               marginBottom: 10,
@@ -38,10 +38,15 @@ export default function Home () {
           >
             <WalkReport attribute="distance" />
           </View>
-          <View style={{height: height * 0.4, backgroundColor: GlobalStyles.colors.lime,
+          <View
+            style={{
+              height: height * 0.4,
+              backgroundColor: GlobalStyles.colors.primary,
               marginHorizontal: 10,
               borderRadius: 10,
-              marginBottom: 10,}}>
+              marginBottom: 10,
+            }}
+          >
             <WalkReport attribute="duration" />
           </View>
         </ScrollView>}
@@ -55,13 +60,6 @@ const styles = StyleSheet.create ({
     backgroundColor: GlobalStyles.colors.white,
     justifyContent: 'center',
   },
-  // summaryInfo: {
-  //   flexDirection: "column",
-  //   alignItems: "center",
-  //   justifyContent: "space-evenly",
-  //   marginLeft: 15,
-  //   marginRight: 10,
-  // },
   iconContainer: {
     flexDirection: 'row',
     justifyContent: 'space-around',

@@ -107,7 +107,7 @@ export default function MyWalks () {
                       },
                       {
                         text: 'Yes',
-                        onPress: () => deleteWalkHandler (item.id), // Proceed with deletion on pressing "Yes"
+                        onPress: () => deleteWalkHandler (item.id), 
                       },
                     ],
                     {cancelable: true}
@@ -139,7 +139,7 @@ const styles = StyleSheet.create ({
   walkItem: {
     padding: 10,
     borderRadius: 10,
-    backgroundColor: GlobalStyles.colors.primary,
+    backgroundColor: GlobalStyles.colors.white,
     marginHorizontal: 10,
     marginTop: 10,
     flexDirection: 'row',

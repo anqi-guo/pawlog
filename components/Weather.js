@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react'
 import axios from 'axios';
 import * as Location from "expo-location"; 
 import { weatherApi, weatherApiKey } from "@env";
+import { GlobalStyles } from '../constants/styles';
 
 export default function Weather() {
   const [weather, setWeather] = useState(null);
@@ -90,12 +91,12 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     padding: 15,
     justifyContent: "space-between",
-    backgroundColor: "#76b5c5",
+    backgroundColor: GlobalStyles.colors.accent,
     margin: 10,
     borderRadius: 10,
   },
   cityText: {
-    color:"white", 
+    color:GlobalStyles.colors.white,
     fontWeight:"bold", 
     fontSize:20
   },

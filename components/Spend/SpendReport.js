@@ -61,7 +61,7 @@ export default function SpendReport() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: GlobalStyles.colors.green_blue,
+    backgroundColor: GlobalStyles.colors.primary,
     justifyContent: "center",
     alignItems:'center',
     marginHorizontal: 10,
@@ -73,5 +73,6 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     textAlign: "center",
     marginBottom: 10,
+    color:GlobalStyles.colors.dark_grey,
   },
 });

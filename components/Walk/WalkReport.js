@@ -68,7 +68,7 @@ export default function WalkReport({ attribute }) {
         barWidth={22}
         noOfSections={3}
         barBorderRadius={4}
-        frontColor={GlobalStyles.colors.primary}
+        frontColor={GlobalStyles.colors.accent}
         data={data}
         yAxisThickness={0}
         xAxisThickness={0}
@@ -98,5 +98,6 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     textAlign: "center",
     marginBottom: 30,
+    color: GlobalStyles.colors.dark_grey,
   },
 });
