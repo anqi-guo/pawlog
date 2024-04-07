@@ -97,15 +97,26 @@ The app includes a feature for notifications.
 ### Chaoyi Shi
 
 - Completed Spend/AddItem/EditItem screens, making spend CRUD functions perform as expected.
-- Developed Spending Report feature that can show past 7 days spend data on Home & MySpend screens.
+- Developed Spending Report feature that can show past weekly spend data on Home screen.
 - Connected "spendRecord" collection to Firebase, CRUD can function.
 - Added content to Home/Profile screens and fixed styles across screens.
+- Worked on unify UI across screens, and improved features to ensure user friendly.
 
 ## Current State
 
 ### Navigators:
 
-1. All navigatiors are functioning, leading user to desired pages (might have future changes)
+1. All navigatiors are functioning, leading user to desired pages
+
+### Conncted APIs:
+
+1. Google Map API:
+-Used for Walk feature
+-Track walk route
+-Mark start and end of a walk
+-Mark photo taken location when a photo is taken during a walk
+2. Weather API
+- Displays current weather for a user's location
 
 ### The Login feature is working:
 
@@ -119,7 +130,7 @@ The app includes a feature for notifications.
 
 ### The Spend feature is working:
 
-1. On the Home page, it displays spending records in the past 7 days using a pie chart.
+1. On the Home page, it displays spending records in current week using a pie chart.
 2. Press the bottom tab "Spend", user can go to Spend page.
 3. On the Spend page, it displays the spend record added by the user.
 4. Press a spending record, and the user can go to the "Edit Item" page.
@@ -128,9 +139,9 @@ The app includes a feature for notifications.
 
 ### Walking feature description:
 
-1. On the Home page, it displays walk distance and duration data in recent 7 days using bar charts.
+1. On the Home page, it displays walk distance and duration data in recent week using bar charts.
 2. Navigating to the "Walk" tab located at the bottom of the screen reveals a map interface alongside a "Go" button. Initiating the tracking process by tapping "Go" triggers the application to start recording the user's movement and time. As the user progresses, their route is dynamically displayed on the map. Once the walk is completed, tapping the "End" button stops the tracking process, and the walk's distance and duration are promptly displayed at the top of the screen.
-3. Accessing the side menu, users can find an option labeled "My Walks." Selecting this option presents a list of all previously recorded walks. Tapping on a specific walk within the list provides users with detailed information about that particular walk.
+3. Accessing the side menu, users can find an option labeled "My Walks." Selecting this option presents a list of all previously recorded walks. Tapping on a specific walk within the list provides users with detailed information about that particular walk, including the walk route with start and end marks.
 4. On "My Walks" screen, a user can like or delete walk records.
 
 ### Camera feature is working:
@@ -138,7 +149,7 @@ The app includes a feature for notifications.
 1. On the Walk page, user can press the camera icon button and take a photo.
 2. User can see the preview of the photo and the location, and save the photo in database.
 3. On the "My Photos" page, it displays the photos added by the user.
-5. The photos can be deleted.
+5. The photos can be deleted when user long press a photo.
 6. The locations are readable physical addresses transfered from latitude and longitude.
 
 ## Todo
@@ -147,18 +158,12 @@ The app includes a feature for notifications.
 - Make sure user use strong password, if not, give more specific alert.
 - User can only get their own data.
 
-2. Connect user data with profile screen and finish CRUD.
+2. Style the camera feature and MyPhotos page.
 
-- User can see their Name and Email after login, and can edit and delete.
+3. Work on Notification feature
+-Local notification for walk reminders
+-Push notifications with weather info
 
-3. Style the camera feature and MyPhotos page.
-
-4. Work on Notification.
-
-5. Work on External API.
-
-- Consider add total spend and walk data in home page, replace the location logos.
-- Consider add current weather in home page, and push notifications with weather info.
 
 ## API Key
 weatherApiKey="8ec483ffe9a4481fa9c212728240504"
