@@ -110,7 +110,7 @@ export default function ItemForm({ item }) {
 
   //"Delete" activity handler
   const handleDelete = () => {
-    Alert.alert("Delete", "Are you sure you want to delete this item?", [
+    Alert.alert("Confirm Delete", "Are you sure you want to delete this item?", [
       {
         text: "No",
         onPress: () => console.log("No delete Pressed"),
