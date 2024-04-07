@@ -4,20 +4,13 @@ import { PieChartComponent } from "../../util/charts";
 import { GlobalStyles } from "../../constants/styles";
 import { database, auth } from "../../firebase-files/firebaseSetup";
 import { collection, query, where, onSnapshot } from "firebase/firestore";
-import { getMonday } from "../../util/helper";
+import { getSunday } from "../../util/helper";
 
 export default function SpendReport() {
   const [data, setData] = useState([]);
 
-  //get the most recent Monday for displaying weekly data
-  function getMonday(d = new Date()) {
-    const day = d.getDay();
-    const diff = d.getDate() - day + (day === 0 ? -6 : 1); // adjust when day is Sunday
-    return new Date(d.setDate(diff));
-  }
-
   useEffect(() => {
-    const startDate = getMonday();
+    const startDate = getSunday();
     const q = query(
       collection(database, "users", auth.currentUser.uid, "spendRecord"),
       where("date", ">=", startDate)
@@ -69,7 +62,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: GlobalStyles.colors.white,
-    justifyContent: "center",
+    //justifyContent: "center",
     alignItems:'center',
     marginHorizontal: 10,
     marginTop: 10,
@@ -80,7 +73,8 @@ const styles = StyleSheet.create({
     fontSize: 20,
     fontWeight: "bold",
     textAlign: "center",
-    marginBottom: 10,
+    marginTop: 20,
+    marginBottom: 30,
     color:GlobalStyles.colors.dark_grey,
   },
 });
