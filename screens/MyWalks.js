@@ -116,10 +116,15 @@ export default function MyWalks() {
 }
 
 const styles = StyleSheet.create({
+  container:{
+    flex: 1,
+    //backgroundColor: GlobalStyles.colors.primary,
+
+  },
   walkItem: {
     padding: 10,
     borderRadius: 10,
-    backgroundColor: GlobalStyles.colors.white,
+    backgroundColor: GlobalStyles.colors.primary,
     marginHorizontal: 10,
     marginTop: 10,
     flexDirection: "row",
