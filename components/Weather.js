@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     padding: 15,
     justifyContent: "space-between",
-    backgroundColor: GlobalStyles.colors.accent,
+    backgroundColor: GlobalStyles.colors.secondary,
     margin: 10,
     borderRadius: 10,
   },
