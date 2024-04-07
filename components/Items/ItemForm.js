@@ -144,11 +144,11 @@ export default function ItemForm({ item }) {
           onPressFunction={() => {
             handleDelete();
           }}
-          customStyle={{ marginRight: 10 }}
+          customStyle={{ marginRight: 10, marginBottom: 2}}
         >
           <FontAwesome
             name="trash"
-            size={GlobalStyles.fontSizes.large}
+            size={GlobalStyles.fontSizes.extra_large}
             color={GlobalStyles.colors.dark_grey}
           />
         </PressableButton>
