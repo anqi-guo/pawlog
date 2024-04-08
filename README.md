@@ -1,6 +1,6 @@
 # Pawlog
 
-Welcome to Pawlog! This is a mobile application developed by Chen Zhou, Anqi Guo and Chaoyi Shi.
+Welcome to Pawlog! This mobile application was developed by Chen Zhou, Anqi Guo and Chaoyi Shi.
 
 ## Description
 
@@ -14,24 +14,24 @@ Experience Pawlog, where every step is cherished, and managing your dog's needs 
 
 Stores user-specific information such as email, phone number, username, and potentially a user profile picture.
 
-- Create: Users are created upon signing up, initializing a user profile with username, email, and password. This operation would add a new document to the users collection.
+- Create: Users are created upon signing up, initializing a user profile with username, email, and password. This operation would add a new document to the user's collection.
 
 - Read: User profiles are read during login sessions or when displaying user profile information on the MyProfile screen.
 
-- Delete: The ability for a user to delete their account would necessitate a delete operation on their document within the users collection.
+Delete: For a user to delete their account, a delete operation on their document within the user's collection would be necessary. Meanwhile, the account will be removed from authentication data as well. 
 
 
 ### 2. Spending Records (spendRecord):
 
 Tracks user spending, with each record containing information such as category, amount spent (price), and date of expenditure.
 
-- Create: New spending records are added by the user through the "Add An Item" screen, representing a create operation.
+Create: The user adds new spending records through the "Add Item" screen, which represents a create operation.
 
-- Read: Spending records are read and displayed in various parts of the app. In the "Spend" screen, a list of spending is displayed. On home screen, spending in recent 7 days is visualized by category.
+- Read: Spending records are read and displayed in various parts of the app. The "Spend" screen displays a list of spending. On the home screen, spending in the last seven days is visualized by category.
 
 - Update: Editing a spending record through an "Edit Item" screen would involve an update operation on specific documents within the spendRecord collection.
 
-- Delete: Spending items can be delete by clicking the trash icon. The corresponding record will be removed from database. 
+- Delete: Spending items can be deleted by clicking the trash icon. The corresponding record will be removed from the database. 
 
 ### 3. Walk Records (walkRecord):
 
@@ -39,11 +39,11 @@ Captures details about walking activities, including duration, distance, start t
 
 - Create: New walk records are created at the end of a walking session, capturing details like duration, distance, and GPS coordinates.
 
-- Read: Walk records are read for display and analysis, such as in the MyWalks and WalkReport screens, showing recent walks and performance metrics.
+- Read: Walk records are read for display and analysis, such as in the "My Walks" and "Walk Report" screens, which show recent walks and performance metrics.
 
-- Update: On MyWalks screen, user can hit/unhit the heart icon of a walk record
+- Update: On the "My Walks" screen, the user can hit/unhit the heart icon of a walking record.
 
-- Delete: Users can delete walk records by hitting the delete icon on MyWalks screen.
+- Delete: Users can delete walk records by hitting the delete icon on the "My Walks" screen.
 
 ### 4. Photos:
 
@@ -51,15 +51,15 @@ Store photos taken by the user and potentially with timestamps and GPS coordinat
 
 - Create: Users can upload photos.
 
-- Read: Displaying photos in a gallery view on the MyPhotos screen.
+- Read: Displaying photos in a gallery view on the MyPhotos screen. When a single photo is tapped, the related photo taken address info will be displayed. 
 
-- Delete: Users have the ability to delete photos from their gallery.
+- Delete: Users can delete photos from their gallery.
 
 ### 5. Notification:
 
 The app includes a feature for notifications.
 
-- Read: Read notifications when they are displayed to the user. The creation, update, and deletion of notifications might be managed internally by the app's logic or through a third-party service. It might not directly interact with a Firestore collection like other data does.
+- Read: Read notifications when they are displayed to the user. The creation, update, and deletion of notifications might be managed internally by the app's logic or through a third-party service. It might not directly interact with a Firestore collection as other data does.
 
 ## Screenshots
 
@@ -95,8 +95,8 @@ The app includes a feature for notifications.
 - Made the Spend feature work with basic CRUD.
 - Fixed errors in the Spend feature.
 - Added camera feature and saved photos with location information.
-- Displayed a list of photos and locations in MyPhotos screen.
-- User can mark a photo on the interactive map and delete photos.
+- Displayed a list of photos and locations on the "My Photos" screen.
+- Users can mark a photo on the interactive map and delete photos.
 
 ### Anqi Guo
 
@@ -109,73 +109,74 @@ The app includes a feature for notifications.
 ### Chaoyi Shi
 
 - Completed Spend/AddItem/EditItem screens, making spend CRUD functions perform as expected.
-- Developed Spending Report feature that can show past weekly spend data on Home screen.
+- Developed a Spending Report feature showing past weekly spending data on the Home screen.
 - Connected "spendRecord" collection to Firebase, CRUD can function.
 - Added content to Home/Profile screens and fixed styles across screens.
-- Worked on UI across screens and improved features to ensure app is user friendly.
+- Worked on UI across screens and improved features to ensure the app was user-friendly.
 - Tested current vision to find bugs and fix issues. 
 
 ## Current State
 
 ### Navigators:
 
-1. All navigatiors are functioning, leading users to desired pages
+1. All navigators are functioning, leading users to desired pages
 
 ### Connected APIs:
 
 1. Google Map API:
 -Used for Walk feature
 -Track walk route
--Mark start and end of a walk
--Mark photo taken location when a photo is taken during a walk
+-Mark the start and end of a walk
+-Mark the photo taken location when a photo is taken during a walk
 2. Weather API
 - Displays current weather for a user's location
 
 ### The Login feature is working:
 
-1. A new user can create their profile by using email address and creating a password
-2. Existing user can directly "log in".
-3. User data are connected to Firebase, under "users" collection.
-4. User can see his/her profile under "My Profile" screen.
-5. A user can delete his/her profile using "Delete Profile" on "My Profile" screen.
-6. A user can sign out on "My Profile" screen.
+1. A new user can create their profile by using an email address and creating a password
+2. Existing users can directly "log in".
+3. User data are connected to Firebase under the "users" collection.
+4. The user can see his/her profile under the "My Profile" screen.
+5. A user can delete his/her profile using "Delete Profile" on the "My Profile" screen.
+6. A user can sign out on the "My Profile" screen.
 
 
 ### The Spend feature is working:
 
-1. On the Home page, it displays spending records in current week using a pie chart.
-2. Press the bottom tab "Spend", user can go to Spend page.
+1. On the Home page, it displays spending records for the current week using a pie chart.
+2. Press the bottom tab "Spend", then the user can go to the Spend page.
 3. On the Spend page, it displays the spend record added by the user.
 4. Press a spending record, and the user can go to the "Edit Item" page.
 5. Press the "+" icon in the bottom of Spend screen, user can go to "Add Item" page.
-6. With Firebase connected (collection: "spendRecord"), user can add, edit and delete spending record on spend screen.
+6. With Firebase connected (collection: "spendRecord"), the user can add, edit and delete spending records.
 
 ### The Walking feature is working:
 
-1. On the Home page, it displays walk distance and duration data in recent week using bar charts.
-2. Navigating to the "Walk" tab located at the bottom of the screen reveals a map interface alongside a "Go" button. Initiating the tracking process by tapping "Go" triggers the application to start recording the user's movement and time. As the user progresses, their route is dynamically displayed on the map. Once the walk is completed, tapping the "End" button stops the tracking process, and the walk's distance and duration are promptly displayed at the top of the screen.
-3. Accessing the side menu, users can find an option labeled "My Walks." Selecting this option presents a list of all previously recorded walks. Tapping on a specific walk within the list provides users with detailed information about that particular walk, including the walk route with start/end points and photos taken while walking the dog.
-4. On "My Walks" screen, a user can like or delete walk records.
+1. The Home page displays walk distance and duration data for the recent week using bar charts.
+2. Navigating to the "Walk" tab at the bottom of the screen reveals a map interface alongside a "Go" button. Initiating the tracking process by tapping "Go" triggers the application to record the user's movement and time. As the user progresses, their route is dynamically displayed on the map. Once the walk is completed, tapping the "End" button stops the tracking process, and the walk's distance and duration are promptly displayed at the top of the screen.
+3. Accessing the side menu, users can find an option labelled "My Walks." Selecting this option presents a list of all previously recorded walks. Tapping on a specific walk within the list provides users with detailed information about that particular walk, including the walk route with start/end points and photos taken while walking the dog.
+4. On the "My Walks" screen, a user can like or delete walk records.
 
 ### Camera feature is working:
 
-1. On the Walk page, user can press the camera icon button and take a photo.
-2. User can see the preview of the photo and the location, and save the photo in database.
+1. On the Walk page, the user can press the camera icon button and take a photo.
+2. The user can see the preview of the photo and the location and save the photo in the database.
 3. On the "My Photos" page, it displays the photos added by the user.
-5. The photos can be deleted when user long press a photo.
-6. The locations are readable physical addresses transfered from latitude and longitude.
+5. The photos can be deleted when the user long presses a photo.
+6. The locations are readable physical addresses transferred from latitude and longitude.
 
 ## Todo
 
 1. Finish Authentication and Map features.
-- Make sure user use strong password, if not, give more specific alert.
-- User can only get their own data.
+- Ensure the user uses a strong password; if not, give a more specific alert.
+- User can only get their data.
 
-2. Style the camera feature and MyPhotos page.
-
-3. Work on Notification feature
+2. Work on Notification feature
 -Local notification for walk reminders
 -Push notifications with weather info
+
+3. Add alerts when a user signs out or deletes their profile on the "My Profile" screen
+4. Keep testing app and fix bugs
 
 
 ## API Key
