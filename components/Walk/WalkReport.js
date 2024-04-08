@@ -4,22 +4,14 @@ import { GlobalStyles } from "../../constants/styles";
 import { database, auth } from "../../firebase-files/firebaseSetup";
 import { collection, query, where, onSnapshot } from "firebase/firestore";
 import { BarChart } from "react-native-gifted-charts";
-import { getMonday, capitalizeFirstLetter } from "../../util/helper";
+import { getSunday, capitalizeFirstLetter } from "../../util/helper";
 
 export default function WalkReport({ attribute }) {
   const [data, setData] = useState([]);
-  const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  
-  //get the most recent Monday for displaying weekly data
-  function getMonday(d = new Date()) {
-    const day = d.getDay();
-    const diff = d.getDate() - day + (day === 0 ? -6 : 1); // adjust when day is Sunday
-    return new Date(d.setDate(diff));
-  }
+  const weekdays = [ "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
   useEffect(() => {
-    const startDate = getMonday();
-    console.log("Monday is", startDate);
+    const startDate = getSunday();
     const q = query(
       collection(database, "users", auth.currentUser.uid, "walkRecord"),
       where("startTime", ">=", startDate)

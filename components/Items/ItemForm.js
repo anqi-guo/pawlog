@@ -1,4 +1,4 @@
-import { StyleSheet, Text, TextInput, View, Alert } from "react-native";
+import { StyleSheet, Text, TextInput, View, Alert, TouchableWithoutFeedback } from "react-native";
 import { GlobalStyles } from "../../constants/styles";
 import DropDownPicker from "react-native-dropdown-picker";
 import DateTimePicker from "@react-native-community/datetimepicker";
@@ -51,11 +51,22 @@ export default function ItemForm({ item }) {
     setisFirst(true);
   };
 
+  function validateDate(date) {
+    const today = new Date();
+    if (date > today) {
+      Alert.alert("Please select a valid date!");
+      return false;
+    }
+    return true;
+  }
+
   //calendar change handler
-  const onChange = (event, selectedDate) => {
-    const pickedDate = selectedDate;
-    setInputDate(pickedDate);
+  const dateChangeHandler = (event, selectedDate) => {
+    if (validateDate(selectedDate)) {
+      setInputDate(selectedDate);
+    }
     setShow(false); //hide calender after use
+    
   };
 
   //handle cancel
@@ -133,11 +144,11 @@ export default function ItemForm({ item }) {
           onPressFunction={() => {
             handleDelete();
           }}
-          customStyle={{ marginRight: 10 }}
+          customStyle={{ marginRight: 10, marginBottom: 2}}
         >
           <FontAwesome
             name="trash"
-            size={GlobalStyles.fontSizes.large}
+            size={GlobalStyles.fontSizes.extra_large}
             color={GlobalStyles.colors.dark_grey}
           />
         </PressableButton>
@@ -146,74 +157,75 @@ export default function ItemForm({ item }) {
   }, []);
 
   return (
-    <View style={styles.container}>
-      <View style={styles.pageItems}>
-        <Text style={styles.secondary_title}>Category</Text>
-        <DropDownPicker
-          open={open}
-          value={category}
-          items={categoryItems}
-          setOpen={setOpen}
-          setValue={setCategory}
-          setItems={setCategoryItems}
-          placeholder="Select A Category"
-          placeholderStyle={{
-            fontSize: GlobalStyles.fontSizes.large,
-            color: GlobalStyles.colors.secondary,
-          }}
-          style={{
-            marginBottom: 20,
-          }}
-          labelStyle={{
-            fontSize: GlobalStyles.fontSizes.normal,
-          }}
-        />
+    <TouchableWithoutFeedback onPress={() => setShow(false)}>
+      <View style={styles.container}>
+        <View style={styles.pageItems}>
+          <Text style={styles.secondary_title}>Category</Text>
+          <DropDownPicker
+            open={open}
+            value={category}
+            items={categoryItems}
+            setOpen={setOpen}
+            setValue={setCategory}
+            setItems={setCategoryItems}
+            placeholder="Select A Category"
+            placeholderStyle={{
+              fontSize: GlobalStyles.fontSizes.large,
+              color: GlobalStyles.colors.secondary,
+            }}
+            style={{
+              marginBottom: 20,
+            }}
+            labelStyle={{
+              fontSize: GlobalStyles.fontSizes.normal,
+            }}
+          />
+          <Text style={styles.secondary_title}>Spend(dollar)</Text>
+          <TextInput
+            style={styles.costAndDateBox}
+            onChangeText={(text) => setPrice(text)}
+            value={price.toString()}
+            keyboardType="numeric"
+            label="Spend(dollar)"
+          />
 
-        <Text style={styles.secondary_title}>Spend(dollar)</Text>
-        <TextInput
-          style={styles.costAndDateBox}
-          onChangeText={(text) => setPrice(text)}
-          value={price.toString()}
-          keyboardType="numeric"
-          label="Spend(dollar)"
-        />
+          <Text style={styles.secondary_title}>Date</Text>
+          <View style={styles.costAndDateBox}>
+            <TextInput style={styles.dateText} onPressIn={showDatePicker}>
+              {!isFirst ? "" : inputDate.toDateString()}
+            </TextInput>
+          </View>
 
-        <Text style={styles.secondary_title}>Date</Text>
-        <View style={styles.costAndDateBox}>
-          <TextInput style={styles.dateText} onPressIn={showDatePicker}>
-            {!isFirst ? "" : inputDate.toDateString()}
-          </TextInput>
+          {show && (
+            <DateTimePicker
+              display="inline"
+              testID="dateTimePicker"
+              value={inputDate}
+              mode="date"
+              is24Hour={true}
+              onChange={dateChangeHandler}
+            />
+          )}
         </View>
 
-        {show && (
-          <DateTimePicker
-            display="inline"
-            testID="dateTimePicker"
-            value={inputDate}
-            mode={"date"}
-            is24Hour={true}
-            onChange={onChange}
-          />
+        {!show && (
+          <View style={styles.buttonContainer}>
+            <View style={styles.buttonBox}>
+              <PressableButton
+                customStyle={ButtonStyles.cancelButton}
+                onPressFunction={cancelHandler}
+                children={"Cancel"}
+              />
+              <PressableButton
+                customStyle={ButtonStyles.saveButton}
+                onPressFunction={saveHandler}
+                children={"Save"}
+              />
+            </View>
+          </View>
         )}
       </View>
-
-      {!show && (
-        <View style={styles.buttonContainer}>
-          <View style={styles.buttonBox}>
-            <PressableButton
-              customStyle={ButtonStyles.cancelButton}
-              onPressFunction={cancelHandler}
-              children={"Cancel"}
-            />
-            <PressableButton
-              customStyle={ButtonStyles.saveButton}
-              onPressFunction={saveHandler}
-              children={"Save"}
-            />
-          </View>
-        </View>
-      )}
-    </View>
+    </TouchableWithoutFeedback>
   );
 }
 
@@ -247,6 +259,7 @@ const styles = StyleSheet.create({
     marginBottom: 20,
     color: GlobalStyles.colors.secondary,
     backgroundColor: GlobalStyles.colors.white,
+    padding: 10,
   },
   dateText: {
     fontSize: GlobalStyles.fontSizes.large,
