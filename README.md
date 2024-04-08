@@ -64,18 +64,26 @@ The app includes a feature for notifications.
 ## Screenshots
 
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/e930eaab-5a6f-4cb5-9956-9219f367ca74 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/2e418922-4f54-48d3-a55c-4b39c49508b0 width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/0109a1df-ddcd-4703-a341-d5e462b152ff width="200"/>
-<img src=https://github.com/Lenore8963/pawlog/assets/121272886/4ab82fc0-5db7-430a-b928-ac22ab9ccb4f width="200"/>
-<img src=https://github.com/Lenore8963/pawlog/assets/121272886/28cd0c37-6f2b-4cb4-9c47-90a9aa22841f width="200"/>
-<img src=https://github.com/Lenore8963/pawlog/assets/121272886/114ced7f-11ae-42d1-b73b-13e63ae12cb7 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/967e6bf3-b27c-4056-94d3-38978018636b width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/3ebff14f-df81-44d3-806a-c3778929882e width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/7a6280e5-cd16-4c87-b49f-da4f0566b167 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/717ca5a4-6316-4327-b7da-efaba5b649b7 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/7a539089-1db8-4496-81dc-023b1ce9fe21 width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/f405474b-60c1-419f-9bdd-47a4e8b090a5 width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/81fed211-17e2-4a02-b192-485733a36e26 width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/9fb34477-c1fd-432d-9bf7-81fa67449c64 width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/41188871-d9ea-44da-aebb-4b600d00c64d width="200"/>
-<img src=https://github.com/Lenore8963/pawlog/assets/121272886/54f8c212-c73f-4fcc-8022-363f6724b708 width="200"/>
-<img src=https://github.com/Lenore8963/pawlog/assets/121272886/c9efefd0-d0a1-401a-bf88-e07099e2a672 width="200"/>
-<img src=https://github.com/Lenore8963/pawlog/assets/121272886/77518269-237c-4be0-9c95-51f7bd1e6442 width="200"/>
-<img src=https://github.com/Lenore8963/pawlog/assets/121272886/f54cacbb-3b61-43d5-a6e9-ae7069faf0b7 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/730eb52c-6a61-4c8f-ae2b-aba04fd1de8d width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/99df42b3-e48d-4e0a-ace3-16fd58929211 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/c5945487-f9a9-434d-a40d-95c86fc07c74 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/4e9089f0-ed9a-4539-9c3b-c1a9b86b54c7 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/4fb3e220-18e3-40ad-b1f0-e8b683c5f0eb width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/2d7da662-b6fa-490b-8320-b952ca50f5d9 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/e5ad1eaf-934a-46f8-80b2-5e9042f89989 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/2820ca99-4b8d-4d06-bb2e-1749beae37ff width="200"/>
+
 
 ## Contributing
 
@@ -104,13 +112,14 @@ The app includes a feature for notifications.
 - Developed Spending Report feature that can show past weekly spend data on Home screen.
 - Connected "spendRecord" collection to Firebase, CRUD can function.
 - Added content to Home/Profile screens and fixed styles across screens.
-- Worked on unify UI across screens, and improved features to ensure user friendly.
+- Worked on UI across screens and improved features to ensure app is user friendly.
+- Tested current vision to find bugs and fix issues. 
 
 ## Current State
 
 ### Navigators:
 
-1. All navigatiors are functioning, leading user to desired pages
+1. All navigatiors are functioning, leading users to desired pages
 
 ### Connected APIs:
 
@@ -124,7 +133,7 @@ The app includes a feature for notifications.
 
 ### The Login feature is working:
 
-1. A new user can create their profile by putting email address and create a password
+1. A new user can create their profile by using email address and creating a password
 2. Existing user can directly "log in".
 3. User data are connected to Firebase, under "users" collection.
 4. User can see his/her profile under "My Profile" screen.
