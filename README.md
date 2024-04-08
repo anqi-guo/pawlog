@@ -41,7 +41,9 @@ Captures details about walking activities, including duration, distance, start t
 
 - Read: Walk records are read for display and analysis, such as in the MyWalks and WalkReport screens, showing recent walks and performance metrics.
 
-- Delete: Users might be able to delete walk records.
+- Update: On MyWalks screen, user can hit/unhit the heart icon of a walk record
+
+- Delete: Users can delete walk records by hitting the delete icon on MyWalks screen.
 
 ### 4. Photos:
 
@@ -93,6 +95,8 @@ The app includes a feature for notifications.
 - Developed Sign up, Log in, Walk Track, Walk Report, and Walk History pages
 - Integrated walk and user data with Firebase
 - Implemented charts for Walk and Spend Report
+- Retrieved data from an external weather API and displayed it on the Home screen
+- Added markers of start and end points along with photos taken during the dog walk in the WalkRecord page
 
 ### Chaoyi Shi
 
@@ -108,7 +112,7 @@ The app includes a feature for notifications.
 
 1. All navigatiors are functioning, leading user to desired pages
 
-### Conncted APIs:
+### Connected APIs:
 
 1. Google Map API:
 -Used for Walk feature
@@ -137,11 +141,11 @@ The app includes a feature for notifications.
 5. Press the "+" icon in the bottom of Spend screen, user can go to "Add Item" page.
 6. With Firebase connected (collection: "spendRecord"), user can add, edit and delete spending record on spend screen.
 
-### Walking feature description:
+### The Walking feature is working:
 
 1. On the Home page, it displays walk distance and duration data in recent week using bar charts.
 2. Navigating to the "Walk" tab located at the bottom of the screen reveals a map interface alongside a "Go" button. Initiating the tracking process by tapping "Go" triggers the application to start recording the user's movement and time. As the user progresses, their route is dynamically displayed on the map. Once the walk is completed, tapping the "End" button stops the tracking process, and the walk's distance and duration are promptly displayed at the top of the screen.
-3. Accessing the side menu, users can find an option labeled "My Walks." Selecting this option presents a list of all previously recorded walks. Tapping on a specific walk within the list provides users with detailed information about that particular walk, including the walk route with start and end marks.
+3. Accessing the side menu, users can find an option labeled "My Walks." Selecting this option presents a list of all previously recorded walks. Tapping on a specific walk within the list provides users with detailed information about that particular walk, including the walk route with start/end points and photos taken while walking the dog.
 4. On "My Walks" screen, a user can like or delete walk records.
 
 ### Camera feature is working:
