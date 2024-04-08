@@ -2,7 +2,7 @@ import { StyleSheet, Text, View } from 'react-native'
 import React, { useState, useEffect } from 'react'
 import axios from 'axios';
 import * as Location from "expo-location"; 
-import { weatherApi, weatherApiKey } from "@env";
+import { weatherApiKey } from "@env";
 import { GlobalStyles } from '../constants/styles';
 
 export default function Weather() {
@@ -38,12 +38,12 @@ export default function Weather() {
     sunny: "🌞",
     partly_cloudy: "🌤",
     rain: "🌧",
-    snow: "🌨",
-    fog: "🌫",
+    mist: "🌫",
     clear: "🌝",
     thunderstorms: "🌩",
     tornado: "🌪",
     hurricane: "🌀",
+    snow: "❄️",
   }
 
   function getWeatherEmoji(condition) {

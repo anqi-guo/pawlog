@@ -5,6 +5,7 @@ import {auth} from '../firebase-files/firebaseSetup';
 import {deleteUser, signOut} from 'firebase/auth';
 import PressableButton from '../components/UI/PressableButton';
 import {ButtonStyles} from '../constants/buttonStyles';
+import { deleteUserFromDB } from '../firebase-files/firebaseHelper';
 
 export default function MyProfile () {
   const displayName = auth.currentUser.displayName;
@@ -12,9 +13,10 @@ export default function MyProfile () {
 
   async function deleteHandler () {
     try {
+      await deleteUserFromDB ();
       await deleteUser (auth.currentUser);
       await signOut (auth);
-      console.log ('User deleted');
+      console.log ('User deleted from auth');
     } catch (error) {
       console.log (error.message);
     }
