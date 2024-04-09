@@ -8,6 +8,12 @@ Our app enhances the lives of dog owners and their furry companions through vari
 
 Experience Pawlog, where every step is cherished, and managing your dog's needs is effortless.
 
+## Iteration 2 has added the following:
+Authentication
+Camera use
+Location use
+External API use (weather API)
+
 ## Data Model and Collections
 
 ### 1. Users:
