@@ -183,6 +183,7 @@ The app includes a feature for notifications.
 
 3. Add alerts when a user signs out or deletes their profile on the "My Profile" screen
 4. Keep testing app and fix bugs
+5. Change user information display style on "My Profile" page
 
 
 ## API Key
