@@ -1,4 +1,4 @@
-import { StyleSheet, Text, TextInput, View, Alert, TouchableWithoutFeedback } from "react-native";
+import { StyleSheet, Text, TextInput, View, Alert, TouchableWithoutFeedback, Keyboard, TouchableOpacity } from "react-native";
 import { GlobalStyles } from "../../constants/styles";
 import DropDownPicker from "react-native-dropdown-picker";
 import DateTimePicker from "@react-native-community/datetimepicker";
@@ -49,6 +49,7 @@ export default function ItemForm({ item }) {
   const showDatePicker = () => {
     setShow(true);
     setisFirst(true);
+    Keyboard.dismiss();
   };
 
   function validateDate(date) {
@@ -190,11 +191,19 @@ export default function ItemForm({ item }) {
           />
 
           <Text style={styles.secondary_title}>Date</Text>
-          <View style={styles.costAndDateBox}>
+          <TouchableOpacity onPress={showDatePicker}>
+      <Text style={styles.dateText}>
+        {isFirst ? inputDate.toDateString() : ''}
+      </Text>
+    </TouchableOpacity>
+          
+
+
+{/*           <View style={styles.costAndDateBox}>
             <TextInput style={styles.dateText} onPressIn={showDatePicker}>
               {!isFirst ? "" : inputDate.toDateString()}
             </TextInput>
-          </View>
+          </View> */}
 
           {show && (
             <DateTimePicker
@@ -265,6 +274,11 @@ const styles = StyleSheet.create({
     fontSize: GlobalStyles.fontSizes.large,
     color: GlobalStyles.colors.secondary,
     justifyContent: "center",
+    borderWidth: 2,
+    borderRadius: 5,
+    padding: 10,
+    borderColor:GlobalStyles.colors.secondary,
+    backgroundColor:GlobalStyles.colors.white,
   },
   buttonContainer: {
     flex: 1,
