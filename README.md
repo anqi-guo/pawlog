@@ -8,6 +8,12 @@ Our app enhances the lives of dog owners and their furry companions through vari
 
 Experience Pawlog, where every step is cherished, and managing your dog's needs is effortless.
 
+## Iteration 2 has added the following:
+Authentication
+Camera use
+Location use
+External API use (weather API)
+
 ## Data Model and Collections
 
 ### 1. Users:
@@ -177,6 +183,7 @@ The app includes a feature for notifications.
 
 3. Add alerts when a user signs out or deletes their profile on the "My Profile" screen
 4. Keep testing app and fix bugs
+5. Change user information display style on "My Profile" page
 
 
 ## API Key
