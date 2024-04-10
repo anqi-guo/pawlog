@@ -122,7 +122,7 @@ async function scheduleWalkCountPushNotification() {
       },
     });
     // Save notification to database
-    await writeToDB("notification", {
+    await writeToDB("notifications", {
       title: "Walk the Dog Reminder",
       date: new Date(),
     });
