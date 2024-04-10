@@ -7,7 +7,7 @@ import {
   Image,
   TextInput,
 } from "react-native";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { GlobalStyles } from "../constants/styles";
 import { useNavigation } from "@react-navigation/native";
 import { TouchableOpacity } from "react-native";
@@ -15,6 +15,7 @@ import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase-files/firebaseSetup";
 import { writeToDB } from "../firebase-files/firebaseHelper";
 import { updateProfile } from "firebase/auth";
+import { setupPushNotification } from "../components/PushNotification";
 
 export default function SignUp() {
   const [fullName, setFullName] = useState("");
@@ -23,6 +24,10 @@ export default function SignUp() {
   const [confirmPassword, setConfirmPassword] = useState("");
 
   const navigation = useNavigation();
+
+  useEffect(() => {
+    setupPushNotification();
+  }, []);
 
   // Function to handle user sign up
   async function signUpHandler() {
@@ -40,7 +45,7 @@ export default function SignUp() {
       await updateProfile(auth.currentUser, {
         displayName: fullName,
       });
-      writeToDB("users", { fullName: fullName })
+      writeToDB("users", { fullName: fullName });
       navigation.replace("Back");
     } catch (error) {
       if (error.code === "auth/email-already-in-use") {

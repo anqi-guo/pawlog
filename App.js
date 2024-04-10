@@ -33,6 +33,7 @@ import { auth } from "./firebase-files/firebaseSetup";
 
 import * as Notifications from "expo-notifications";
 
+
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
     shouldShowAlert: true,
@@ -147,6 +148,7 @@ export default function App() {
         setUserLoggedIn(false);
       }
     });
+    console.log("NOW:", new Date().toLocaleString());
   }, []);
 
   const onLayoutRootView = useCallback(async () => {
