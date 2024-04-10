@@ -1,123 +1,121 @@
-import { StyleSheet, Text, View } from 'react-native'
-import React, { useState, useEffect } from 'react'
+import { StyleSheet, Text, View } from 'react-native';
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import * as Location from "expo-location"; 
-import { weatherApiKey } from "@env";
+import * as Location from 'expo-location';
+import { weatherApiKey } from '@env';
 import { GlobalStyles } from '../constants/styles';
+
+// Export the getWeather function for use in other files
+export async function getWeather() {
+  try {
+    const { status } = await Location.requestForegroundPermissionsAsync();
+    if (status !== 'granted') {
+      console.log('Permission not granted');
+      return null;
+    }
+
+    const location = await Location.getCurrentPositionAsync({});
+
+    const apiUrl = `https://api.weatherapi.com/v1/forecast.json?key=${weatherApiKey}&q=${location.coords.latitude},${location.coords.longitude}&aqi=no`;
+
+    const response = await axios.get(apiUrl);
+
+    return response.data; // Return weather data
+  } catch (error) {
+    console.log('Error getting weather', error);
+    return null; // Return null in case of error
+  }
+}
 
 export default function Weather() {
   const [weather, setWeather] = useState(null);
 
   useEffect(() => {
-    getWeather();
+    getWeather().then((data) => {
+      setWeather(data);
+    });
   }, []);
 
-  async function getWeather() {
-    try {
-      const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== "granted") {
-        console.log("Permission not granted");
-        return;
-      }
-      
-      const location = await Location.getCurrentPositionAsync({});
-      
-      const apiUrl = `https://api.weatherapi.com/v1/forecast.json?key=${weatherApiKey}&q=${location.coords.latitude},${location.coords.longitude}&aqi=no`;
-      
-      const response = await axios.get(apiUrl);
-      
-      setWeather(response.data);
-    } catch (error) {
-      console.log("Error getting weather", error);
-    }
-  }
-
   const weatherEmoji = {
-    overcast: "🌥",
-    cloudy: "⛅",
-    sunny: "🌞",
-    partly_cloudy: "🌤",
-    rain: "🌧",
-    mist: "🌫",
-    clear: "🌝",
-    thunderstorms: "🌩",
-    tornado: "🌪",
-    hurricane: "🌀",
-    snow: "❄️",
-  }
+    overcast: '🌥',
+    cloudy: '⛅',
+    sunny: '🌞',
+    partly_cloudy: '🌤',
+    rain: '🌧',
+    mist: '🌫',
+    clear: '🌝',
+    thunderstorms: '🌩',
+    tornado: '🌪',
+    hurricane: '🌀',
+    snow: '❄️',
+  };
 
   function getWeatherEmoji(condition) {
-    // Convert condition to lowercase and split into words
     const words = condition.toLowerCase().split(' ');
-
-    // Join the words with underscores
     const joinedWords = words.join('_');
-
-    // Check if the condition exists in the map
     if (joinedWords in weatherEmoji) {
-      return weatherEmoji[joinedWords]; // Return corresponding emoji
+      return weatherEmoji[joinedWords];
     } else {
-      return condition; // Return question mark emoji for unknown conditions
+      return condition;
     }
   }
 
   if (!weather) {
     return (
       <View style={styles.container}>
-        <Text>Loading Weather...</Text>
       </View>
     );
   }
 
-  
   return (
     <View style={styles.container}>
-      <View style={{flex:1, justifyContent: "center"}}>
+      <View style={{ flex: 1, justifyContent: 'center' }}>
         <Text style={styles.cityText}>{weather.location.name}</Text>
         <Text style={styles.tempText}>{weather.current.temp_c}˚</Text>
       </View>
-      <View style={{flex:1, alignItems:"flex-end", justifyContent: "center"}}>
+      <View style={{ flex: 1, alignItems: 'flex-end', justifyContent: 'center' }}>
         <Text style={styles.weatherIcon}>{getWeatherEmoji(weather.current.condition.text)}</Text>
         <Text style={styles.conditionText}>{weather.current.condition.text}</Text>
-        <Text style={styles.forecastText}>H: {weather.forecast.forecastday[0].day.maxtemp_c}˚ L: {weather.forecast.forecastday[0].day.mintemp_c}˚</Text>
+        <Text style={styles.forecastText}>
+          H: {weather.forecast.forecastday[0].day.maxtemp_c}˚ L: {weather.forecast.forecastday[0].day.mintemp_c}˚
+        </Text>
       </View>
     </View>
-  )
+  );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    flexDirection: "row",
+    flexDirection: 'row',
     padding: 15,
-    justifyContent: "space-between",
+    justifyContent: 'space-between',
     backgroundColor: GlobalStyles.colors.secondary,
     margin: 10,
     borderRadius: 10,
   },
   cityText: {
-    color:GlobalStyles.colors.white,
-    fontWeight:"bold", 
-    fontSize:20
+    color: GlobalStyles.colors.white,
+    fontWeight: 'bold',
+    fontSize: 20,
   },
   tempText: {
-    color: "white",
+    color: 'white',
     fontSize: 50,
-    fontWeight: "bold",
+    fontWeight: 'bold',
   },
   weatherIcon: {
     fontSize: 25,
   },
   conditionText: {
-    color: "white",
+    color: 'white',
     fontSize: 15,
-    fontWeight: "bold",
+    fontWeight: 'bold',
   },
   forecastText: {
     marginTop: 5,
-    color: "white",
+    color: 'white',
     fontSize: 15,
-    fontWeight: "bold",
+    fontWeight: 'bold',
   },
-
-})
+});

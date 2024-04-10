@@ -8,6 +8,9 @@ export async function setupPushNotification() {
       console.log("Push notification token registered");
     });
     
+    // Give sugggestions on when to walk the dog
+    await scheduleWalkTimePushNotification();
+
     // Check if the user has already walked the dog today
     const walkedDogToday = (await getWalksForToday()) > 0;
     console.log("walkedDogToday:", walkedDogToday);
@@ -46,6 +49,10 @@ async function registerForPushNotificationAsync() {
 
   token = (await Notifications.getExpoPushTokenAsync()).data;
   // Optionally return or store the push token
+}
+
+async function scheduleWalkTimePushNotification() {
+  
 }
 
 async function scheduleWalkCountPushNotification() {
