@@ -2,7 +2,7 @@ import { Platform, Alert } from "react-native";
 import * as Notifications from "expo-notifications";
 import { getWalksForToday } from "../firebase-files/firebaseHelper";
 import { getWeather } from "./Weather";
-
+import { writeToDB } from "../firebase-files/firebaseHelper";
 
 export async function setupPushNotification() {
   try {
@@ -57,6 +57,7 @@ async function scheduleWalkTimePushNotification() {
   try {
     const weather = await getWeather();
     const bestWalkTime = getBestWalkTime(weather.forecast.forecastday[0].hour);
+    // Send notification at 8am
     await Notifications.scheduleNotificationAsync({
       content: {
         title: "Today's best times to walk your dog 🐕 are...",
@@ -69,6 +70,13 @@ async function scheduleWalkTimePushNotification() {
         repeats: true
       },
     });
+    // Save notification to database
+    await writeToDB("notification", {
+      title: "Best Walk Time",
+      body: bestWalkTime,
+      date: new Date(),
+    });
+
   } catch (error) {
     console.error("Error scheduling notification:", error);
   }
@@ -100,6 +108,7 @@ function getBestWalkTime(weatherData) {
 
 async function scheduleWalkCountPushNotification() {
   try {
+    // Send notification at 8pm
     await Notifications.scheduleNotificationAsync({
       content: {
         title: "Walk the Dog Reminder 🐕",
@@ -111,6 +120,11 @@ async function scheduleWalkCountPushNotification() {
         minute: 0,
         repeats: true
       },
+    });
+    // Save notification to database
+    await writeToDB("notification", {
+      title: "Walk the Dog Reminder",
+      date: new Date(),
     });
   } catch (error) {
     console.error("Error scheduling notification:", error);
