@@ -32,6 +32,7 @@ import { onAuthStateChanged, signOut } from "firebase/auth";
 import { auth } from "./firebase-files/firebaseSetup";
 
 import * as Notifications from "expo-notifications";
+import { setupPushNotification } from "./components/PushNotification";
 
 
 Notifications.setNotificationHandler({
@@ -149,6 +150,7 @@ export default function App() {
       }
     });
     console.log("NOW:", new Date().toLocaleString());
+    setupPushNotification();
   }, []);
 
   const onLayoutRootView = useCallback(async () => {
