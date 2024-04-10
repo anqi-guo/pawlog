@@ -1,14 +1,15 @@
-import { StyleSheet, Text, View, FlatList } from "react-native";
+import { StyleSheet, Text, View, FlatList, TouchableWithoutFeedback } from "react-native";
 import React, { useState, useEffect } from "react";
 import { GlobalStyles } from "../constants/styles";
 import { onSnapshot, collection, doc } from "firebase/firestore";
 import { database, auth } from "../firebase-files/firebaseSetup";
-
+import { setupPushNotification } from "../components/PushNotification";
 
 export default function Notification() {
   const [notifications, setNotifications] = useState([]);
 
   useEffect(() => {
+    //setupPushNotification();
     const unsubscribe = onSnapshot (
       collection (doc (database, 'users', auth.currentUser.uid), 'notifications'),
       snapshot => {
@@ -29,17 +30,30 @@ export default function Notification() {
     return () => unsubscribe();
   }, [])
 
+  function formatDate(date) {
+    const month = date.toLocaleString('default', { month: 'short' });
+    const day = date.getDate();
+    return `${month} ${day}`;
+  }
+
+  function deleteHandler(id) {
+    console.log('Delete notification with id:', id);
+  }
+
   return (
     <View style={styles.container}>
       <FlatList
         data={notifications}
         keyExtractor={item => item.id}
         renderItem={({ item }) => (
-          <View style={styles.notificationContainer}>
-            <Text style={styles.titleText}>{item.title}</Text>
-            <Text style={styles.bodyText}>{item.body}</Text>
-            <Text style={styles.dateText}>{item.date.toDateString()}</Text>
-          </View>
+          <TouchableWithoutFeedback 
+            onLongPress={() => deleteHandler(item.id)}
+          >
+            <View style={styles.notificationContainer}>
+              <Text style={styles.titleText}>{item.title}</Text>
+              <Text style={styles.dateText}>{formatDate(item.date)}</Text>
+            </View>
+          </TouchableWithoutFeedback>
         )}
       />
     </View>
@@ -52,4 +66,10 @@ const styles = StyleSheet.create({
     backgroundColor: GlobalStyles.colors.white,
     justifyContent: 'center',
   },
+  notificationContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    padding: 20,
+    borderBottomWidth: 1,
+  }
 });
