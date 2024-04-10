@@ -129,7 +129,6 @@ const styles = StyleSheet.create({
   },
 
   titleText: {
-    fontFamily: "roboto",
     fontSize: 30,
     color: GlobalStyles.colors.black,
     margin: 10,

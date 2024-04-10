@@ -48,6 +48,15 @@
         {
           "locationAlwaysAndWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location."
         }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/fonts/Mallkis.ttf", 
+            "./assets/fonts/Roboto-Bold.ttf"
+          ]
+        }
       ]
     ],
     "extra": {

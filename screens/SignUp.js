@@ -166,8 +166,7 @@ const styles = StyleSheet.create({
   },
 
   titleText: {
-    fontFamily: "roboto",
-    fontSize: 20,
+    fontSize: 28,
     color: GlobalStyles.colors.black,
     margin: 10,
     textAlign: "center",

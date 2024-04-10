@@ -6,18 +6,17 @@ import { useFonts } from "expo-font";
 export default function Start() {
   const navigation = useNavigation();
   const [fontsLoaded] = useFonts({
-    mallkis: require("../assets/fonts/MallkisDemoRegular-7BDLE.ttf"), // Load the font file
+    "Mallkis": require("../assets/fonts/Mallkis.ttf"), // Load the font file
   });
 
   if (!fontsLoaded) {
-    return null; // Return a loading indicator until fonts are loaded
+    return null; 
   }
 
   return (
     <View style={styles.container}>
       <Image
-        source={require("../assets/logo.png")} // Local image
-        // source={{ uri: 'https://example.com/path/to/image.jpg' }} // Network image
+        source={require("../assets/logo.png")}
         style={styles.image}
       />
       <Text style={styles.text}>PAWLOG</Text>
@@ -45,10 +44,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   text: {
-    fontFamily: "mallkis",
-    fontSize: 40,
+    fontFamily: "Mallkis",
+    fontSize: 50,
     color: GlobalStyles.colors.black,
-    margin: 10,
+    margin: 30,
   },
   button: {
     padding: 10,
