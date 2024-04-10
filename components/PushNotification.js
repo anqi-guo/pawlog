@@ -3,21 +3,21 @@ import * as Notifications from "expo-notifications";
 import { getWalksForToday } from "../firebase-files/firebaseHelper";
 import { getWeather } from "./Weather";
 
+
 export async function setupPushNotification() {
   try {
-    await registerForPushNotificationAsync().then(() => {
-      console.log("Push notification token registered");
-    });
+    await registerForPushNotificationAsync();
+
+    // Check if the user has already walked the dog today
+    const walkedDogToday = (await getWalksForToday()) > 0;
+    //console.log("walkedDogToday:", walkedDogToday);
+    if (!walkedDogToday) {
+      await scheduleWalkCountPushNotification();
+    }
 
     // Give sugggestions on when to walk the dog
     await scheduleWalkTimePushNotification();
 
-    // Check if the user has already walked the dog today
-    const walkedDogToday = (await getWalksForToday()) > 0;
-    console.log("walkedDogToday:", walkedDogToday);
-    if (!walkedDogToday) {
-      await scheduleWalkCountPushNotification();
-    }
   } catch (error) {
     console.error("Error setting up push notifications:", error);
   }
@@ -49,7 +49,7 @@ async function registerForPushNotificationAsync() {
   }
 
   token = (await Notifications.getExpoPushTokenAsync()).data;
-  // Optionally return or store the push token
+  return token;
 }
 
 
@@ -60,12 +60,13 @@ async function scheduleWalkTimePushNotification() {
     await Notifications.scheduleNotificationAsync({
       content: {
         title: "Today's best times to walk your dog 🐕 are...",
-        body: bestWalkTime
+        body: bestWalkTime,
+        data: { screen: "Notification"}
       },
       trigger: {
-        hour: 23,
-        minute: 10,
-        repeats: true,
+        hour: 8,
+        minute: 0,
+        repeats: true
       },
     });
   } catch (error) {
@@ -89,7 +90,6 @@ function getBestWalkTime(weatherData) {
   // Extract the top two best times (lowest chance of rain) from the sorted data
   const bestTimes = noRainTime.slice(0, 6).map((hourData) => 
     hourData.time.slice(11, 16));
-  //console.log("Best walk times:", bestTimes.join(", "))
 
   if (bestTimes.length === 0) {
     return ["No good times to walk today"];
@@ -104,11 +104,12 @@ async function scheduleWalkCountPushNotification() {
       content: {
         title: "Walk the Dog Reminder 🐕",
         body: "Don't forget to take your dog for a walk today!",
+        data: { screen: "Walk"}
       },
       trigger: {
         hour: 20,
         minute: 0,
-        repeats: true,
+        repeats: true
       },
     });
   } catch (error) {

@@ -25,10 +25,6 @@ export default function SignUp() {
 
   const navigation = useNavigation();
 
-  useEffect(() => {
-    setupPushNotification();
-  }, []);
-
   // Function to handle user sign up
   async function signUpHandler() {
     if (!fullName || !email || !password || !confirmPassword) {
@@ -45,7 +41,11 @@ export default function SignUp() {
       await updateProfile(auth.currentUser, {
         displayName: fullName,
       });
+      // Write user's full name to the database
       writeToDB("users", { fullName: fullName });
+      // Set up push notifications
+      setupPushNotification();
+      // Navigate to the home screen
       navigation.replace("Back");
     } catch (error) {
       if (error.code === "auth/email-already-in-use") {

@@ -9,7 +9,7 @@ import {
   DrawerItem,
 } from "@react-navigation/drawer";
 import { FontAwesome } from "@expo/vector-icons";
-import { StyleSheet, View } from "react-native";
+import { Linking, StyleSheet, View } from "react-native";
 import React, { useState, useEffect, useCallback } from "react";
 
 import Start from "./screens/Start";
@@ -28,12 +28,12 @@ import SignUp from "./screens/SignUp";
 import PhotoForm from "./screens/PhotoForm";
 import * as SplashScreen from "expo-splash-screen";
 import { useFonts } from "expo-font";
-import { onAuthStateChanged, signOut } from "firebase/auth";
+import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "./firebase-files/firebaseSetup";
+import { useNavigation } from "@react-navigation/native";
 
 import * as Notifications from "expo-notifications";
 import { setupPushNotification } from "./components/PushNotification";
-
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -136,10 +136,20 @@ function DrawerNavigation() {
 
 SplashScreen.preventAutoHideAsync();
 
-
 export default function App() {
   const [fontsLoaded, fontError] = useFonts({roboto: require("./assets/fonts/Roboto-Light.ttf"),});
   const [userLoggedIn, setUserLoggedIn] = useState(false);
+
+  useEffect(() => {
+    const subscription = Notifications.addNotificationResponseReceivedListener(
+      (response) => {
+        const screenName = response.notification.request.content.data.screen;
+        console.log("screenName:", screenName);
+        Linking.openURL("https://www.google.com");
+      }
+    );
+    return () => subscription.remove()
+  }, [])
 
   useEffect(() => {
     onAuthStateChanged(auth, (user) => {
@@ -149,8 +159,6 @@ export default function App() {
         setUserLoggedIn(false);
       }
     });
-    console.log("NOW:", new Date().toLocaleString());
-    setupPushNotification();
   }, []);
 
   const onLayoutRootView = useCallback(async () => {
