@@ -4,6 +4,7 @@ import { GlobalStyles } from "../constants/styles";
 import { onSnapshot, collection, doc } from "firebase/firestore";
 import { database, auth } from "../firebase-files/firebaseSetup";
 import { setupPushNotification } from "../components/PushNotification";
+import { deleteFromDB } from "../firebase-files/firebaseHelper";
 
 export default function Notification() {
   const [notifications, setNotifications] = useState([]);
@@ -38,6 +39,7 @@ export default function Notification() {
 
   function deleteHandler(id) {
     console.log('Delete notification with id:', id);
+    deleteFromDB('notifications', id);
   }
 
   return (
