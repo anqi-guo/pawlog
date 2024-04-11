@@ -70,7 +70,7 @@ function getBestWalkTime(weatherData) {
     hourData.time.slice(11, 16));
 
   if (bestTimes.length === 0) {
-    return ["No good times to walk today"];
+    return "No good times to walk today";
   } else {
     return bestTimes.join(", ");
   }
