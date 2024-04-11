@@ -86,7 +86,7 @@ export async function getRecordsFromLastWeek(collectionName, dateAttribute) {
 export async function getWalksForToday() {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  console.log("today:", today);
+  //console.log("today:", today);
   const ref = collection(database, "users", auth.currentUser.uid, "walks");
   const q = query(ref, where("date", ">=", today));
   const walksSnapshot = await getDocs(q);
