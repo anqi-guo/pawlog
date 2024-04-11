@@ -66,13 +66,15 @@ function getBestWalkTime(weatherData) {
   noRainTime.sort((a, b) => a.chance_of_rain - b.chance_of_rain);
 
   // Extract the top two best times (lowest chance of rain) from the sorted data
-  const bestTimes = noRainTime.slice(0, 4).map((hourData) => 
+  const bestTimes = noRainTime.map((hourData) => 
     hourData.time.slice(11, 16));
 
   if (bestTimes.length === 0) {
-    return "No good times to walk today";
+    return "No good times to walk your dog 🐕 today";
+  } else if (bestTimes.length >= 12) {
+    return "All day is good to walk your dog 🐕"
   } else {
-    return bestTimes.join(", ");
+    return bestTimes.slice(0, 4).join(", ");
   }
 }
 
