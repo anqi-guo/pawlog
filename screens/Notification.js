@@ -54,8 +54,15 @@ export default function Notification() {
             onLongPress={() => deleteHandler(item.id)}
           >
             <View style={styles.notificationContainer}>
-              <Text style={styles.titleText}>{item.title}</Text>
-              <Text style={styles.dateText}>{formatDate(item.date)}</Text>
+              <View style={styles.horizontalNotification}>
+                <Text style={styles.titleText}>{item.title}</Text>
+                <Text style={styles.dateText}>{formatDate(item.date)}</Text>
+              </View>
+              {item.body && 
+              <View style={{marginTop:10}}>
+                <Text style={styles.bodyText}>{item.body}</Text>
+              </View>
+              }
             </View>
           </TouchableWithoutFeedback>
         )}
@@ -71,9 +78,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   notificationContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
     padding: 20,
     borderBottomWidth: 1,
-  }
+  },
+  horizontalNotification: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
 });

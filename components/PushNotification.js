@@ -64,14 +64,10 @@ async function scheduleWalkTimePushNotification() {
         body: bestWalkTime,
         data: { screen: "Notification"}
       },
-      trigger: {
-        hour: 8,
-        minute: 0,
-        repeats: true
-      },
+      trigger: null,
     });
     // Save notification to database
-    await writeToDB("notification", {
+    await writeToDB("notifications", {
       title: "Best Walk Time",
       body: bestWalkTime,
       date: new Date(),
@@ -96,7 +92,7 @@ function getBestWalkTime(weatherData) {
   noRainTime.sort((a, b) => a.chance_of_rain - b.chance_of_rain);
 
   // Extract the top two best times (lowest chance of rain) from the sorted data
-  const bestTimes = noRainTime.slice(0, 6).map((hourData) => 
+  const bestTimes = noRainTime.slice(0, 4).map((hourData) => 
     hourData.time.slice(11, 16));
 
   if (bestTimes.length === 0) {
