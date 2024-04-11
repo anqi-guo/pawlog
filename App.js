@@ -31,6 +31,10 @@ import { useFonts } from "expo-font";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "./firebase-files/firebaseSetup";
 import * as Notifications from "expo-notifications";
+import { GlobalStyles } from "./constants/styles";
+import { Dimensions } from "react-native";
+
+const { width, height } = Dimensions.get("window");
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -65,6 +69,13 @@ function CustomDrawerContent(props) {
         onPress={() => {
           props.navigation.navigate("MyWalks");
         }}
+      />
+      <DrawerItem
+        label="Log Out"
+        onPress={() => {
+          auth.signOut();
+        }}
+        style={{ marginTop: height * 0.5}}
       />
     </DrawerContentScrollView>
   );
