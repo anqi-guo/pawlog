@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, FlatList, TouchableWithoutFeedback } from "react-native";
+import { StyleSheet, Text, View, FlatList, TouchableWithoutFeedback, Alert } from "react-native";
 import React, { useState, useEffect } from "react";
 import { GlobalStyles } from "../constants/styles";
 import { onSnapshot, collection, doc } from "firebase/firestore";
@@ -38,8 +38,10 @@ export default function Notification() {
   }
 
   function deleteHandler(id) {
-    console.log('Delete notification with id:', id);
-    deleteFromDB('notifications', id);
+    Alert.alert('Delete Notification', 'Are you sure you want to delete this notification?', [
+      { text: 'No' },
+      { text: 'Yes', onPress: () => deleteFromDB('notifications', id) },
+    ]);
   }
 
   return (
