@@ -52,32 +52,6 @@ async function registerForPushNotificationAsync() {
   return token;
 }
 
-
-async function scheduleWalkTimePushNotification() {
-  try {
-    const weather = await getWeather();
-    const bestWalkTime = getBestWalkTime(weather.forecast.forecastday[0].hour);
-    // Send notification at 8am
-    await Notifications.scheduleNotificationAsync({
-      content: {
-        title: "Today's best times to walk your dog 🐕 are...",
-        body: bestWalkTime,
-        data: { screen: "Notification"}
-      },
-      trigger: null,
-    });
-    // Save notification to database
-    await writeToDB("notifications", {
-      title: "Best Walk Time",
-      body: bestWalkTime,
-      date: new Date(),
-    });
-
-  } catch (error) {
-    console.error("Error scheduling notification:", error);
-  }
-}
-
 function getBestWalkTime(weatherData) {
   // Filter weather data to exclude times before 8am and after 8pm
   const dayTime = weatherData.filter((hourData) => {
@@ -102,6 +76,35 @@ function getBestWalkTime(weatherData) {
   }
 }
 
+async function scheduleWalkTimePushNotification() {
+  try {
+    const weather = await getWeather();
+    const bestWalkTime = getBestWalkTime(weather.forecast.forecastday[0].hour);
+    // Send notification at 8am
+    await Notifications.scheduleNotificationAsync({
+      content: {
+        title: "Today's best times to walk your dog 🐕 are...",
+        body: bestWalkTime,
+        data: { screen: "Notification"}
+      },
+      trigger: {
+        hour: 8,
+        minute: 0,
+        repeats: true
+      },
+    });
+    // Save notification to database
+    await writeToDB("notifications", {
+      title: "Best Walk Time",
+      body: bestWalkTime,
+      date: new Date(),
+    });
+
+  } catch (error) {
+    console.error("Error scheduling notification:", error);
+  }
+}
+
 async function scheduleWalkCountPushNotification() {
   try {
     // Send notification at 8pm
@@ -111,7 +114,11 @@ async function scheduleWalkCountPushNotification() {
         body: "Don't forget to take your dog for a walk today!",
         data: { screen: "Walk"}
       },
-      trigger: null,
+      trigger: {
+        hour: 20,
+        minute: 0,
+        repeats: true,
+      },
     });
     // Save notification to database
     await writeToDB("notifications", {
