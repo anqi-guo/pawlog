@@ -1,15 +1,51 @@
 import {StyleSheet, Text, View, TouchableOpacity, Image} from 'react-native';
-import React from 'react';
+import React, {useState} from 'react';
 import {GlobalStyles} from '../constants/styles';
 import {auth} from '../firebase-files/firebaseSetup';
 import {deleteUser, signOut} from 'firebase/auth';
 import PressableButton from '../components/UI/PressableButton';
 import {ButtonStyles} from '../constants/buttonStyles';
 import { deleteUserFromDB } from '../firebase-files/firebaseHelper';
+import * as ImagePicker from 'expo-image-picker';
+import { updateUserToDB } from '../firebase-files/firebaseHelper';
 
 export default function MyProfile () {
   const displayName = auth.currentUser.displayName;
   const email = auth.currentUser.email;
+  const [image, setImage] = useState ();
+
+  function pressImageHandler() {
+    if (image) {
+      removeImage();
+    } else {
+      uploadImage();
+    }
+  }
+
+  const uploadImage = async () => {
+    try {
+      await ImagePicker.requestMediaLibraryPermissionsAsync();
+      const result = await ImagePicker.launchImageLibraryAsync({
+        allowsEditing: true,
+        aspect: [1, 1],
+        quality: 1,
+      });
+      if (!result.canceled) {
+        setImage(result.assets[0].uri);
+      }
+    } catch (error) {
+      console.log (error.message);
+      alert('Failed to upload image')
+    }
+  }
+
+  const removeImage = () => {
+    try {
+      setImage();
+    } catch (error) {
+      console.log (error.message);
+    }
+  }
 
   async function deleteHandler () {
     try {
@@ -22,21 +58,22 @@ export default function MyProfile () {
     }
   }
 
-  async function signOutHandler () {
-    try {
-      await signOut (auth);
-      console.log ('User signed out');
-    } catch (error) {
-      console.log (error.message);
-    }
+  async function updateHandler () {
+    console.log ('Update button pressed');
+    updateUserToDB({
+      image: image
+    });
   }
 
   return (
     <View style={styles.container}>
-      <Image
-        source={require ('../assets/logo.png')} // Local image
-        style={styles.imageStyle}
-      />
+      <TouchableOpacity onPress={pressImageHandler}>
+        <Image
+          source={image ? {uri: image} : require ('../assets/logo.png')}
+          style={styles.imageStyle}
+        />
+      </TouchableOpacity>
+
       <View style={styles.infoContainer}>
         <Text style={styles.secondary_title}>User Name</Text>
         <Text style={styles.content}>{displayName}</Text>
@@ -46,8 +83,8 @@ export default function MyProfile () {
       <View style={styles.buttonContainer}>
         <PressableButton
           customStyle={ButtonStyles.saveButton}
-          onPressFunction={signOutHandler}
-          children={'Sign Out'}
+          onPressFunction={updateHandler}
+          children={'Update'}
         />
         <PressableButton
           customStyle={ButtonStyles.cancelButton}

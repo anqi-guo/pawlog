@@ -40,7 +40,8 @@
       [
         "expo-image-picker",
         {
-          "cameraPermission": "The app accesses your camera to take photos of your dogs."
+          "cameraPermission": "The app accesses your camera to take photos of your dogs.",
+          "photosPermission": "The app accesses your photos to select photos of your dogs."
         }
       ],
       [

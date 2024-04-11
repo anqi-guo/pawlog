@@ -110,6 +110,16 @@ export async function updateToDB(collectionName, documentId, data) {
   }
 }
 
+export async function updateUserToDB(data) {
+  try {
+    const docRef = doc(database, "users", auth.currentUser.uid);
+    await updateDoc(docRef, data);
+  } catch (err) {
+    console.log(err);
+  }
+
+}
+
 // Delete
 export async function deleteFromDB(collectionName, documentId) {
   try {
