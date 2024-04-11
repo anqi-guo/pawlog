@@ -12,7 +12,7 @@ import { updateUserToDB } from '../firebase-files/firebaseHelper';
 export default function MyProfile () {
   const displayName = auth.currentUser.displayName;
   const email = auth.currentUser.email;
-  const [image, setImage] = useState ();
+  const [image, setImage] = useState (null);
 
   function pressImageHandler() {
     if (image) {
@@ -41,7 +41,7 @@ export default function MyProfile () {
 
   const removeImage = () => {
     try {
-      setImage();
+      setImage(null);
     } catch (error) {
       console.log (error.message);
     }
@@ -58,7 +58,7 @@ export default function MyProfile () {
     }
   }
 
-  async function updateHandler () {
+  async function updateHandler() {
     console.log ('Update button pressed');
     updateUserToDB({
       image: image
