@@ -1,21 +1,34 @@
 import {StyleSheet, Text, View, ScrollView, Dimensions} from 'react-native';
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import {GlobalStyles} from '../constants/styles';
 import WalkReport from '../components/Walk/WalkReport';
 import SpendReport from '../components/Spend/SpendReport';
 import Weather from '../components/Weather';
-import {useFocusEffect, useIsFocused} from '@react-navigation/native';
+import {useNavigation, useFocusEffect, useIsFocused} from '@react-navigation/native';
+import * as Notifications from 'expo-notifications';
 
 export default function Home () {
   const {width, height} = Dimensions.get ('window');
   const [focused, setFocused] = useState (false);
   const isFocused = useIsFocused ();
+  const navigation = useNavigation ();
 
   useFocusEffect (() => {
     if (!isFocused) {
       setFocused (true);
     }
   });
+
+  useEffect(() => {
+    const subscription = Notifications.addNotificationResponseReceivedListener(
+      (response) => {
+        const screenName = response.notification.request.content.data.screen;
+        console.log("screenName:", screenName);
+        navigation.navigate(screenName);
+      }
+    );
+    return () => subscription.remove()
+  }, [])
 
   return (
     <View style={styles.container}>

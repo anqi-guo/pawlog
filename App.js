@@ -141,17 +141,6 @@ export default function App() {
   const [userLoggedIn, setUserLoggedIn] = useState(false);
 
   useEffect(() => {
-    const subscription = Notifications.addNotificationResponseReceivedListener(
-      (response) => {
-        const screenName = response.notification.request.content.data.screen;
-        console.log("screenName:", screenName);
-        Linking.openURL("https://www.google.com");
-      }
-    );
-    return () => subscription.remove()
-  }, [])
-
-  useEffect(() => {
     onAuthStateChanged(auth, (user) => {
       if (user) {
         setUserLoggedIn(true);

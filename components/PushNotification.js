@@ -111,11 +111,7 @@ async function scheduleWalkCountPushNotification() {
         body: "Don't forget to take your dog for a walk today!",
         data: { screen: "Walk"}
       },
-      trigger: {
-        hour: 20,
-        minute: 0,
-        repeats: true
-      },
+      trigger: null,
     });
     // Save notification to database
     await writeToDB("notifications", {

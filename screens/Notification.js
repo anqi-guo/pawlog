@@ -10,7 +10,7 @@ export default function Notification() {
   const [notifications, setNotifications] = useState([]);
 
   useEffect(() => {
-    //setupPushNotification();
+    setupPushNotification();
     const unsubscribe = onSnapshot (
       collection (doc (database, 'users', auth.currentUser.uid), 'notifications'),
       snapshot => {
