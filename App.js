@@ -9,7 +9,7 @@ import {
   DrawerItem,
 } from "@react-navigation/drawer";
 import { FontAwesome } from "@expo/vector-icons";
-import { Linking, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import React, { useState, useEffect, useCallback } from "react";
 
 import Start from "./screens/Start";
@@ -30,10 +30,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { useFonts } from "expo-font";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "./firebase-files/firebaseSetup";
-import { useNavigation } from "@react-navigation/native";
-
 import * as Notifications from "expo-notifications";
-import { setupPushNotification } from "./components/PushNotification";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
