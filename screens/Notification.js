@@ -3,14 +3,12 @@ import React, { useState, useEffect } from "react";
 import { GlobalStyles } from "../constants/styles";
 import { onSnapshot, collection, doc } from "firebase/firestore";
 import { database, auth } from "../firebase-files/firebaseSetup";
-import { setupPushNotification } from "../components/PushNotification";
 import { deleteFromDB } from "../firebase-files/firebaseHelper";
 
 export default function Notification() {
   const [notifications, setNotifications] = useState([]);
 
   useEffect(() => {
-    //setupPushNotification();
     const unsubscribe = onSnapshot (
       collection (doc (database, 'users', auth.currentUser.uid), 'notifications'),
       snapshot => {

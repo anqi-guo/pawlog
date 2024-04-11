@@ -6,6 +6,7 @@ import SpendReport from '../components/Spend/SpendReport';
 import Weather from '../components/Weather';
 import {useNavigation, useFocusEffect, useIsFocused} from '@react-navigation/native';
 import * as Notifications from 'expo-notifications';
+import { setupPushNotification } from "../components/PushNotification";
 
 export default function Home () {
   const {width, height} = Dimensions.get ('window');
@@ -20,6 +21,7 @@ export default function Home () {
   });
 
   useEffect(() => {
+    //setupPushNotification();
     const subscription = Notifications.addNotificationResponseReceivedListener(
       (response) => {
         const screenName = response.notification.request.content.data.screen;
