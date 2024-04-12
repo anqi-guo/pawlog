@@ -1,5 +1,5 @@
 import {StyleSheet, Text, View, TouchableOpacity, Image} from 'react-native';
-import React, {useState} from 'react';
+import React, { useState, useEffect } from 'react';
 import {GlobalStyles} from '../constants/styles';
 import {auth} from '../firebase-files/firebaseSetup';
 import {deleteUser, signOut} from 'firebase/auth';
@@ -7,12 +7,20 @@ import PressableButton from '../components/UI/PressableButton';
 import {ButtonStyles} from '../constants/buttonStyles';
 import { deleteUserFromDB } from '../firebase-files/firebaseHelper';
 import * as ImagePicker from 'expo-image-picker';
-import { updateUserToDB } from '../firebase-files/firebaseHelper';
+import { updateUserToDB, getProfileImage } from '../firebase-files/firebaseHelper';
 
 export default function MyProfile () {
   const displayName = auth.currentUser.displayName;
   const email = auth.currentUser.email;
   const [image, setImage] = useState (null);
+
+  useEffect(() => {
+    const fetchImage = async () => {
+      const image = await getProfileImage ();
+      setImage (image);
+    }
+    fetchImage ();
+  }, [])
 
   function pressImageHandler() {
     if (image) {

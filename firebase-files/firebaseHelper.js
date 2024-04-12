@@ -101,6 +101,16 @@ export async function getWalksForToday() {
   return walksSnapshot.size;
 }
 
+export async function getProfileImage() {
+  try {
+    const docRef = doc(database, "users", auth.currentUser.uid);
+    const docSnap = await getDoc(docRef);
+    return docSnap.data().image;
+  } catch (err) {
+    console.log(err);
+  }
+}
+
 // Update
 export async function updateToDB(collectionName, documentId, data) {
   const docRef = doc(
