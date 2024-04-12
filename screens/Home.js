@@ -7,7 +7,6 @@ import Weather from '../components/Weather';
 import {useNavigation, useFocusEffect, useIsFocused} from '@react-navigation/native';
 import * as Notifications from 'expo-notifications';
 import { setupPushNotification } from "../components/PushNotification";
-import {auth} from "../firebase-files/firebaseSetup";
 
 export default function Home () {
   const {width, height} = Dimensions.get ('window');
