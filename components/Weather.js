@@ -40,7 +40,6 @@ export default function Weather() {
     overcast: "🌥",
     cloudy: "⛅",
     sunny: "🌞",
-    partly_cloudy: "🌤",
     rain: "🌧",
     mist: "🌫",
     clear: "🌝",
@@ -52,9 +51,9 @@ export default function Weather() {
 
   function getWeatherEmoji(condition) {
     const words = condition.toLowerCase().split(" ");
-    const joinedWords = words.join("_");
-    if (joinedWords in weatherEmoji) {
-      return weatherEmoji[joinedWords];
+    const lastWord = words[words.length - 1];
+    if (lastWord in weatherEmoji) {
+      return weatherEmoji[lastWord];
     } else {
       return condition;
     }
