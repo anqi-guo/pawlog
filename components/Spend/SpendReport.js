@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View, Dimensions } from "react-native";
 import { useState, useEffect } from "react";
 import { PieChartComponent } from "../../util/charts";
 import { GlobalStyles } from "../../constants/styles";
@@ -58,6 +58,8 @@ export default function SpendReport() {
   );
 }
 
+const width = Dimensions.get("window").width;
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -70,7 +72,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   title: {
-    fontSize: 20,
+    fontSize: width / 20,
     fontWeight: "bold",
     textAlign: "center",
     marginTop: 20,

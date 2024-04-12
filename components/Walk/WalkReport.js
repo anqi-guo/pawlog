@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Pressable } from "react-native";
+import { StyleSheet, Text, View, Pressable, Dimensions } from "react-native";
 import React, { useEffect, useState } from "react";
 import { GlobalStyles } from "../../constants/styles";
 import { database, auth } from "../../firebase-files/firebaseSetup";
@@ -8,7 +8,7 @@ import { getSunday, capitalizeFirstLetter } from "../../util/helper";
 
 export default function WalkReport({ attribute }) {
   const [data, setData] = useState([]);
-  const weekdays = [ "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const weekdays = [ "Su", "M", "Tu", "W", "Th", "F", "Sa"];
 
   useEffect(() => {
     const startDate = getSunday();
@@ -65,7 +65,8 @@ export default function WalkReport({ attribute }) {
         Weekly {capitalizeFirstLetter(attribute)} Report
       </Text>
       <BarChart
-        barWidth={22}
+        barWidth={width * 0.05}
+        spacing={width * 0.05}
         noOfSections={3}
         barBorderRadius={4}
         frontColor={GlobalStyles.colors.accent}
@@ -79,10 +80,14 @@ export default function WalkReport({ attribute }) {
           return <Text>{item.value}</Text>;
         }}
         yAxisExtraHeight={20}
+        height={height * .2}
+        width={width * .7}
       />
     </View>
   );
 }
+
+const { width, height } = Dimensions.get("window");
 
 const styles = StyleSheet.create({
   container: {
@@ -93,7 +98,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   title: {
-    fontSize: 20,
+    fontSize: width / 20,
     fontWeight: "bold",
     textAlign: "center",
     marginBottom: 30,
