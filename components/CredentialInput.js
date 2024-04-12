@@ -5,6 +5,8 @@ import {
   Modal,
   TextInput,
   TouchableOpacity,
+  Dimensions,
+  ScrollView
 } from "react-native";
 import React, { useState } from "react";
 import { auth } from "../firebase-files/firebaseSetup";
@@ -18,25 +20,38 @@ export default function CredentialInput({ visible, dismissModal }) {
   const email = auth.currentUser.email;
   const [password, setPassword] = useState("");
 
-  async function submitHandler() {
+  async function validatePassword() {
     try {
-      const userId = auth.currentUser.uid;
-      await deleteUserFromDB(userId);
-
-      //console.log("email:", email, "password:", password);
       const credential = EmailAuthProvider.credential(email, password);
-      //console.log("credential:", credential);
       await reauthenticateWithCredential(auth.currentUser, credential);
-      //console.log("result:", result);
-      await deleteUser(auth.currentUser);
-      //console.log("User deleted from Auth");
-      await signOut (auth);
+      return true;
     } catch (err) {
-      console.log("submitHandler error:", err);
+      if (err.code === "auth/wrong-password") {
+        alert("Wrong password");
+      } else if (err.code === "auth/missing-password") {
+        alert("Please enter your password");
+      } else {
+        alert("checkPassword error");
+        console.log("checkPassword error:", err.code);
+      }
+    };
+  }
+
+  async function submitHandler() {
+    if (await validatePassword()) {
+      try {
+        await deleteUserFromDB();
+        await deleteUser(auth.currentUser);
+        console.log("User deleted from Auth");
+        await signOut (auth);
+      } catch (err) {
+        console.log("submitHandler error:", err);
+      }
     }
   }
   return (
     <Modal visible={visible} transparent animationType="slide">
+      <ScrollView>
       <View style={styles.modalContainer}>
         <Text>Enter your password to delete your account</Text>
         <TextInput
@@ -55,9 +70,12 @@ export default function CredentialInput({ visible, dismissModal }) {
           </TouchableOpacity>
         </View>
       </View>
+      </ScrollView>
     </Modal>
   );
 }
+
+const { width, height } = Dimensions.get("window");
 
 const styles = StyleSheet.create({
   modalContainer: {
@@ -66,7 +84,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: "white",
     marginHorizontal: 20,
-    marginVertical: 300,
+    paddingVertical: 30,
+    paddingHorizontal: 10,
+    height: height * .3,
+    marginTop: height * .2,
   },
   inputContainer: {
     width: "80%",

@@ -1,14 +1,8 @@
-import { StyleSheet, Text, View, TouchableOpacity, Image } from "react-native";
+import { StyleSheet, Text, View, TouchableOpacity, Image, ScrollView } from "react-native";
 import React, { useState, useEffect } from "react";
 import { GlobalStyles } from "../constants/styles";
 import { auth } from "../firebase-files/firebaseSetup";
-import {
-  promptForCredentials,
-  deleteUser,
-  signOut,
-  updateProfile,
-  reauthenticateWithCredential,
-} from "firebase/auth";
+import {updateProfile} from "firebase/auth";
 import PressableButton from "../components/UI/PressableButton";
 import { ButtonStyles } from "../constants/buttonStyles";
 import { deleteUserFromDB } from "../firebase-files/firebaseHelper";
