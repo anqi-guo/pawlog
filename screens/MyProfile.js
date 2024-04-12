@@ -2,7 +2,7 @@ import {StyleSheet, Text, View, TouchableOpacity, Image} from 'react-native';
 import React, { useState, useEffect } from 'react';
 import {GlobalStyles} from '../constants/styles';
 import {auth} from '../firebase-files/firebaseSetup';
-import {deleteUser, signOut} from 'firebase/auth';
+import {deleteUser, signOut, updateProfile} from 'firebase/auth';
 import PressableButton from '../components/UI/PressableButton';
 import {ButtonStyles} from '../constants/buttonStyles';
 import { deleteUserFromDB } from '../firebase-files/firebaseHelper';
@@ -15,6 +15,8 @@ export default function MyProfile () {
   const email = auth.currentUser.email;
   const [image, setImage] = useState (auth.currentUser.photoURL);
   const navigation = useNavigation ();
+
+  console.log(auth.currentUser.photoURL);
 
   function pressImageHandler() {
     if (image) {
@@ -51,6 +53,7 @@ export default function MyProfile () {
 
   async function deleteHandler () {
     try {
+      console.log(new Date(parseInt(auth.currentUser.lastLoginAt)));
       await deleteUserFromDB ();
       await deleteUser (auth.currentUser);
       await signOut (auth);
@@ -61,8 +64,13 @@ export default function MyProfile () {
   }
 
   async function updateHandler() {
-    auth.currentUser.photoURL = await writeProfilePhotoToDB(image);
-    navigation.goBack()
+    try {
+      const photoURL = await writeProfilePhotoToDB(image);
+      await updateProfile(auth.currentUser, {photoURL: photoURL});
+      navigation.goBack();
+    } catch (error) {
+      console.log (error.message);
+    }
   }
 
   return (
