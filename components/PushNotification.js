@@ -3,10 +3,32 @@ import * as Notifications from "expo-notifications";
 import { getWalksForToday } from "../firebase-files/firebaseHelper";
 import { getWeather } from "./Weather";
 import { writeToDB } from "../firebase-files/firebaseHelper";
+import { useRef } from "react";
 
 export async function setupPushNotification() {
+  const notificationListener = useRef();
+  const responseListener = useRef();
+
   try {
     await registerForPushNotificationAsync();
+    notificationListener.current = Notifications.addNotificationReceivedListener(
+      (notification) => {
+        //console.log("Notification received:", notification);
+        writeToDB("notifications", {
+          title: notification.request.content.title,
+          body: notification.request.content.body,
+          date: new Date(),
+        });
+      }
+    );
+
+    responseListener.current = Notifications.addNotificationResponseReceivedListener(
+      (response) => {
+        const screenName = response.notification.request.content.data.screen;
+        console.log("screenName:", screenName);
+        navigation.navigate(screenName);
+      }
+    );
 
     // Check if the user has already walked the dog today
     const walkedDogToday = (await getWalksForToday()) > 0;
@@ -95,13 +117,6 @@ async function scheduleWalkTimePushNotification() {
         repeats: true
       },
     });
-    // Save notification to database
-    await writeToDB("notifications", {
-      title: "Best Walk Time",
-      body: bestWalkTime,
-      date: new Date(),
-    });
-
   } catch (error) {
     console.error("Error scheduling notification:", error);
   }
@@ -121,11 +136,6 @@ async function scheduleWalkCountPushNotification() {
         minute: 0,
         repeats: true,
       },
-    });
-    // Save notification to database
-    await writeToDB("notifications", {
-      title: "Walk the Dog Reminder",
-      date: new Date(),
     });
   } catch (error) {
     console.error("Error scheduling notification:", error);
