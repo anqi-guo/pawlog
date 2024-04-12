@@ -1,4 +1,4 @@
-import {StyleSheet, Text, View, FlatList, TouchableOpacity} from 'react-native';
+import {StyleSheet, Text, View, FlatList, TouchableOpacity, Dimensions} from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {useNavigation} from '@react-navigation/native';
 import {onSnapshot, collection, doc} from 'firebase/firestore';
@@ -89,7 +89,7 @@ export default function MyWalks () {
               >
                 <AntDesign
                   name={item.like ? 'heart' : 'hearto'}
-                  size={24}
+                  size={height / 40}
                   color={item.like ? 'red' : 'green'}
                 />
               </TouchableOpacity>
@@ -115,14 +115,11 @@ export default function MyWalks () {
                 }}
                 style={styles.button}
               >
-                <AntDesign name="delete" size={24} color="grey" />
+                <AntDesign 
+                  name="delete" 
+                  size={height / 40} 
+                  color="grey" />
               </TouchableOpacity>
-              {/*             <TouchableOpacity
-                onPress={() => deleteWalkHandler(item.id)}
-                style={styles.button}
-              >
-                <AntDesign name="delete" size={24} color="grey" />
-              </TouchableOpacity> */}
             </View>
           </TouchableOpacity>
         )}
@@ -131,10 +128,12 @@ export default function MyWalks () {
   );
 }
 
+const { width, height } = Dimensions.get('window');
+//console.log("width = ", width);
+
 const styles = StyleSheet.create ({
   container: {
     flex: 1,
-    //backgroundColor: GlobalStyles.colors.primary,
   },
   walkItem: {
     padding: 10,
@@ -145,14 +144,14 @@ const styles = StyleSheet.create ({
     flexDirection: 'row',
   },
   headerText: {
-    fontSize: 20,
+    fontSize: width / 25,
     color: GlobalStyles.colors.secondary,
     fontWeight: 'bold',
     marginHorizontal: 5,
     marginBottom: 10,
   },
   text: {
-    fontSize: 16,
+    fontSize: width / 30,
     color: GlobalStyles.colors.secondary,
     marginHorizontal: 5,
   },
