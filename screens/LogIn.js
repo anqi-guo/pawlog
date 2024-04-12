@@ -6,6 +6,7 @@ import {
   View,
   Image,
   TextInput,
+  Dimensions,
 } from "react-native";
 import React, { useState } from "react";
 import { GlobalStyles } from "../constants/styles";
@@ -98,12 +99,14 @@ export default function LogIn() {
   );
 }
 
+const { width, height } = Dimensions.get("window");
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: "center",
     backgroundColor: GlobalStyles.colors.primary,
-    paddingTop: 100,
+    paddingTop: height / 30,
   },
   imageContainer: {
     alignItems: "center",
@@ -129,7 +132,7 @@ const styles = StyleSheet.create({
   },
 
   titleText: {
-    fontSize: 30,
+    fontSize: width / 15,
     color: GlobalStyles.colors.black,
     margin: 10,
     textAlign: "center",

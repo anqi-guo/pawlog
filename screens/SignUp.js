@@ -6,6 +6,8 @@ import {
   View,
   Image,
   TextInput,
+  ScrollView,
+  Dimensions,
 } from "react-native";
 import React, { useState, useEffect } from "react";
 import { GlobalStyles } from "../constants/styles";
@@ -39,7 +41,7 @@ export default function SignUp() {
     try {
       await createUserWithEmailAndPassword(auth, email, password);
       navigation.replace("Back");
-      
+
       await updateProfile(auth.currentUser, {
         displayName: fullName,
       });
@@ -136,12 +138,14 @@ export default function SignUp() {
   );
 }
 
+const { width, height } = Dimensions.get("window");
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: "center",
     backgroundColor: GlobalStyles.colors.primary,
-    paddingTop: 100,
+    paddingTop: height / 30,
   },
   imageContainer: {
     alignItems: "center",
@@ -167,7 +171,7 @@ const styles = StyleSheet.create({
   },
 
   titleText: {
-    fontSize: 28,
+    fontSize: width / 20,
     color: GlobalStyles.colors.black,
     margin: 10,
     textAlign: "center",
@@ -202,10 +206,10 @@ const styles = StyleSheet.create({
   },
   loginButtonText: {
     color: GlobalStyles.colors.secondary,
-    fontSize: 12,
+    fontSize: width / 40,
   },
   plainText: {
-    fontSize: 12,
+    fontSize: width / 40,
     textAlign: "center",
     marginHorizontal: 5,
   },
