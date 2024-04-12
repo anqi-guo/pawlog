@@ -154,6 +154,12 @@ export async function deletePhotosOfUser() {
     res.items.forEach((itemRef) => {
       deleteObject(itemRef);
     });
+
+    const profileImgPath = `profileImages/${auth.currentUser.uid}`;
+    const profileImgRef = ref(getStorage(), profileImgPath);
+    deleteObject(profileImgRef);
+
+    console.log("Photos deleted successfully");
   } catch (err) {
     console.log("deletePhotosOfUser error:", err);
   }
