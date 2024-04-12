@@ -40,6 +40,11 @@ export async function setupPushNotification() {
     // Give sugggestions on when to walk the dog
     await scheduleWalkTimePushNotification();
 
+    return () => {
+      Notifications.removeNotificationSubscription(notificationListener.current);
+      Notifications.removeNotificationSubscription(responseListener.current);
+    }
+
   } catch (error) {
     console.error("Error setting up push notifications:", error);
   }
