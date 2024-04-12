@@ -55,7 +55,7 @@ export default function SignUp() {
         alert("Email already in use");
       } else {
         alert("Something went wrong. Please try again");
-        console.log("sign up error:", error.code);
+        console.log("sign up error:", error.code, error.message);
       }
     }
   }

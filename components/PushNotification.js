@@ -3,15 +3,11 @@ import * as Notifications from "expo-notifications";
 import { getWalksForToday } from "../firebase-files/firebaseHelper";
 import { getWeather } from "./Weather";
 import { writeToDB } from "../firebase-files/firebaseHelper";
-import { useRef } from "react";
 
 export async function setupPushNotification() {
-  const notificationListener = useRef();
-  const responseListener = useRef();
-
   try {
     await registerForPushNotificationAsync();
-    notificationListener.current = Notifications.addNotificationReceivedListener(
+    const notificationListener = Notifications.addNotificationReceivedListener(
       async (notification) => {
         try {
           await writeToDB("notifications", {
@@ -25,7 +21,7 @@ export async function setupPushNotification() {
       }
     );
 
-    responseListener.current = Notifications.addNotificationResponseReceivedListener(
+    const responseListener = Notifications.addNotificationResponseReceivedListener(
       (response) => {
         const screenName = response.notification.request.content.data.screen;
         console.log("screenName:", screenName);
@@ -44,8 +40,8 @@ export async function setupPushNotification() {
     await scheduleWalkTimePushNotification();
 
     return () => {
-      Notifications.removeNotificationSubscription(notificationListener.current);
-      Notifications.removeNotificationSubscription(responseListener.current);
+      Notifications.removeNotificationSubscription(notificationListener);
+      Notifications.removeNotificationSubscription(responseListener);
     }
 
   } catch (error) {
