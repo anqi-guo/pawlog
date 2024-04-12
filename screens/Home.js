@@ -21,7 +21,6 @@ export default function Home () {
   });
 
   useEffect(() => {
-    setupPushNotification();
     const subscription = Notifications.addNotificationResponseReceivedListener(
       (response) => {
         const screenName = response.notification.request.content.data.screen;
