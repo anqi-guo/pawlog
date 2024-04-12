@@ -14,10 +14,8 @@ import {
 import {
   getStorage,
   ref,
-  uploadBytes,
-  getDownloadURL,
   deleteObject,
-  uploadBytesResumable,
+  listAll,
 } from "firebase/storage";
 import { database, auth } from "./firebaseSetup";
 import { err } from "react-native-svg";
@@ -140,7 +138,23 @@ export async function deleteUserFromDB() {
     const docRef = doc(database, "users", auth.currentUser.uid);
     await deleteDoc(docRef);
     console.log("User deleted from DB");
+    // delete photos of the user
+    await deletePhotosOfUser();
   } catch (err) {
     console.log("deleteUserFromDB error:", err);
+  }
+}
+
+export async function deletePhotosOfUser() {
+  try {
+    const folderPath = `photos/${auth.currentUser.uid}`;
+    const listRef = ref(getStorage(), folderPath);
+
+    const res = await listAll(listRef);
+    res.items.forEach((itemRef) => {
+      deleteObject(itemRef);
+    });
+  } catch (err) {
+    console.log("deletePhotosOfUser error:", err);
   }
 }
