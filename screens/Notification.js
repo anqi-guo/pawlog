@@ -83,4 +83,16 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
   },
+  titleText: {
+    fontSize: 14,
+    fontWeight: 'bold',
+  },
+  dateText: {
+    fontSize: 14,
+    color: GlobalStyles.colors.dark_grey,
+  },
+  bodyText: {
+    fontSize: 12,
+    color: GlobalStyles.colors.dark_grey,
+  },
 });
