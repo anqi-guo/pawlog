@@ -40,7 +40,7 @@ export default function LogIn() {
         alert("Invalid email");
       } else {
         alert("Something went wrong. Please try again");
-        console.log(error);
+        console.log("log in error:", error);
       }
     }
   }

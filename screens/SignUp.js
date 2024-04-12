@@ -48,14 +48,14 @@ export default function SignUp() {
       // Write user's full name to the database
       writeToDB("users", { fullName: fullName });
       // Set up push notifications
-      setupPushNotification();
+      await setupPushNotification();
       // Navigate to the home screen
     } catch (error) {
       if (error.code === "auth/email-already-in-use") {
         alert("Email already in use");
       } else {
         alert("Something went wrong. Please try again");
-        console.log(error.code);
+        console.log("sign up error:", error.code);
       }
     }
   }

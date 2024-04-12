@@ -50,11 +50,10 @@ export default function MyProfile () {
 
   async function deleteHandler () {
     try {
-      const userId = auth.currentUser.uid;
+      await deleteUserFromDB ();
       await deleteUser (auth.currentUser);
       await signOut (auth);
       console.log ('User deleted from auth');
-      await deleteUserFromDB (userId);
     } catch (error) {
       console.log (error.message);
     }

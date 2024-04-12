@@ -41,7 +41,7 @@ export async function writeToDB(collectionName, data) {
       );
     }
   } catch (err) {
-    console.log(err);
+    console.log("error from writeToDB: ", err);
   }
 }
 
@@ -114,7 +114,7 @@ export async function updateToDB(collectionName, documentId, data) {
   try {
     await updateDoc(docRef, data);
   } catch (err) {
-    console.log(err);
+    console.log("updateToDB error:", err);
   }
 }
 
@@ -131,16 +131,16 @@ export async function deleteFromDB(collectionName, documentId) {
     );
     await deleteDoc(docRef);
   } catch (err) {
-    console.log(err);
+    console.log("deleteFromDB error:", err);
   }
 }
 
-export async function deleteUserFromDB(userId) {
+export async function deleteUserFromDB() {
   try {
-    const docRef = doc(database, "users", userId);
+    const docRef = doc(database, "users", auth.currentUser.uid);
     await deleteDoc(docRef);
     console.log("User deleted from DB");
   } catch (err) {
-    console.log(err);
+    console.log("deleteUserFromDB error:", err);
   }
 }
