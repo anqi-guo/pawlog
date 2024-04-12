@@ -150,21 +150,21 @@ export async function deleteFromDB(collectionName, documentId) {
   }
 }
 
-export async function deleteUserFromDB() {
+export async function deleteUserFromDB(userId) {
   try {
-    const docRef = doc(database, "users", auth.currentUser.uid);
+    const docRef = doc(database, "users", userId);
     await deleteDoc(docRef);
     console.log("User deleted from DB");
     // delete photos of the user
-    await deletePhotosOfUser();
+    await deletePhotosOfUser(userId);
   } catch (err) {
     console.log("deleteUserFromDB error:", err);
   }
 }
 
-export async function deletePhotosOfUser() {
+export async function deletePhotosOfUser(userId) {
   try {
-    const folderPath = `photos/${auth.currentUser.uid}`;
+    const folderPath = `photos/${userId}`;
     const listRef = ref(getStorage(), folderPath);
 
     const res = await listAll(listRef);
@@ -172,7 +172,7 @@ export async function deletePhotosOfUser() {
       deleteObject(itemRef);
     });
 
-    const profileImgPath = `profileImages/${auth.currentUser.uid}`;
+    const profileImgPath = `profileImages/${userId}`;
     const profileImgRef = ref(getStorage(), profileImgPath);
     deleteObject(profileImgRef);
 

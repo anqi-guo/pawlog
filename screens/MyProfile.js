@@ -1,22 +1,30 @@
-import {StyleSheet, Text, View, TouchableOpacity, Image} from 'react-native';
-import React, { useState, useEffect } from 'react';
-import {GlobalStyles} from '../constants/styles';
-import {auth} from '../firebase-files/firebaseSetup';
-import {deleteUser, signOut, updateProfile} from 'firebase/auth';
-import PressableButton from '../components/UI/PressableButton';
-import {ButtonStyles} from '../constants/buttonStyles';
-import { deleteUserFromDB } from '../firebase-files/firebaseHelper';
-import * as ImagePicker from 'expo-image-picker';
-import { useNavigation } from '@react-navigation/native';
-import { writeProfilePhotoToDB } from '../firebase-files/firebaseHelper';
+import { StyleSheet, Text, View, TouchableOpacity, Image } from "react-native";
+import React, { useState, useEffect } from "react";
+import { GlobalStyles } from "../constants/styles";
+import { auth } from "../firebase-files/firebaseSetup";
+import {
+  promptForCredentials,
+  deleteUser,
+  signOut,
+  updateProfile,
+  reauthenticateWithCredential,
+} from "firebase/auth";
+import PressableButton from "../components/UI/PressableButton";
+import { ButtonStyles } from "../constants/buttonStyles";
+import { deleteUserFromDB } from "../firebase-files/firebaseHelper";
+import * as ImagePicker from "expo-image-picker";
+import { useNavigation } from "@react-navigation/native";
+import { writeProfilePhotoToDB } from "../firebase-files/firebaseHelper";
+import CredentialInput from "../components/CredentialInput";
 
-export default function MyProfile () {
+export default function MyProfile() {
   const displayName = auth.currentUser.displayName;
   const email = auth.currentUser.email;
-  const [image, setImage] = useState (auth.currentUser.photoURL);
-  const navigation = useNavigation ();
+  const [image, setImage] = useState(auth.currentUser.photoURL);
+  const navigation = useNavigation();
+  const [modalVisible, setModalVisible] = useState(false);
 
-  console.log(auth.currentUser.photoURL);
+  //console.log("image:",image);
 
   function pressImageHandler() {
     if (image) {
@@ -38,46 +46,46 @@ export default function MyProfile () {
         setImage(result.assets[0].uri);
       }
     } catch (error) {
-      console.log (error.message);
-      alert('Failed to upload image')
+      console.log(error.message);
+      alert("Failed to upload image");
     }
-  }
+  };
 
   const removeImage = () => {
     try {
       setImage(null);
     } catch (error) {
-      console.log (error.message);
+      console.log(error.message);
     }
-  }
+  };
 
-  async function deleteHandler () {
+  async function deleteHandler() {
     try {
-      console.log(new Date(parseInt(auth.currentUser.lastLoginAt)));
-      await deleteUserFromDB ();
-      await deleteUser (auth.currentUser);
-      await signOut (auth);
-      console.log ('User deleted from auth');
+      setModalVisible(true);
     } catch (error) {
-      console.log (error.message);
+      console.log(error.message);
     }
   }
 
   async function updateHandler() {
     try {
       const photoURL = await writeProfilePhotoToDB(image);
-      await updateProfile(auth.currentUser, {photoURL: photoURL});
+      await updateProfile(auth.currentUser, { photoURL: photoURL });
       navigation.goBack();
     } catch (error) {
-      console.log (error.message);
+      console.log(error.message);
     }
   }
 
   return (
     <View style={styles.container}>
+      <CredentialInput 
+        visible={modalVisible} 
+        dismissModal={() => setModalVisible(false)}
+      />
       <TouchableOpacity onPress={pressImageHandler}>
         <Image
-          source={image ? {uri: image} : require ('../assets/logo.png')}
+          source={image ? { uri: image } : require("../assets/logo.png")}
           style={styles.imageStyle}
         />
       </TouchableOpacity>
@@ -92,24 +100,24 @@ export default function MyProfile () {
         <PressableButton
           customStyle={ButtonStyles.saveButton}
           onPressFunction={updateHandler}
-          children={'Update'}
+          children={"Update"}
         />
         <PressableButton
           customStyle={ButtonStyles.cancelButton}
           onPressFunction={deleteHandler}
-          children={'Delete'}
+          children={"Delete"}
         />
       </View>
     </View>
   );
 }
 
-const styles = StyleSheet.create ({
+const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
   imageStyle: {
-    alignSelf: 'center',
+    alignSelf: "center",
     marginTop: 50,
     width: 250,
     height: 250,
@@ -123,19 +131,19 @@ const styles = StyleSheet.create ({
     fontSize: 16,
     marginVertical: 10,
     color: GlobalStyles.colors.dark_grey,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   content: {
-    backgroundColor: 'white',
+    backgroundColor: "white",
     padding: 10,
     fontSize: 14,
     color: GlobalStyles.colors.dark_grey,
   },
   buttonContainer: {
     flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-evenly',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-evenly",
     marginBottom: 80,
   },
   button: {
@@ -144,7 +152,7 @@ const styles = StyleSheet.create ({
     width: 120,
   },
   buttonText: {
-    color: 'white',
-    textAlign: 'center',
+    color: "white",
+    textAlign: "center",
   },
 });
