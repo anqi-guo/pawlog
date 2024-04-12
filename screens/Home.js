@@ -31,12 +31,12 @@ export default function Home () {
           <View
             style={[styles.walkReportContainer, {height: height * 0.4}]}
           >
-            <WalkReport attribute="distance" />
+            <WalkReport attribute="distance (km)" />
           </View>
           <View
             style={[styles.walkReportContainer, {height: height * 0.4}]}
           >
-            <WalkReport attribute="duration" />
+            <WalkReport attribute="duration (min)" />
           </View>
         </ScrollView>}
     </View>

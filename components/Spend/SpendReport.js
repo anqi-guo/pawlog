@@ -52,7 +52,7 @@ export default function SpendReport() {
   // console.log("spend report:",data)
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Weekly Spend Report</Text>
+      <Text style={styles.title}>Weekly Spending</Text>
       <PieChartComponent data={data} />
     </View>
   );

@@ -59,15 +59,22 @@ export default function WalkReport({ attribute }) {
     return weeklyData;
   }
 
+  function getMaxValue(data) {
+    return Math.max(...data.map((item) => item.value));
+  }
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>
-        Weekly {capitalizeFirstLetter(attribute)} Report
+        Weekly {capitalizeFirstLetter(attribute)}
       </Text>
       <BarChart
+        maxValue={Math.ceil(getMaxValue(data) / 100) * 100}
+        yAxisLabelWidth={40}
+        yAxisTextStyle={{fontSize: 10}}
         barWidth={width * 0.05}
         spacing={width * 0.05}
-        noOfSections={3}
+        noOfSections={4}
         barBorderRadius={4}
         frontColor={GlobalStyles.colors.accent}
         data={data}
@@ -82,6 +89,7 @@ export default function WalkReport({ attribute }) {
         yAxisExtraHeight={20}
         height={height * .2}
         width={width * .7}
+        isAnimated
       />
     </View>
   );
