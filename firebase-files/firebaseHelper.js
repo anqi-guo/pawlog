@@ -135,9 +135,9 @@ export async function deleteFromDB(collectionName, documentId) {
   }
 }
 
-export async function deleteUserFromDB() {
+export async function deleteUserFromDB(userId) {
   try {
-    const docRef = doc(database, "users", auth.currentUser.uid);
+    const docRef = doc(database, "users", userId);
     await deleteDoc(docRef);
     console.log("User deleted from DB");
   } catch (err) {

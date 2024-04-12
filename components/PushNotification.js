@@ -12,13 +12,16 @@ export async function setupPushNotification() {
   try {
     await registerForPushNotificationAsync();
     notificationListener.current = Notifications.addNotificationReceivedListener(
-      (notification) => {
-        //console.log("Notification received:", notification);
-        writeToDB("notifications", {
-          title: notification.request.content.title,
-          body: notification.request.content.body,
-          date: new Date(),
-        });
+      async (notification) => {
+        try {
+          await writeToDB("notifications", {
+            title: notification.request.content.title,
+            body: notification.request.content.body,
+            date: new Date(),
+          });
+        } catch (error) {
+          console.error("Error writing notification to database:", error);
+        }
       }
     );
 
