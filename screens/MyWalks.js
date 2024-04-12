@@ -79,8 +79,8 @@ export default function MyWalks () {
           >
             <View>
               <Text style={styles.headerText}>{item.startTime}</Text>
-              <Text style={styles.text}>Duration: {item.duration} minutes</Text>
-              <Text style={styles.text}>Distance: {item.distance} meters</Text>
+              <Text style={styles.text}>Duration: {item.duration} mins</Text>
+              <Text style={styles.text}>Distance: {item.distance} km</Text>
             </View>
             <View style={styles.buttonContainer}>
               <TouchableOpacity
