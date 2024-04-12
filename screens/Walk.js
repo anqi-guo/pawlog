@@ -125,7 +125,7 @@ export default function Walk() {
         const totalDuration = Math.round((now - startTime) / (1000 * 60));
         setDuration(totalDuration);
 
-        const totalDistance = Math.round(calculateTotalDistance(positions));
+        const totalDistance = Math.round(calculateTotalDistance(positions)) / 1000; // Convert to km
         setDistance(totalDistance);
 
         setShowMonitor(true);
