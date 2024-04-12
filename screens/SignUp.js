@@ -46,7 +46,7 @@ export default function SignUp() {
         displayName: fullName,
       });
       // Write user's full name to the database
-      writeToDB("users", { fullName: fullName });
+      writeToDB("users");
       // Set up push notifications
       await setupPushNotification();
       // Navigate to the home screen

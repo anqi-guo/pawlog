@@ -61,7 +61,6 @@ export default function MyProfile () {
   }
 
   async function updateHandler() {
-    console.log ('Update button pressed');
     auth.currentUser.photoURL = await writeProfilePhotoToDB(image);
     navigation.goBack()
   }

@@ -20,7 +20,6 @@ import {
   getDownloadURL,
 } from "firebase/storage";
 import { database, auth } from "./firebaseSetup";
-import { err } from "react-native-svg";
 
 // CRUD
 // Create
@@ -36,9 +35,10 @@ export async function writeToDB(collectionName, data) {
         doc(database, "users", auth.currentUser.uid),
         {
           email: auth.currentUser.email,
-          fullName: data.fullName,
+          fullName: auth.currentUser.displayName,
         }
       );
+      console.log("User added to DB: ", auth.currentUser.uid);
     }
   } catch (err) {
     console.log("error from writeToDB: ", err);
@@ -53,6 +53,7 @@ export async function writeProfilePhotoToDB(imageURI) {
     const blob = await response.blob();
     await uploadBytesResumable(storageRef, blob);
     const photoURL = await getDownloadURL(storageRef);
+    console.log("upload profile photo successful:", photoURL);
     return photoURL;
   } catch (err) {
     console.log("writeProfilePhotoToDB error:", err);
