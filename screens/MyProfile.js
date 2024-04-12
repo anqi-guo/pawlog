@@ -7,20 +7,13 @@ import PressableButton from '../components/UI/PressableButton';
 import {ButtonStyles} from '../constants/buttonStyles';
 import { deleteUserFromDB } from '../firebase-files/firebaseHelper';
 import * as ImagePicker from 'expo-image-picker';
-import { updateUserToDB, getProfileImage } from '../firebase-files/firebaseHelper';
+import { useNavigation } from '@react-navigation/native';
 
 export default function MyProfile () {
   const displayName = auth.currentUser.displayName;
   const email = auth.currentUser.email;
-  const [image, setImage] = useState (null);
-
-  useEffect(() => {
-    const fetchImage = async () => {
-      const image = await getProfileImage ();
-      setImage (image);
-    }
-    fetchImage ();
-  }, [])
+  const [image, setImage] = useState (auth.currentUser.photoURL);
+  const navigation = useNavigation ();
 
   function pressImageHandler() {
     if (image) {
@@ -68,9 +61,8 @@ export default function MyProfile () {
 
   async function updateHandler() {
     console.log ('Update button pressed');
-    updateUserToDB({
-      image: image
-    });
+    auth.currentUser.photoURL = image;
+    navigation.goBack()
   }
 
   return (

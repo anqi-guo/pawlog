@@ -101,15 +101,15 @@ export async function getWalksForToday() {
   return walksSnapshot.size;
 }
 
-export async function getProfileImage() {
-  try {
-    const docRef = doc(database, "users", auth.currentUser.uid);
-    const docSnap = await getDoc(docRef);
-    return docSnap.data().image;
-  } catch (err) {
-    console.log(err);
-  }
-}
+// export async function getProfileImage() {
+//   try {
+//     const docRef = doc(database, "users", auth.currentUser.uid);
+//     const docSnap = await getDoc(docRef);
+//     return docSnap.data().image;
+//   } catch (err) {
+//     console.log(err);
+//   }
+// }
 
 // Update
 export async function updateToDB(collectionName, documentId, data) {
@@ -128,26 +128,26 @@ export async function updateToDB(collectionName, documentId, data) {
   }
 }
 
-export async function updateUserToDB(data) {
-  try {
-    if (data.image) {
-      const response = await fetch(data.image);
-      const blob = await response.blob();
+// export async function updateUserToDB(data) {
+//   try {
+//     if (data.image) {
+//       const response = await fetch(data.image);
+//       const blob = await response.blob();
 
-      const storage = getStorage();
-      const storageRef = ref(storage, `profileImages/${auth.currentUser.uid}`);
+//       const storage = getStorage();
+//       const storageRef = ref(storage, `profileImages/${auth.currentUser.uid}`);
       
-      await uploadBytesResumable(storageRef, blob);
-      data.image = await getDownloadURL(storageRef);
-    } else {
-      deleteObject(ref(getStorage(), `profileImages/${auth.currentUser.uid}`));
-    }
-    const docRef = doc(database, "users", auth.currentUser.uid);
-    await updateDoc(docRef, data);
-  } catch (err) {
-    console.log(err);
-  }
-}
+//       await uploadBytesResumable(storageRef, blob);
+//       data.image = await getDownloadURL(storageRef);
+//     } else {
+//       deleteObject(ref(getStorage(), `profileImages/${auth.currentUser.uid}`));
+//     }
+//     const docRef = doc(database, "users", auth.currentUser.uid);
+//     await updateDoc(docRef, data);
+//   } catch (err) {
+//     console.log(err);
+//   }
+// }
 
 // Delete
 export async function deleteFromDB(collectionName, documentId) {
