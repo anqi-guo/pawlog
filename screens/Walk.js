@@ -13,6 +13,8 @@ import {
 } from "expo-image-picker";
 import { GlobalStyles } from "../constants/styles";
 import { FontAwesome5 } from '@expo/vector-icons';
+import { savePhoto } from "../firebase-files/photoService";
+
 
 export default function Walk() {
   const navigation = useNavigation();
@@ -53,11 +55,7 @@ export default function Walk() {
     });
 
     if (!image.canceled) {
-      navigation.navigate("PhotoForm", {
-        imageUri: image.assets[0].uri,
-        location: currentLocation,
-        photoWalkId,
-      });
+      await savePhoto(image.assets[0].uri, currentLocation, photoWalkId);
     }
   };
 

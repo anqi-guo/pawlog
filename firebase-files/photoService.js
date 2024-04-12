@@ -53,7 +53,7 @@ export async function savePhoto(imageUri, location, photoWalkId) {
       }
     );
 
-    console.log("Photo saved successfully");
+    console.log("Photo saved successfully: ", photoURL);
   } catch (error) {
     console.error("Error saving photo: ", error);
     throw error; // Rethrow the error so it can be caught by the caller
