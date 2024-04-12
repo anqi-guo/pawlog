@@ -60,7 +60,8 @@ export default function WalkReport({ attribute }) {
   }
 
   function getMaxValue(data) {
-    return Math.max(...data.map((item) => item.value));
+    const result = Math.max(...data.map((item) => item.value));
+    return result === 0 ? 100 : result;
   }
 
   return (
@@ -91,6 +92,7 @@ export default function WalkReport({ attribute }) {
         width={width * .7}
         isAnimated
       />
+      
     </View>
   );
 }
