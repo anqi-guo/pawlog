@@ -16,6 +16,8 @@ import {
   ref,
   deleteObject,
   listAll,
+  uploadBytesResumable,
+  getDownloadURL,
 } from "firebase/storage";
 import { database, auth } from "./firebaseSetup";
 import { err } from "react-native-svg";
@@ -40,6 +42,20 @@ export async function writeToDB(collectionName, data) {
     }
   } catch (err) {
     console.log("error from writeToDB: ", err);
+  }
+}
+
+export async function writeProfilePhotoToDB(imageURI) {
+  try {
+    const profileImgPath = `profileImages/${auth.currentUser.uid}`;
+    const storageRef = ref(getStorage(), profileImgPath);
+    const response = await fetch(imageURI);
+    const blob = await response.blob();
+    await uploadBytesResumable(storageRef, blob);
+    const photoURL = await getDownloadURL(storageRef);
+    return photoURL;
+  } catch (err) {
+    console.log("writeProfilePhotoToDB error:", err);
   }
 }
 

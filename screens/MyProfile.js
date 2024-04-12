@@ -8,6 +8,7 @@ import {ButtonStyles} from '../constants/buttonStyles';
 import { deleteUserFromDB } from '../firebase-files/firebaseHelper';
 import * as ImagePicker from 'expo-image-picker';
 import { useNavigation } from '@react-navigation/native';
+import { writeProfilePhotoToDB } from '../firebase-files/firebaseHelper';
 
 export default function MyProfile () {
   const displayName = auth.currentUser.displayName;
@@ -61,7 +62,7 @@ export default function MyProfile () {
 
   async function updateHandler() {
     console.log ('Update button pressed');
-    auth.currentUser.photoURL = image;
+    auth.currentUser.photoURL = await writeProfilePhotoToDB(image);
     navigation.goBack()
   }
 
