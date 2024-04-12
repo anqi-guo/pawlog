@@ -132,7 +132,7 @@ const styles = StyleSheet.create({
   },
 
   titleText: {
-    fontSize: width / 15,
+    fontSize: width / 12,
     color: GlobalStyles.colors.black,
     margin: 10,
     textAlign: "center",
