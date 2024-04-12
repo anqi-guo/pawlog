@@ -9,6 +9,7 @@ import { getSunday, capitalizeFirstLetter } from "../../util/helper";
 export default function WalkReport({ attribute }) {
   const [data, setData] = useState([]);
   const weekdays = [ "Su", "M", "Tu", "W", "Th", "F", "Sa"];
+  const unit = attribute === "distance" ? "km" : "min";
 
   useEffect(() => {
     const startDate = getSunday();
@@ -18,6 +19,7 @@ export default function WalkReport({ attribute }) {
     );
     const unsubscribe = onSnapshot(q, (querySnapshot) => {
       const records = querySnapshot.docs.map((doc) => doc.data());
+      
       const ungroupedData = records.map((item) => {
         return {
           label: weekdays[item.startTime.toDate().getDay()],
@@ -61,16 +63,18 @@ export default function WalkReport({ attribute }) {
 
   function getMaxValue(data) {
     const result = Math.max(...data.map((item) => item.value));
-    return result === 0 ? 100 : result;
+    return result < 5 ? 5 : Math.ceil(result/10)*10;
   }
+
+  //console.log("walk report:", data);
 
   return (
     <View style={styles.container}>
       <Text style={styles.title}>
-        Weekly {capitalizeFirstLetter(attribute)}
+        Weekly {capitalizeFirstLetter(attribute)} ({unit})
       </Text>
       <BarChart
-        maxValue={Math.ceil(getMaxValue(data) / 100) * 100}
+        maxValue={getMaxValue(data)}
         yAxisLabelWidth={40}
         yAxisTextStyle={{fontSize: 10}}
         barWidth={width * 0.05}
