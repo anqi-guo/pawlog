@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View, Dimensions } from "react-native";
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import * as Location from "expo-location";
@@ -88,11 +88,14 @@ export default function Weather() {
   );
 }
 
+const { width, height } = Dimensions.get("window");
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     flexDirection: "row",
-    padding: 15,
+    paddingVertical: width / 15,
+    paddingHorizontal: width / 30,
     justifyContent: "space-between",
     backgroundColor: GlobalStyles.colors.secondary,
     margin: 10,
@@ -101,25 +104,25 @@ const styles = StyleSheet.create({
   cityText: {
     color: GlobalStyles.colors.white,
     fontWeight: "bold",
-    fontSize: 20,
+    fontSize: width / 20,
   },
   tempText: {
     color: "white",
-    fontSize: 50,
+    fontSize: width / 12,
     fontWeight: "bold",
   },
   weatherIcon: {
-    fontSize: 25,
+    fontSize: width / 18,
   },
   conditionText: {
     color: "white",
-    fontSize: 15,
+    fontSize: width / 30,
     fontWeight: "bold",
   },
   forecastText: {
     marginTop: 5,
     color: "white",
-    fontSize: 15,
+    fontSize: width / 30,
     fontWeight: "bold",
   },
 });
