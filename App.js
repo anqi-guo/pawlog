@@ -75,7 +75,7 @@ function CustomDrawerContent(props) {
         onPress={() => {
           auth.signOut();
         }}
-        style={{ marginTop: height * 0.5}}
+        style={{ marginTop: height * 0.6}}
       />
     </DrawerContentScrollView>
   );
