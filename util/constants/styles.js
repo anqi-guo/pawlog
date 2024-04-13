@@ -11,7 +11,7 @@ export const GlobalStyles = {
     dark_grey: "#333",
     white: "#fff",
     black: "#000",
-    red: "#de0f3f",
+    red: "#b81137",
   },
   fonts: {
     regular: "Roboto-Regular",
