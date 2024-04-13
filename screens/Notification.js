@@ -57,7 +57,7 @@ export default function Notification() {
                 <Text style={styles.dateText}>{formatDate(item.date)}</Text>
               </View>
               {item.body && 
-              <View style={{marginTop:10}}>
+              <View style={styles.bodyContainer}>
                 <Text style={styles.bodyText}>{item.body}</Text>
               </View>
               }
@@ -81,15 +81,20 @@ const styles = StyleSheet.create({
   },
   horizontalNotification: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'space-evenly',
   },
   titleText: {
     fontSize: 14,
     fontWeight: 'bold',
+    width: '80%',
   },
   dateText: {
     fontSize: 14,
     color: GlobalStyles.colors.dark_grey,
+  },
+  bodyContainer: {
+    marginLeft: 5,
+    marginTop: 10,
   },
   bodyText: {
     fontSize: 12,
