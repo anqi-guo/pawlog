@@ -9,10 +9,10 @@ import {
 import React, { useEffect, useState } from "react";
 import { useNavigation } from "@react-navigation/native";
 import { onSnapshot, collection, doc } from "firebase/firestore";
-import { database, auth } from "../firebase-files/firebaseSetup";
-import { GlobalStyles } from "../util/constants/styles";
+import { database, auth } from "../../firebase-files/firebaseSetup";
+import { GlobalStyles } from "../../util/constants/styles";
 import { AntDesign } from "@expo/vector-icons";
-import { deleteFromDB, updateToDB } from "../firebase-files/firebaseHelper";
+import { deleteFromDB, updateToDB } from "../../firebase-files/firebaseHelper";
 import { Alert } from "react-native";
 
 export default function MyWalks() {

@@ -2,8 +2,8 @@ import { StyleSheet, Text, View, TouchableOpacity, Image } from "react-native";
 import React, { useState, useEffect, useRef } from "react";
 import MapView, { Marker, Polyline } from "react-native-maps";
 import * as Location from "expo-location";
-import Monitor from "../components/Walk/Monitor";
-import { writeToDB } from "../firebase-files/firebaseHelper";
+import Monitor from "../../components/walk/Monitor";
+import { writeToDB } from "../../firebase-files/firebaseHelper";
 import * as turf from "@turf/turf";
 import { useRoute, useNavigation } from "@react-navigation/native";
 import {
@@ -11,9 +11,9 @@ import {
   useCameraPermissions,
   PermissionStatus,
 } from "expo-image-picker";
-import { GlobalStyles } from "../util/constants/styles";
+import { GlobalStyles } from "../../util/constants/styles";
 import { FontAwesome5 } from "@expo/vector-icons";
-import { savePhoto } from "../firebase-files/photoService";
+import { savePhoto } from "../../firebase-files/photoService";
 
 export default function Walk() {
   const navigation = useNavigation();

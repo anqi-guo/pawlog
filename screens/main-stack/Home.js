@@ -1,11 +1,11 @@
 import { StyleSheet, Text, View, ScrollView, Dimensions } from "react-native";
 import React, { useState, useEffect } from "react";
-import { GlobalStyles } from "../util/constants/styles";
-import WalkReport from "../components/Walk/WalkReport";
-import SpendReport from "../components/Spend/SpendReport";
-import Weather from "../components/Weather";
+import { GlobalStyles } from "../../util/constants/styles";
+import WalkReport from "../../components/walk/WalkReport";
+import SpendReport from "../../components/spend/SpendReport";
+import Weather from "../../components/Weather";
 import { useFocusEffect, useIsFocused } from "@react-navigation/native";
-import PushNotification from "../components/Notification/PushNotification";
+import PushNotification from "../../components/notification/PushNotification";
 
 export default function Home() {
   const { width, height } = Dimensions.get("window");

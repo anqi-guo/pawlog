@@ -7,16 +7,16 @@ import {
   ScrollView,
 } from "react-native";
 import React, { useState, useEffect } from "react";
-import { GlobalStyles } from "../util/constants/styles";
-import { auth } from "../firebase-files/firebaseSetup";
+import { GlobalStyles } from "../../util/constants/styles";
+import { auth } from "../../firebase-files/firebaseSetup";
 import { updateProfile } from "firebase/auth";
-import PressableButton from "../util/UI/PressableButton";
-import { ButtonStyles } from "../util/constants/buttonStyles";
-import { deleteUserFromDB } from "../firebase-files/firebaseHelper";
+import PressableButton from "../../util/UI/PressableButton";
+import { ButtonStyles } from "../../util/constants/buttonStyles";
+import { deleteUserFromDB } from "../../firebase-files/firebaseHelper";
 import * as ImagePicker from "expo-image-picker";
 import { useNavigation } from "@react-navigation/native";
-import { writeProfilePhotoToDB } from "../firebase-files/firebaseHelper";
-import CredentialInput from "../components/Profile/CredentialInput";
+import { writeProfilePhotoToDB } from "../../firebase-files/firebaseHelper";
+import CredentialInput from "../../components/profile/CredentialInput";
 
 export default function MyProfile() {
   const displayName = auth.currentUser.displayName;
@@ -86,7 +86,7 @@ export default function MyProfile() {
       />
       <TouchableOpacity onPress={pressImageHandler}>
         <Image
-          source={image ? { uri: image } : require("../assets/logo.png")}
+          source={image ? { uri: image } : require("../../assets/logo.png")}
           style={styles.imageStyle}
         />
       </TouchableOpacity>

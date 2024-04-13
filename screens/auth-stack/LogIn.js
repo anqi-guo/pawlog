@@ -6,55 +6,41 @@ import {
   View,
   Image,
   TextInput,
-  ScrollView,
   Dimensions,
 } from "react-native";
-import React, { useState, useEffect } from "react";
-import { GlobalStyles } from "../util/constants/styles";
+import React, { useState } from "react";
+import { GlobalStyles } from "../../util/constants/styles";
 import { useNavigation } from "@react-navigation/native";
 import { TouchableOpacity } from "react-native";
-import { createUserWithEmailAndPassword } from "firebase/auth";
-import { auth } from "../firebase-files/firebaseSetup";
-import { writeToDB } from "../firebase-files/firebaseHelper";
-import { updateProfile } from "firebase/auth";
-import { setNotification } from "../components/Notification/PushNotification";
+import { auth } from "../../firebase-files/firebaseSetup";
+import { signInWithEmailAndPassword } from "firebase/auth";
 
-export default function SignUp() {
-  const [fullName, setFullName] = useState("");
+export default function LogIn() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+
   const navigation = useNavigation();
 
-  // Function to handle user sign up
-  async function signUpHandler() {
-    if (!fullName || !email || !password || !confirmPassword) {
+  // Function to handle user login
+  async function logInHandler() {
+    if (!email || !password) {
       alert("Please fill in all fields");
       return;
     }
 
-    if (password !== confirmPassword) {
-      alert("Passwords do not match");
-      return;
-    }
     try {
-      await createUserWithEmailAndPassword(auth, email, password);
-      // Navigate to the home screen
+      await signInWithEmailAndPassword(auth, email, password);
       navigation.replace("Back");
-      // Set up push notifications
-      await setNotification();
-      // Update user's profile with full name
-      await updateProfile(auth.currentUser, {
-        displayName: fullName,
-      });
-      // Write user's full name to the database
-      writeToDB("users");
     } catch (error) {
-      if (error.code === "auth/email-already-in-use") {
-        alert("Email already in use");
+      if (error.code === "auth/wrong-password") {
+        alert("Wrong password");
+      } else if (error.code === "auth/user-not-found") {
+        alert("User not found");
+      } else if (error.code === "auth/invalid-email") {
+        alert("Invalid email");
       } else {
         alert("Something went wrong. Please try again");
-        console.log("sign up error:", error.code, error.message);
+        console.log("log in error:", error);
       }
     }
   }
@@ -66,34 +52,27 @@ export default function SignUp() {
     >
       <View style={styles.imageContainer}>
         <Image
-          source={require("../assets/logo.png")}
+          source={require("../../assets/logo.png")}
           style={styles.imageStyle}
         />
       </View>
       <View style={styles.titleContainer}>
-        <Text style={styles.titleText}>CREATE NEW ACCOUNT</Text>
+        <Text style={styles.titleText}>WELCOME BACK</Text>
         <View style={styles.loginContainer}>
           <Text
             style={[styles.plainText, { color: GlobalStyles.colors.dark_grey }]}
           >
-            Already registered?{" "}
+            First time here?{" "}
           </Text>
           <TouchableOpacity
-            onPress={() => navigation.replace("LogIn")}
+            onPress={() => navigation.replace("SignUp")}
             style={styles.loginButton}
           >
-            <Text style={styles.loginButtonText}>Log in here</Text>
+            <Text style={styles.loginButtonText}>Register</Text>
           </TouchableOpacity>
         </View>
       </View>
       <View style={styles.inputContainer}>
-        <TextInput
-          placeholder="full name"
-          style={styles.userInfoBox}
-          onChangeText={(text) => setFullName(text)}
-          value={fullName}
-          keyboardType="default"
-        />
         <TextInput
           placeholder="email"
           style={styles.userInfoBox}
@@ -109,28 +88,11 @@ export default function SignUp() {
           keyboardType="default"
           secureTextEntry={true}
         />
-        <TextInput
-          placeholder="confirm password"
-          style={styles.userInfoBox}
-          onChangeText={(text) => setConfirmPassword(text)}
-          value={confirmPassword}
-          keyboardType="default"
-          secureTextEntry={true}
-        />
         {/* User's info will go here */}
       </View>
       <View style={styles.buttonContainer}>
-        <Text
-          style={[
-            styles.plainText,
-            { marginHorizontal: 40, color: GlobalStyles.colors.secondary },
-          ]}
-        >
-          By continuing, you agree with our Terms & Conditions and Privacy
-          Policy
-        </Text>
-        <TouchableOpacity style={styles.signUpButton} onPress={signUpHandler}>
-          <Text style={styles.signUpText}>Sign Up</Text>
+        <TouchableOpacity style={styles.signUpButton} onPress={logInHandler}>
+          <Text style={styles.signUpText}>Log In</Text>
         </TouchableOpacity>
       </View>
     </KeyboardAvoidingView>
@@ -170,7 +132,7 @@ const styles = StyleSheet.create({
   },
 
   titleText: {
-    fontSize: width / 18,
+    fontSize: width / 12,
     color: GlobalStyles.colors.black,
     margin: 10,
     textAlign: "center",
@@ -205,10 +167,10 @@ const styles = StyleSheet.create({
   },
   loginButtonText: {
     color: GlobalStyles.colors.secondary,
-    fontSize: width / 40,
+    fontSize: 12,
   },
   plainText: {
-    fontSize: width / 40,
+    fontSize: 12,
     textAlign: "center",
     marginHorizontal: 5,
   },

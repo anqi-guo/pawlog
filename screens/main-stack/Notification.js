@@ -7,10 +7,10 @@ import {
   Alert,
 } from "react-native";
 import React, { useState, useEffect } from "react";
-import { GlobalStyles } from "../util/constants/styles";
+import { GlobalStyles } from "../../util/constants/styles";
 import { onSnapshot, collection, doc } from "firebase/firestore";
-import { database, auth } from "../firebase-files/firebaseSetup";
-import { deleteFromDB } from "../firebase-files/firebaseHelper";
+import { database, auth } from "../../firebase-files/firebaseSetup";
+import { deleteFromDB } from "../../firebase-files/firebaseHelper";
 
 export default function Notification() {
   const [notifications, setNotifications] = useState([]);

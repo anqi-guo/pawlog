@@ -1,8 +1,8 @@
 import { StyleSheet, View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import ItemList from "../components/Items/ItemsList";
-import IconButton from "../util/UI/IconButton";
-import { GlobalStyles } from "../util/constants/styles";
+import ItemList from "../../components/item/ItemsList";
+import IconButton from "../../util/UI/IconButton";
+import { GlobalStyles } from "../../util/constants/styles";
 
 export default function Spend() {
   const navigation = useNavigation();
