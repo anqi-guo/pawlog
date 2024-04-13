@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import * as Location from "expo-location";
 import { weatherApiKey } from "@env";
-import { GlobalStyles } from "../constants/styles";
+import { GlobalStyles } from "../util/constants/styles";
 
 // Export the getWeather function for use in other files
 export async function getWeather() {

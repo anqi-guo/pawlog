@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, ScrollView, Dimensions } from "react-native";
 import React, { useState, useEffect } from "react";
-import { GlobalStyles } from "../constants/styles";
+import { GlobalStyles } from "../util/constants/styles";
 import WalkReport from "../components/Walk/WalkReport";
 import SpendReport from "../components/Spend/SpendReport";
 import Weather from "../components/Weather";

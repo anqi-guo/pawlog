@@ -10,7 +10,7 @@ import {
   Dimensions,
 } from "react-native";
 import React, { useState, useEffect } from "react";
-import { GlobalStyles } from "../constants/styles";
+import { GlobalStyles } from "../util/constants/styles";
 import { useNavigation } from "@react-navigation/native";
 import { TouchableOpacity } from "react-native";
 import { createUserWithEmailAndPassword } from "firebase/auth";

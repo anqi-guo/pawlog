@@ -2,7 +2,7 @@ import { StyleSheet, Text, View, Image, TouchableOpacity } from "react-native";
 import { savePhoto } from "../firebase-files/photoService";
 import { useNavigation } from "@react-navigation/native";
 import useAddress from "../util/useAddress";
-import { ButtonStyles } from "../constants/buttonStyles";
+import { ButtonStyles } from "../util/constants/buttonStyles";
 import PressableButton from "../util/UI/PressableButton";
 
 export default function PhotoForm({ route }) {

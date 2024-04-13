@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, FlatList } from "react-native";
 import React, { useEffect, useState } from "react";
-import { GlobalStyles } from "../../constants/styles";
+import { GlobalStyles } from "../../util/constants/styles";
 import SpendLabel from "../../util/Reuseable/SpendLabel";
 import PressableButton from "../../util/UI/PressableButton";
 import { useNavigation } from "@react-navigation/native";

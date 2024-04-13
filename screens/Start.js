@@ -1,24 +1,21 @@
 import { StyleSheet, Text, View, Image, TouchableOpacity } from "react-native";
-import { GlobalStyles } from "../constants/styles";
+import { GlobalStyles } from "../util/constants/styles";
 import { useNavigation } from "@react-navigation/native";
 import { useFonts } from "expo-font";
 
 export default function Start() {
   const navigation = useNavigation();
   const [fontsLoaded] = useFonts({
-    "Mallkis": require("../assets/fonts/Mallkis.ttf"), // Load the font file
+    Mallkis: require("../assets/fonts/Mallkis.ttf"), // Load the font file
   });
 
   if (!fontsLoaded) {
-    return null; 
+    return null;
   }
 
   return (
     <View style={styles.container}>
-      <Image
-        source={require("../assets/logo.png")}
-        style={styles.image}
-      />
+      <Image source={require("../assets/logo.png")} style={styles.image} />
       <Text style={styles.text}>PAWLOG</Text>
       <TouchableOpacity
         onPress={() => navigation.replace("SignUp")}

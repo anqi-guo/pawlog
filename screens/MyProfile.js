@@ -7,11 +7,11 @@ import {
   ScrollView,
 } from "react-native";
 import React, { useState, useEffect } from "react";
-import { GlobalStyles } from "../constants/styles";
+import { GlobalStyles } from "../util/constants/styles";
 import { auth } from "../firebase-files/firebaseSetup";
 import { updateProfile } from "firebase/auth";
 import PressableButton from "../util/UI/PressableButton";
-import { ButtonStyles } from "../constants/buttonStyles";
+import { ButtonStyles } from "../util/constants/buttonStyles";
 import { deleteUserFromDB } from "../firebase-files/firebaseHelper";
 import * as ImagePicker from "expo-image-picker";
 import { useNavigation } from "@react-navigation/native";

@@ -1,7 +1,7 @@
 import { StyleSheet, Text, View, Dimensions } from "react-native";
 import { useState, useEffect } from "react";
 import { PieChartComponent } from "../../util/charts";
-import { GlobalStyles } from "../../constants/styles";
+import { GlobalStyles } from "../../util/constants/styles";
 import { database, auth } from "../../firebase-files/firebaseSetup";
 import { collection, query, where, onSnapshot } from "firebase/firestore";
 import { getSunday } from "../../util/helper";
@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: GlobalStyles.colors.white,
     //justifyContent: "center",
-    alignItems:'center',
+    alignItems: "center",
     marginHorizontal: 10,
     marginTop: 10,
     marginBottom: 10,
@@ -77,6 +77,6 @@ const styles = StyleSheet.create({
     textAlign: "center",
     marginTop: 20,
     marginBottom: 30,
-    color:GlobalStyles.colors.dark_grey,
+    color: GlobalStyles.colors.dark_grey,
   },
 });

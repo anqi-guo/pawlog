@@ -11,10 +11,9 @@ import {
   useCameraPermissions,
   PermissionStatus,
 } from "expo-image-picker";
-import { GlobalStyles } from "../constants/styles";
-import { FontAwesome5 } from '@expo/vector-icons';
+import { GlobalStyles } from "../util/constants/styles";
+import { FontAwesome5 } from "@expo/vector-icons";
 import { savePhoto } from "../firebase-files/photoService";
-
 
 export default function Walk() {
   const navigation = useNavigation();
@@ -125,7 +124,8 @@ export default function Walk() {
         const totalDuration = Math.round((now - startTime) / (1000 * 60));
         setDuration(totalDuration);
 
-        const totalDistance = Math.round(calculateTotalDistance(positions) / 100) / 10; // Convert to km
+        const totalDistance =
+          Math.round(calculateTotalDistance(positions) / 100) / 10; // Convert to km
         setDistance(totalDistance);
 
         setShowMonitor(true);
@@ -228,7 +228,7 @@ export default function Walk() {
           <Text style={styles.buttonText}>{isTracking ? "End" : "Go"}</Text>
         </TouchableOpacity>
         <TouchableOpacity style={styles.button} onPress={openCamera}>
-        <FontAwesome5 name="camera-retro" size={24} color="white" />
+          <FontAwesome5 name="camera-retro" size={24} color="white" />
         </TouchableOpacity>
       </View>
     </View>
@@ -267,5 +267,5 @@ const styles = StyleSheet.create({
     padding: 10,
     borderRadius: 10,
     zIndex: 100,
-  }
+  },
 });

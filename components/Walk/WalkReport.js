@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View, Pressable, Dimensions } from "react-native";
 import React, { useEffect, useState } from "react";
-import { GlobalStyles } from "../../constants/styles";
+import { GlobalStyles } from "../../util/constants/styles";
 import { database, auth } from "../../firebase-files/firebaseSetup";
 import { collection, query, where, onSnapshot } from "firebase/firestore";
 import { BarChart } from "react-native-gifted-charts";
@@ -8,7 +8,7 @@ import { getSunday, capitalizeFirstLetter } from "../../util/helper";
 
 export default function WalkReport({ attribute }) {
   const [data, setData] = useState([]);
-  const weekdays = [ "Su", "M", "Tu", "W", "Th", "F", "Sa"];
+  const weekdays = ["Su", "M", "Tu", "W", "Th", "F", "Sa"];
   const unit = attribute === "distance" ? "km" : "min";
 
   useEffect(() => {
@@ -19,7 +19,7 @@ export default function WalkReport({ attribute }) {
     );
     const unsubscribe = onSnapshot(q, (querySnapshot) => {
       const records = querySnapshot.docs.map((doc) => doc.data());
-      
+
       const ungroupedData = records.map((item) => {
         return {
           label: weekdays[item.startTime.toDate().getDay()],
@@ -63,7 +63,7 @@ export default function WalkReport({ attribute }) {
 
   function getMaxValue(data) {
     const result = Math.max(...data.map((item) => item.value));
-    return result < 5 ? 5 : Math.ceil(result/10)*10;
+    return result < 5 ? 5 : Math.ceil(result / 10) * 10;
   }
 
   //console.log("walk report:", data);
@@ -76,7 +76,7 @@ export default function WalkReport({ attribute }) {
       <BarChart
         maxValue={getMaxValue(data)}
         yAxisLabelWidth={40}
-        yAxisTextStyle={{fontSize: 10}}
+        yAxisTextStyle={{ fontSize: 10 }}
         barWidth={width * 0.05}
         spacing={width * 0.05}
         noOfSections={4}
@@ -86,17 +86,19 @@ export default function WalkReport({ attribute }) {
         yAxisThickness={0}
         xAxisThickness={0}
         focusBarOnPress={true}
-        focusedBarConfig={{color: GlobalStyles.colors.secondary, thickness: 2}}
+        focusedBarConfig={{
+          color: GlobalStyles.colors.secondary,
+          thickness: 2,
+        }}
         disableScroll={true}
         renderTooltip={(item) => {
           return <Text>{item.value}</Text>;
         }}
         yAxisExtraHeight={20}
-        height={height * .2}
-        width={width * .7}
+        height={height * 0.2}
+        width={width * 0.7}
         isAnimated
       />
-      
     </View>
   );
 }

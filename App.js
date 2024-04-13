@@ -22,7 +22,7 @@ import Notification from "./screens/Notification";
 import MyProfile from "./screens/MyProfile";
 import MyPhotos from "./screens/MyPhotos";
 import EditItem from "./screens/EditItem";
-import WalkRecord from "./components/Walk/WalkRecord"
+import WalkRecord from "./components/Walk/WalkRecord";
 import LogIn from "./screens/LogIn";
 import SignUp from "./screens/SignUp";
 import PhotoForm from "./screens/PhotoForm";
@@ -31,7 +31,7 @@ import { useFonts } from "expo-font";
 import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "./firebase-files/firebaseSetup";
 import * as Notifications from "expo-notifications";
-import { GlobalStyles } from "./constants/styles";
+import { GlobalStyles } from "./util/constants/styles";
 import { Dimensions } from "react-native";
 
 const { width, height } = Dimensions.get("window");
@@ -50,35 +50,37 @@ const Drawer = createDrawerNavigator();
 
 function CustomDrawerContent(props) {
   return (
-    <DrawerContentScrollView {...props} 
-    contentContainerStyle={{flex:1, justifyContent:"space-between"}}>
+    <DrawerContentScrollView
+      {...props}
+      contentContainerStyle={{ flex: 1, justifyContent: "space-between" }}
+    >
       <View>
-      <DrawerItemList {...props} />
-      <DrawerItem
-        label="My Profile"
-        onPress={() => {
-          props.navigation.navigate("MyProfile");
-        }}
-      />
-      <DrawerItem
-        label="My Photos"
-        onPress={() => {
-          props.navigation.navigate("MyPhotos");
-        }}
-      />
-      <DrawerItem
-        label="My Walks"
-        onPress={() => {
-          props.navigation.navigate("MyWalks");
-        }}
-      />
+        <DrawerItemList {...props} />
+        <DrawerItem
+          label="My Profile"
+          onPress={() => {
+            props.navigation.navigate("MyProfile");
+          }}
+        />
+        <DrawerItem
+          label="My Photos"
+          onPress={() => {
+            props.navigation.navigate("MyPhotos");
+          }}
+        />
+        <DrawerItem
+          label="My Walks"
+          onPress={() => {
+            props.navigation.navigate("MyWalks");
+          }}
+        />
       </View>
       <DrawerItem
         label="Log Out"
         onPress={() => {
           auth.signOut();
         }}
-        style={{ marginBottom: height * 0.05}}
+        style={{ marginBottom: height * 0.05 }}
       />
     </DrawerContentScrollView>
   );
@@ -148,7 +150,9 @@ function DrawerNavigation() {
 SplashScreen.preventAutoHideAsync();
 
 export default function App() {
-  const [fontsLoaded, fontError] = useFonts({roboto: require("./assets/fonts/Roboto-Light.ttf"),});
+  const [fontsLoaded, fontError] = useFonts({
+    roboto: require("./assets/fonts/Roboto-Light.ttf"),
+  });
   const [userLoggedIn, setUserLoggedIn] = useState(false);
 
   useEffect(() => {
@@ -198,9 +202,21 @@ export default function App() {
         component={DrawerNavigation}
         options={{ headerShown: false }}
       />
-      <Stack.Screen name="MyWalks" component={MyWalks} options={{ title: 'My Walks' }} />
-      <Stack.Screen name="MyProfile" component={MyProfile} options={{ title: 'My Profile' }} />
-      <Stack.Screen name="MyPhotos" component={MyPhotos} options={{ title: 'My Photos' }} />
+      <Stack.Screen
+        name="MyWalks"
+        component={MyWalks}
+        options={{ title: "My Walks" }}
+      />
+      <Stack.Screen
+        name="MyProfile"
+        component={MyProfile}
+        options={{ title: "My Profile" }}
+      />
+      <Stack.Screen
+        name="MyPhotos"
+        component={MyPhotos}
+        options={{ title: "My Photos" }}
+      />
       <Stack.Screen name="PhotoForm" component={PhotoForm} />
       <Stack.Screen
         name="AddItem"
@@ -213,7 +229,7 @@ export default function App() {
       <Stack.Screen
         name="EditItem"
         component={EditItem}
-        options={{title: "Edit Item",}}
+        options={{ title: "Edit Item" }}
       />
       <Stack.Screen name="Walk Record" component={WalkRecord} />
     </>

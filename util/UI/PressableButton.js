@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text } from "react-native";
 import React from "react";
-import { GlobalStyles } from "../../constants/styles";
-import { ButtonStyles } from "../../constants/buttonStyles";
+import { GlobalStyles } from "../constants/styles";
+import { ButtonStyles } from "../constants/buttonStyles";
 
 export default function PressableButton({
   customStyle,

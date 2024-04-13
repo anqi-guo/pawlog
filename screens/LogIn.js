@@ -9,7 +9,7 @@ import {
   Dimensions,
 } from "react-native";
 import React, { useState } from "react";
-import { GlobalStyles } from "../constants/styles";
+import { GlobalStyles } from "../util/constants/styles";
 import { useNavigation } from "@react-navigation/native";
 import { TouchableOpacity } from "react-native";
 import { auth } from "../firebase-files/firebaseSetup";
