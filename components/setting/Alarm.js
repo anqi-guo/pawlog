@@ -4,7 +4,7 @@ import { GlobalStyles } from '../../util/constants/styles';
 import PressableButton from '../../util/UI/PressableButton';
 import { ButtonStyles } from '../../util/constants/buttonStyles';
 import DateTimePicker from '@react-native-community/datetimepicker';
-import { writeToDB } from '../../firebase-files/firebaseHelper';
+import { writeToDB, updateToDB } from '../../firebase-files/firebaseHelper';
 
 export default function Alarm({ visible, dismissModal, alarm }) {
   const [time, setTime] = useState(new Date());
@@ -33,10 +33,17 @@ export default function Alarm({ visible, dismissModal, alarm }) {
   function saveHandler() {
     console.log("Save Alarm");
     dismissModal();
-    writeToDB("alarm", {
-      time: time.toLocaleTimeString(
-        [], { hour: '2-digit', minute: '2-digit' }
-      )});
+    if (!alarm) {
+      writeToDB("alarm", {
+        time: time.toLocaleTimeString(
+          [], { hour: '2-digit', minute: '2-digit' }
+        )});
+    } else {
+      updateToDB("alarm", alarm.id, {
+        time: time.toLocaleTimeString(
+          [], { hour: '2-digit', minute: '2-digit' }
+        )});
+    }
   }
   function cancelHandler() {
     console.log("Cancel Alarm");
