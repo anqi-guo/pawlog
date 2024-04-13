@@ -1,13 +1,42 @@
 import { StyleSheet, Text, View, Modal, Dimensions } from 'react-native'
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { GlobalStyles } from '../../util/constants/styles';
 import PressableButton from '../../util/UI/PressableButton';
 import { ButtonStyles } from '../../util/constants/buttonStyles';
+import DateTimePicker from '@react-native-community/datetimepicker';
+import { writeToDB } from '../../firebase-files/firebaseHelper';
 
-export default function Alarm({ visible, dismissModal }) {
+export default function Alarm({ visible, dismissModal, alarm }) {
+  const [time, setTime] = useState(new Date());
+
+  useEffect(() => {
+    if (alarm) {
+      setTime(formatTime(alarm.time));
+    } else {
+      setTime(new Date());
+    }
+  }, [alarm]);
+
+  function onChange(event, selectedTime) {
+    const currentTime = selectedTime || time;
+    setTime(currentTime);
+  }
+
+  function formatTime(time) {
+    const date = new Date();
+    const [hours, minutes] = time.split(":");
+    date.setHours(hours);
+    date.setMinutes(minutes);
+    return date;
+  }
+
   function saveHandler() {
     console.log("Save Alarm");
     dismissModal();
+    writeToDB("alarm", {
+      time: time.toLocaleTimeString(
+        [], { hour: '2-digit', minute: '2-digit' }
+      )});
   }
   function cancelHandler() {
     console.log("Cancel Alarm");
@@ -32,7 +61,15 @@ export default function Alarm({ visible, dismissModal }) {
             children={"Save"}
           />
         </View>
-        <Text>Alarm</Text>
+        <DateTimePicker
+          testID="dateTimePicker"
+          value={time}
+          mode="time"
+          is24Hour={true}
+          display="spinner"
+          onChange={onChange}
+          themeVariant="light"
+        />
       </View>
     </Modal>
   )
