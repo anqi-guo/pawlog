@@ -1,8 +1,8 @@
 import { Platform, Alert } from "react-native";
 import * as Notifications from "expo-notifications";
-import { getWalksForToday } from "../firebase-files/firebaseHelper";
-import { getWeather } from "./Weather";
-import { writeToDB } from "../firebase-files/firebaseHelper";
+import { getWalksForToday } from "../../firebase-files/firebaseHelper";
+import { getWeather } from "../Weather";
+import { writeToDB } from "../../firebase-files/firebaseHelper";
 import { useNavigation } from "@react-navigation/native";
 import { useEffect, useRef } from "react";
 
@@ -13,8 +13,8 @@ export default function PushNotification() {
 
   useEffect(() => {
     //setNotification();
-    notificationListener.current = Notifications.addNotificationReceivedListener(
-      async (notification) => {
+    notificationListener.current =
+      Notifications.addNotificationReceivedListener(async (notification) => {
         try {
           await writeToDB("notifications", {
             title: notification.request.content.title,
@@ -24,19 +24,19 @@ export default function PushNotification() {
         } catch (error) {
           console.error("Error writing notification to database:", error);
         }
-      }
-    );
-    responseListener.current = Notifications.addNotificationResponseReceivedListener(
-      (response) => {
+      });
+    responseListener.current =
+      Notifications.addNotificationResponseReceivedListener((response) => {
         const screenName = response.notification.request.content.data.screen;
         console.log("screenName:", screenName);
         navigation.navigate(screenName);
-      }
-    );
+      });
     return () => {
-      Notifications.removeNotificationSubscription(notificationListener.current);
+      Notifications.removeNotificationSubscription(
+        notificationListener.current
+      );
       Notifications.removeNotificationSubscription(responseListener.current);
-    }
+    };
   }, []);
   return null;
 }
@@ -100,13 +100,12 @@ function getBestWalkTime(weatherData) {
   noRainTime.sort((a, b) => a.chance_of_rain - b.chance_of_rain);
 
   // Extract the top two best times (lowest chance of rain) from the sorted data
-  const bestTimes = noRainTime.map((hourData) => 
-    hourData.time.slice(11, 16));
+  const bestTimes = noRainTime.map((hourData) => hourData.time.slice(11, 16));
 
   if (bestTimes.length === 0) {
     return "No good times to walk your dog 🐕 today";
   } else if (bestTimes.length >= 12) {
-    return "All day is good to walk your dog 🐕"
+    return "All day is good to walk your dog 🐕";
   } else {
     return bestTimes.slice(0, 4).join(", ");
   }
@@ -121,7 +120,7 @@ async function scheduleWalkTimePushNotification() {
       content: {
         title: "Today's best times to walk your dog 🐕 are...",
         body: bestWalkTime,
-        data: { screen: "Notification"}
+        data: { screen: "Notification" },
       },
       trigger: null,
     });
@@ -137,7 +136,7 @@ async function scheduleWalkCountPushNotification() {
       content: {
         title: "Walk the Dog Reminder 🐕",
         body: "Don't forget to take your dog for a walk today!",
-        data: { screen: "Walk"}
+        data: { screen: "Walk" },
       },
       trigger: {
         hour: 20,

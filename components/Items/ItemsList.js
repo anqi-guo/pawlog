@@ -1,8 +1,8 @@
 import { StyleSheet, Text, View, FlatList } from "react-native";
 import React, { useEffect, useState } from "react";
 import { GlobalStyles } from "../../constants/styles";
-import SpendLabel from "../../components/Reuseable/SpendLabel";
-import PressableButton from "../UI/PressableButton";
+import SpendLabel from "../../util/Reuseable/SpendLabel";
+import PressableButton from "../../util/UI/PressableButton";
 import { useNavigation } from "@react-navigation/native";
 import { onSnapshot, collection, doc } from "firebase/firestore";
 import { database, auth } from "../../firebase-files/firebaseSetup";
@@ -13,25 +13,27 @@ export default function ItemList() {
   const [spendRecord, setSpendRecord] = useState([]);
 
   useEffect(() => {
-    const unsubscribe = onSnapshot(collection(doc(database, "users", auth.currentUser.uid), "spendRecord"), 
-      (snapshot) => { 
-        const formattedData = snapshot.docs.map((doc) => {
-          const { category, date, price } = doc.data();
-          return {
-            id: doc.id,
-            category,
-            date: date.toDate(),
-            price
-          };
-        })
-        .sort((a, b) => b.date.getTime() - a.date.getTime());
-        const formattedSpends = formattedData.map(spend => ({
+    const unsubscribe = onSnapshot(
+      collection(doc(database, "users", auth.currentUser.uid), "spendRecord"),
+      (snapshot) => {
+        const formattedData = snapshot.docs
+          .map((doc) => {
+            const { category, date, price } = doc.data();
+            return {
+              id: doc.id,
+              category,
+              date: date.toDate(),
+              price,
+            };
+          })
+          .sort((a, b) => b.date.getTime() - a.date.getTime());
+        const formattedSpends = formattedData.map((spend) => ({
           ...spend,
-          date: spend.date.toDateString() 
+          date: spend.date.toDateString(),
         }));
         setSpendRecord(formattedSpends);
       },
-      (error) => console.log(error.message) 
+      (error) => console.log(error.message)
     );
     return () => unsubscribe();
   }, []);

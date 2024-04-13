@@ -17,7 +17,7 @@ import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase-files/firebaseSetup";
 import { writeToDB } from "../firebase-files/firebaseHelper";
 import { updateProfile } from "firebase/auth";
-import { setNotification } from "../components/PushNotification";
+import { setNotification } from "../components/Notification/PushNotification";
 
 export default function SignUp() {
   const [fullName, setFullName] = useState("");
@@ -133,7 +133,6 @@ export default function SignUp() {
           <Text style={styles.signUpText}>Sign Up</Text>
         </TouchableOpacity>
       </View>
-      
     </KeyboardAvoidingView>
   );
 }

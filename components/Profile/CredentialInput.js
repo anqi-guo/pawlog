@@ -6,15 +6,17 @@ import {
   TextInput,
   TouchableOpacity,
   Dimensions,
-  ScrollView
+  ScrollView,
 } from "react-native";
 import React, { useState } from "react";
-import { auth } from "../firebase-files/firebaseSetup";
-import { EmailAuthProvider, 
-  reauthenticateWithCredential, 
-  deleteUser, 
-  signOut } from "firebase/auth";
-import { deleteUserFromDB } from "../firebase-files/firebaseHelper";
+import { auth } from "../../firebase-files/firebaseSetup";
+import {
+  EmailAuthProvider,
+  reauthenticateWithCredential,
+  deleteUser,
+  signOut,
+} from "firebase/auth";
+import { deleteUserFromDB } from "../../firebase-files/firebaseHelper";
 
 export default function CredentialInput({ visible, dismissModal }) {
   const email = auth.currentUser.email;
@@ -34,7 +36,7 @@ export default function CredentialInput({ visible, dismissModal }) {
         alert("checkPassword error");
         console.log("checkPassword error:", err.code);
       }
-    };
+    }
   }
 
   async function submitHandler() {
@@ -43,7 +45,7 @@ export default function CredentialInput({ visible, dismissModal }) {
         await deleteUserFromDB();
         await deleteUser(auth.currentUser);
         console.log("User deleted from Auth");
-        await signOut (auth);
+        await signOut(auth);
       } catch (err) {
         console.log("submitHandler error:", err);
       }
@@ -52,24 +54,24 @@ export default function CredentialInput({ visible, dismissModal }) {
   return (
     <Modal visible={visible} transparent animationType="slide">
       <ScrollView>
-      <View style={styles.modalContainer}>
-        <Text>Enter your password to delete your account</Text>
-        <TextInput
-          style={styles.inputContainer}
-          placeholder="Password"
-          value={password}
-          onChangeText={setPassword}
-          secureTextEntry
-        />
-        <View style={styles.buttonContainer}>
-          <TouchableOpacity onPress={submitHandler}>
-            <Text>Submit</Text>
-          </TouchableOpacity>
-          <TouchableOpacity onPress={dismissModal}>
-            <Text>Cancel</Text>
-          </TouchableOpacity>
+        <View style={styles.modalContainer}>
+          <Text>Enter your password to delete your account</Text>
+          <TextInput
+            style={styles.inputContainer}
+            placeholder="Password"
+            value={password}
+            onChangeText={setPassword}
+            secureTextEntry
+          />
+          <View style={styles.buttonContainer}>
+            <TouchableOpacity onPress={submitHandler}>
+              <Text>Submit</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={dismissModal}>
+              <Text>Cancel</Text>
+            </TouchableOpacity>
+          </View>
         </View>
-      </View>
       </ScrollView>
     </Modal>
   );
@@ -86,8 +88,8 @@ const styles = StyleSheet.create({
     marginHorizontal: 20,
     paddingVertical: 30,
     paddingHorizontal: 10,
-    height: height * .3,
-    marginTop: height * .2,
+    height: height * 0.3,
+    marginTop: height * 0.2,
   },
   inputContainer: {
     width: "80%",

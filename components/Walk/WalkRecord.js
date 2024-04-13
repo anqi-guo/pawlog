@@ -2,8 +2,8 @@ import { StyleSheet, View, Image } from "react-native";
 import { useRoute } from "@react-navigation/native";
 import React, { useState, useEffect } from "react";
 import MapView, { Marker, Polyline } from "react-native-maps";
-import { GlobalStyles } from "../constants/styles";
-import { getPhotosOfWalk } from "../firebase-files/photoService";
+import { GlobalStyles } from "../../constants/styles";
+import { getPhotosOfWalk } from "../../firebase-files/photoService";
 
 export default function WalkRecord() {
   const route = useRoute();

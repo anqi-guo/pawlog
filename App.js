@@ -22,7 +22,7 @@ import Notification from "./screens/Notification";
 import MyProfile from "./screens/MyProfile";
 import MyPhotos from "./screens/MyPhotos";
 import EditItem from "./screens/EditItem";
-import WalkRecord from "./screens/WalkRecord";
+import WalkRecord from "./components/Walk/WalkRecord"
 import LogIn from "./screens/LogIn";
 import SignUp from "./screens/SignUp";
 import PhotoForm from "./screens/PhotoForm";

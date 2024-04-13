@@ -1,15 +1,22 @@
-import { StyleSheet, Text, View, TouchableOpacity, Image, ScrollView } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  View,
+  TouchableOpacity,
+  Image,
+  ScrollView,
+} from "react-native";
 import React, { useState, useEffect } from "react";
 import { GlobalStyles } from "../constants/styles";
 import { auth } from "../firebase-files/firebaseSetup";
-import {updateProfile} from "firebase/auth";
-import PressableButton from "../components/UI/PressableButton";
+import { updateProfile } from "firebase/auth";
+import PressableButton from "../util/UI/PressableButton";
 import { ButtonStyles } from "../constants/buttonStyles";
 import { deleteUserFromDB } from "../firebase-files/firebaseHelper";
 import * as ImagePicker from "expo-image-picker";
 import { useNavigation } from "@react-navigation/native";
 import { writeProfilePhotoToDB } from "../firebase-files/firebaseHelper";
-import CredentialInput from "../components/CredentialInput";
+import CredentialInput from "../components/Profile/CredentialInput";
 
 export default function MyProfile() {
   const displayName = auth.currentUser.displayName;
@@ -73,8 +80,8 @@ export default function MyProfile() {
 
   return (
     <View style={styles.container}>
-      <CredentialInput 
-        visible={modalVisible} 
+      <CredentialInput
+        visible={modalVisible}
         dismissModal={() => setModalVisible(false)}
       />
       <TouchableOpacity onPress={pressImageHandler}>

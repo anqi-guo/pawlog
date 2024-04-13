@@ -3,8 +3,7 @@ import { savePhoto } from "../firebase-files/photoService";
 import { useNavigation } from "@react-navigation/native";
 import useAddress from "../util/useAddress";
 import { ButtonStyles } from "../constants/buttonStyles";
-import PressableButton from "../components/UI/PressableButton";
-
+import PressableButton from "../util/UI/PressableButton";
 
 export default function PhotoForm({ route }) {
   const navigation = useNavigation();
@@ -28,16 +27,15 @@ export default function PhotoForm({ route }) {
       </View>
       <Text>{address || "Resolving address..."}</Text>
       <View style={styles.buttonBox}>
-      <PressableButton
-              customStyle={ButtonStyles.saveButton}
-              onPressFunction={handleSave}
-              children={"Save Photo"}
-            />
-{/*       <TouchableOpacity onPress={handleSave} style={styles.button}>
+        <PressableButton
+          customStyle={ButtonStyles.saveButton}
+          onPressFunction={handleSave}
+          children={"Save Photo"}
+        />
+        {/*       <TouchableOpacity onPress={handleSave} style={styles.button}>
         <Text style={styles.buttonText}>Save Photo</Text>
       </TouchableOpacity> */}
       </View>
-
     </View>
   );
 }

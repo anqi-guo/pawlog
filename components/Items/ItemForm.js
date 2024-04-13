@@ -1,8 +1,17 @@
-import { StyleSheet, Text, TextInput, View, Alert, TouchableWithoutFeedback, Keyboard, TouchableOpacity } from "react-native";
+import {
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+  Alert,
+  TouchableWithoutFeedback,
+  Keyboard,
+  TouchableOpacity,
+} from "react-native";
 import { GlobalStyles } from "../../constants/styles";
 import DropDownPicker from "react-native-dropdown-picker";
 import DateTimePicker from "@react-native-community/datetimepicker";
-import PressableButton from "../UI/PressableButton";
+import PressableButton from "../../util/UI/PressableButton";
 import { ButtonStyles } from "../../constants/buttonStyles";
 import { useState } from "react";
 import { useNavigation } from "@react-navigation/native";
@@ -67,7 +76,6 @@ export default function ItemForm({ item }) {
       setInputDate(selectedDate);
     }
     setShow(false); //hide calender after use
-    
   };
 
   //handle cancel
@@ -122,19 +130,23 @@ export default function ItemForm({ item }) {
 
   //"Delete" activity handler
   const handleDelete = () => {
-    Alert.alert("Confirm Delete", "Are you sure you want to delete this item?", [
-      {
-        text: "No",
-        onPress: () => console.log("No delete Pressed"),
-      },
-      {
-        text: "Yes",
-        onPress: () => {
-          deleteFromDB("spendRecord", item.id);
-          navigation.goBack();
+    Alert.alert(
+      "Confirm Delete",
+      "Are you sure you want to delete this item?",
+      [
+        {
+          text: "No",
+          onPress: () => console.log("No delete Pressed"),
         },
-      },
-    ]);
+        {
+          text: "Yes",
+          onPress: () => {
+            deleteFromDB("spendRecord", item.id);
+            navigation.goBack();
+          },
+        },
+      ]
+    );
   };
 
   //Add "Delete" button to navigation and handle delete action
@@ -145,7 +157,7 @@ export default function ItemForm({ item }) {
           onPressFunction={() => {
             handleDelete();
           }}
-          customStyle={{ marginRight: 10, marginBottom: 2}}
+          customStyle={{ marginRight: 10, marginBottom: 2 }}
         >
           <FontAwesome
             name="trash"
@@ -192,14 +204,12 @@ export default function ItemForm({ item }) {
 
           <Text style={styles.secondary_title}>Date</Text>
           <TouchableOpacity onPress={showDatePicker}>
-      <Text style={styles.dateText}>
-        {isFirst ? inputDate.toDateString() : ''}
-      </Text>
-    </TouchableOpacity>
-          
+            <Text style={styles.dateText}>
+              {isFirst ? inputDate.toDateString() : ""}
+            </Text>
+          </TouchableOpacity>
 
-
-{/*           <View style={styles.costAndDateBox}>
+          {/*           <View style={styles.costAndDateBox}>
             <TextInput style={styles.dateText} onPressIn={showDatePicker}>
               {!isFirst ? "" : inputDate.toDateString()}
             </TextInput>
@@ -277,8 +287,8 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderRadius: 5,
     padding: 10,
-    borderColor:GlobalStyles.colors.secondary,
-    backgroundColor:GlobalStyles.colors.white,
+    borderColor: GlobalStyles.colors.secondary,
+    backgroundColor: GlobalStyles.colors.white,
   },
   buttonContainer: {
     flex: 1,
