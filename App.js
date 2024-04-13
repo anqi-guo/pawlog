@@ -50,7 +50,9 @@ const Drawer = createDrawerNavigator();
 
 function CustomDrawerContent(props) {
   return (
-    <DrawerContentScrollView {...props}>
+    <DrawerContentScrollView {...props} 
+    contentContainerStyle={{flex:1, justifyContent:"space-between"}}>
+      <View>
       <DrawerItemList {...props} />
       <DrawerItem
         label="My Profile"
@@ -70,12 +72,13 @@ function CustomDrawerContent(props) {
           props.navigation.navigate("MyWalks");
         }}
       />
+      </View>
       <DrawerItem
         label="Log Out"
         onPress={() => {
           auth.signOut();
         }}
-        style={{ marginTop: height * 0.6}}
+        style={{ marginBottom: height * 0.05}}
       />
     </DrawerContentScrollView>
   );
