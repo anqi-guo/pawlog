@@ -3,11 +3,17 @@ import * as Notifications from "expo-notifications";
 import { getWalksForToday } from "../firebase-files/firebaseHelper";
 import { getWeather } from "./Weather";
 import { writeToDB } from "../firebase-files/firebaseHelper";
+import { useNavigation } from "@react-navigation/native";
+import { useEffect, useRef } from "react";
 
-export async function setupPushNotification() {
-  try {
-    await registerForPushNotificationAsync();
-    const notificationListener = Notifications.addNotificationReceivedListener(
+export default function PushNotification() {
+  const navigation = useNavigation();
+  const notificationListener = useRef();
+  const responseListener = useRef();
+
+  useEffect(() => {
+    //setNotification();
+    notificationListener.current = Notifications.addNotificationReceivedListener(
       async (notification) => {
         try {
           await writeToDB("notifications", {
@@ -20,30 +26,32 @@ export async function setupPushNotification() {
         }
       }
     );
-
-    const responseListener = Notifications.addNotificationResponseReceivedListener(
+    responseListener.current = Notifications.addNotificationResponseReceivedListener(
       (response) => {
         const screenName = response.notification.request.content.data.screen;
         console.log("screenName:", screenName);
         navigation.navigate(screenName);
       }
     );
+    return () => {
+      Notifications.removeNotificationSubscription(notificationListener.current);
+      Notifications.removeNotificationSubscription(responseListener.current);
+    }
+  }, []);
+  return null;
+}
 
+export async function setNotification() {
+  try {
+    await registerForPushNotificationAsync();
     // Check if the user has already walked the dog today
     const walkedDogToday = (await getWalksForToday()) > 0;
     //console.log("walkedDogToday:", walkedDogToday);
     if (!walkedDogToday) {
       await scheduleWalkCountPushNotification();
     }
-
     // Give sugggestions on when to walk the dog
     await scheduleWalkTimePushNotification();
-
-    return () => {
-      Notifications.removeNotificationSubscription(notificationListener);
-      Notifications.removeNotificationSubscription(responseListener);
-    }
-
   } catch (error) {
     console.error("Error setting up push notifications:", error);
   }
@@ -115,11 +123,7 @@ async function scheduleWalkTimePushNotification() {
         body: bestWalkTime,
         data: { screen: "Notification"}
       },
-      trigger: {
-        hour: 8,
-        minute: 0,
-        repeats: true
-      },
+      trigger: null,
     });
   } catch (error) {
     console.error("Error scheduling notification:", error);

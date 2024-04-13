@@ -5,7 +5,7 @@ import WalkReport from '../components/Walk/WalkReport';
 import SpendReport from '../components/Spend/SpendReport';
 import Weather from '../components/Weather';
 import {useFocusEffect, useIsFocused} from '@react-navigation/native';
-import { auth } from '../firebase-files/firebaseSetup';
+import PushNotification from '../components/PushNotification';
 
 export default function Home () {
   const {width, height} = Dimensions.get ('window');
@@ -39,6 +39,7 @@ export default function Home () {
             <WalkReport attribute="duration" />
           </View>
         </ScrollView>}
+      <PushNotification />
     </View>
   );
 }

@@ -17,7 +17,7 @@ import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase-files/firebaseSetup";
 import { writeToDB } from "../firebase-files/firebaseHelper";
 import { updateProfile } from "firebase/auth";
-import { setupPushNotification } from "../components/PushNotification";
+import { setNotification } from "../components/PushNotification";
 
 export default function SignUp() {
   const [fullName, setFullName] = useState("");
@@ -25,7 +25,6 @@ export default function SignUp() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const navigation = useNavigation();
-  
 
   // Function to handle user sign up
   async function signUpHandler() {
@@ -40,16 +39,16 @@ export default function SignUp() {
     }
     try {
       await createUserWithEmailAndPassword(auth, email, password);
+      // Navigate to the home screen
       navigation.replace("Back");
-
+      // Set up push notifications
+      await setNotification();
+      // Update user's profile with full name
       await updateProfile(auth.currentUser, {
         displayName: fullName,
       });
       // Write user's full name to the database
       writeToDB("users");
-      // Set up push notifications
-      await setupPushNotification();
-      // Navigate to the home screen
     } catch (error) {
       if (error.code === "auth/email-already-in-use") {
         alert("Email already in use");
@@ -134,6 +133,7 @@ export default function SignUp() {
           <Text style={styles.signUpText}>Sign Up</Text>
         </TouchableOpacity>
       </View>
+      
     </KeyboardAvoidingView>
   );
 }
