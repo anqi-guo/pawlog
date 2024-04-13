@@ -12,20 +12,19 @@ export const ButtonStyles = {
   },
   cancelButton:{
     backgroundColor: GlobalStyles.colors.red,
-    paddingHorizontal: 30,
     paddingVertical: 10,
     borderRadius: 5,
     justifyContent: 'center',
     alignItems: 'center',
-
+    width: 90,
   },
   saveButton:{
     backgroundColor: GlobalStyles.colors.secondary,
-    paddingHorizontal: 30,
     paddingVertical: 10,
     borderRadius: 5,
     justifyContent: 'center',
     alignItems: 'center',
+    width: 90,
   },
   buttonTitle:{
     color: GlobalStyles.colors.white,
