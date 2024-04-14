@@ -1,12 +1,12 @@
-import { StyleSheet, Text, View, Modal, Dimensions } from "react-native";
+import { StyleSheet, Platform, View, Modal, Dimensions } from "react-native";
 import React, { useState, useEffect } from "react";
 import { GlobalStyles } from "../../util/constants/styles";
 import PressableButton from "../../util/UI/PressableButton";
 import { ButtonStyles } from "../../util/constants/buttonStyles";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { writeToDB, updateToDB } from "../../firebase-files/firebaseHelper";
-import { 
-  setLocalNotification, 
+import {
+  setLocalNotification,
   cancelLocalNotification,
 } from "../NotificationManager";
 
@@ -21,9 +21,18 @@ export default function Alarm({ visible, dismissModal, alarm }) {
     }
   }, [alarm]);
 
-  function onChange(event, selectedTime) {
+  function onChangeIOS(event, selectedTime) {
     const currentTime = selectedTime || time;
     setTime(currentTime);
+  }
+
+  function onChangeAndroid(event, selectedTime) {
+    const currentTime = selectedTime || time;
+    if (event.type === "set") {
+      saveHandler(currentTime);
+    } else if (event.type === "dismissed") {
+      dismissModal();
+    }
   }
 
   function formatTime(time) {
@@ -34,15 +43,18 @@ export default function Alarm({ visible, dismissModal, alarm }) {
     return date;
   }
 
-  async function saveHandler() {
-    console.log("Save Alarm");
+  async function saveHandler(androidTime) {
+    const unformattedTime = Platform.OS === "android" ? androidTime : time;
+    console.log("unformattedTime:", unformattedTime);
     dismissModal();
-    const formattedTime = time.toLocaleTimeString([], {
+    const formattedTime = unformattedTime.toLocaleTimeString([], {
       hour: "2-digit",
       minute: "2-digit",
-    })
+      hour12: false,
+    });
+    console.log("formattedTime:", formattedTime);
     const notificationId = await setLocalNotification(formattedTime);
-    
+
     if (!alarm) {
       writeToDB("alarm", {
         time: formattedTime,
@@ -60,33 +72,47 @@ export default function Alarm({ visible, dismissModal, alarm }) {
     console.log("Cancel Alarm");
     dismissModal();
   }
-  return (
-    <Modal visible={visible} transparent={true} animationType="slide">
-      <View style={styles.container}>
-        <View style={styles.topButtonContainer}>
-          <PressableButton
-            customStyle={ButtonStyles.cancelButton}
-            onPressFunction={cancelHandler}
-            children={"Cancel"}
-          />
-          <PressableButton
-            customStyle={ButtonStyles.saveButton}
-            onPressFunction={saveHandler}
-            children={"Save"}
+
+
+  if (Platform.OS === "ios") {
+    return (
+      <Modal visible={visible} transparent={true} animationType="slide">
+        <View style={styles.container}>
+          <View style={styles.topButtonContainer}>
+            <PressableButton
+              customStyle={ButtonStyles.cancelButton}
+              onPressFunction={cancelHandler}
+              children={"Cancel"}
+            />
+            <PressableButton
+              customStyle={ButtonStyles.saveButton}
+              onPressFunction={saveHandler}
+              children={"Save"}
+            />
+          </View>
+          <DateTimePicker
+            testID="dateTimePicker"
+            value={time}
+            mode="time"
+            is24Hour={true}
+            display="spinner"
+            onChange={onChangeIOS}
+            themeVariant="light"
           />
         </View>
-        <DateTimePicker
-          testID="dateTimePicker"
-          value={time}
-          mode="time"
-          is24Hour={true}
-          display="spinner"
-          onChange={onChange}
-          themeVariant="light"
-        />
-      </View>
-    </Modal>
-  );
+      </Modal>
+  )} else if (Platform.OS === "android" && visible){
+    return (
+      <DateTimePicker
+        testID="dateTimePicker"
+        value={time}
+        mode="time"
+        is24Hour={true}
+        display="spinner"
+        onChange={onChangeAndroid}
+        themeVariant="light"
+      />
+    )};
 }
 
 const { width, height } = Dimensions.get("window");
