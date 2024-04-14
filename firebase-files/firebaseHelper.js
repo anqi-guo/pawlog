@@ -137,21 +137,50 @@ export async function updateToDB(collectionName, documentId, data) {
 // Delete
 export async function deleteFromDB(collectionName, documentId) {
   try {
-    const docRef = doc(
-      database,
-      "users",
-      auth.currentUser.uid,
-      collectionName,
-      documentId
-    );
-    await deleteDoc(docRef);
+    if (!documentId && !collectionName) {
+      // delete all subcollections of the user
+      const userDocRef = doc(database, "users", auth.currentUser.uid);
+      await deleteAllSubcollections(userDocRef);
+      // delete user document
+      await deleteDoc(userDocRef);
+      // delete photos of the user
+    await deletePhotosOfUser();
+    } else {
+      const docRef = doc(
+        database,
+        "users",
+        auth.currentUser.uid,
+        collectionName,
+        documentId
+      );
+      await deleteDoc(docRef);
+    }
   } catch (err) {
     console.log("deleteFromDB error:", err);
   }
 }
 
+export async function deleteAllSubcollections(parentDocRef) {
+  const collections = ["photos", "alarm", "notifications", "walkRecord", "spendRecord"];
+  for (let collectionName of collections) {
+    const subcollectionRef = collection(parentDocRef, collectionName);
+    const subcollectionDocs = await getDocs(subcollectionRef);
+    subcollectionDocs.forEach(async (doc) => {
+      await deleteDoc(doc.ref);
+    });
+  }
+}
+
+
 export async function deleteUserFromDB() {
   try {
+    // delete subcollections
+    await deleteFromDB("photos", null);
+    await deleteFromDB("alarm", null);
+    await deleteFromDB("notifications", null);
+    await deleteFromDB("walkRecord", null);
+    await deleteFromDB("spendRecord", null)
+    // delete user document
     const docRef = doc(database, "users", auth.currentUser.uid);
     await deleteDoc(docRef);
     console.log("User deleted from DB");

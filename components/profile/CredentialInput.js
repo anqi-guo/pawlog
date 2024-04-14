@@ -16,7 +16,7 @@ import {
   deleteUser,
   signOut,
 } from "firebase/auth";
-import { deleteUserFromDB } from "../../firebase-files/firebaseHelper";
+import { deleteFromDB } from "../../firebase-files/firebaseHelper";
 
 export default function CredentialInput({ visible, dismissModal }) {
   const email = auth.currentUser.email;
@@ -42,7 +42,7 @@ export default function CredentialInput({ visible, dismissModal }) {
   async function submitHandler() {
     if (await validatePassword()) {
       try {
-        await deleteUserFromDB();
+        await deleteFromDB();
         await deleteUser(auth.currentUser);
         console.log("User deleted from Auth");
         await signOut(auth);
