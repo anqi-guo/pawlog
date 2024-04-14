@@ -8,7 +8,7 @@ import {
   ContributionGraph,
   StackedBarChart,
 } from "react-native-chart-kit";
-import { GlobalStyles } from "../constants/styles";
+import { GlobalStyles } from "./constants/styles";
 
 const screenWidth = Dimensions.get("window").width;
 const chartConfig = {
@@ -45,30 +45,33 @@ export function BarChartComponent({ data, title, color }) {
 
 export function PieChartComponent(data) {
   if (data.data) {
-    const convertedData = Object.entries(data.data).map(([name, cost], index) => ({
-      name: name,
-      amount: cost,
-      color: colors[index % colors.length]
-    }));
+    const convertedData = Object.entries(data.data).map(
+      ([name, cost], index) => ({
+        name: name,
+        amount: cost,
+        color: colors[index % colors.length],
+      })
+    );
 
-  return (
-    <View>
-      <PieChart
-        yAxisLabel="$"
-        yAxisSuffix="k"
-        data={convertedData}
-        width={screenWidth}
-        height={200}
-        chartConfig={chartConfig}
-        accessor={"amount"}
-        backgroundColor={"transparent"}
-        center={[10, 0]}
-        absolute
-      />
-    </View>
-  );} else {
+    return (
+      <View>
+        <PieChart
+          yAxisLabel="$"
+          yAxisSuffix="k"
+          data={convertedData}
+          width={screenWidth}
+          height={200}
+          chartConfig={chartConfig}
+          accessor={"amount"}
+          backgroundColor={"transparent"}
+          center={[10, 0]}
+          absolute
+        />
+      </View>
+    );
+  } else {
     return <Text>No data</Text>;
-  } 
+  }
 }
 
 const styles = StyleSheet.create({

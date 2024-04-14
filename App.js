@@ -12,24 +12,38 @@ import { FontAwesome } from "@expo/vector-icons";
 import { StyleSheet, View } from "react-native";
 import React, { useState, useEffect, useCallback } from "react";
 
-import Start from "./screens/Start";
-import AddItem from "./screens/AddItem";
-import Home from "./screens/Home";
-import MyWalks from "./screens/MyWalks";
-import Walk from "./screens/Walk";
-import Spend from "./screens/Spend";
-import Notification from "./screens/Notification";
-import MyProfile from "./screens/MyProfile";
-import MyPhotos from "./screens/MyPhotos";
-import EditItem from "./screens/EditItem";
-import WalkRecord from "./screens/WalkRecord";
-import LogIn from "./screens/LogIn";
-import SignUp from "./screens/SignUp";
-import PhotoForm from "./screens/PhotoForm";
+import Start from "./screens/auth-stack/Start";
+import AddItem from "./screens/main-stack/AddItem";
+import Home from "./screens/main-stack/Home";
+import MyWalks from "./screens/main-stack/MyWalks";
+import Walk from "./screens/main-stack/Walk";
+import Spend from "./screens/main-stack/Spend";
+import Notification from "./screens/main-stack/Notification";
+import MyProfile from "./screens/main-stack/MyProfile";
+import MyPhotos from "./screens/main-stack/MyPhotos";
+import EditItem from "./screens/main-stack/EditItem";
+import WalkRecord from "./screens/main-stack/WalkRecord";
+import LogIn from "./screens/auth-stack/LogIn";
+import SignUp from "./screens/auth-stack/SignUp";
+import PhotoForm from "./screens/main-stack/PhotoForm";
 import * as SplashScreen from "expo-splash-screen";
 import { useFonts } from "expo-font";
-import { onAuthStateChanged, signOut } from "firebase/auth";
+import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "./firebase-files/firebaseSetup";
+import * as Notifications from "expo-notifications";
+import { GlobalStyles } from "./util/constants/styles";
+import { Dimensions } from "react-native";
+import Setting from "./screens/main-stack/Setting";
+
+const { width, height } = Dimensions.get("window");
+
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldShowAlert: true,
+    shouldPlaySound: true,
+    shouldSetBadge: false,
+  }),
+});
 
 const Stack = createNativeStackNavigator();
 const BottomTabs = createBottomTabNavigator();
@@ -37,26 +51,43 @@ const Drawer = createDrawerNavigator();
 
 function CustomDrawerContent(props) {
   return (
-    <DrawerContentScrollView {...props}>
-      <DrawerItemList {...props} />
+    <DrawerContentScrollView
+      {...props}
+      contentContainerStyle={{ flex: 1, justifyContent: "space-between" }}
+    >
+      <View>
+        <DrawerItemList {...props} />
+        <DrawerItem
+          label="My Profile"
+          onPress={() => {
+            props.navigation.navigate("MyProfile");
+          }}
+        />
+        <DrawerItem
+          label="My Photos"
+          onPress={() => {
+            props.navigation.navigate("MyPhotos");
+          }}
+        />
+        <DrawerItem
+          label="My Walks"
+          onPress={() => {
+            props.navigation.navigate("MyWalks");
+          }}
+        />
+      </View>
+      <View style={{ marginBottom: height * 0.05 }}>
       <DrawerItem
-        label="My Profile"
-        onPress={() => {
-          props.navigation.navigate("MyProfile");
-        }}
-      />
-      <DrawerItem
-        label="My Photos"
-        onPress={() => {
-          props.navigation.navigate("MyPhotos");
-        }}
-      />
-      <DrawerItem
-        label="My Walks"
-        onPress={() => {
-          props.navigation.navigate("MyWalks");
-        }}
-      />
+          label="Setting"
+          onPress={() => {props.navigation.navigate("Setting")}}
+        />
+        <DrawerItem
+          label="Log Out"
+          onPress={() => {
+            auth.signOut();
+          }}
+        />
+      </View>
     </DrawerContentScrollView>
   );
 }
@@ -124,9 +155,10 @@ function DrawerNavigation() {
 
 SplashScreen.preventAutoHideAsync();
 
-
 export default function App() {
-  const [fontsLoaded, fontError] = useFonts({roboto: require("./assets/fonts/Roboto-Light.ttf"),});
+  const [fontsLoaded, fontError] = useFonts({
+    roboto: require("./assets/fonts/Roboto-Light.ttf"),
+  });
   const [userLoggedIn, setUserLoggedIn] = useState(false);
 
   useEffect(() => {
@@ -176,9 +208,21 @@ export default function App() {
         component={DrawerNavigation}
         options={{ headerShown: false }}
       />
-      <Stack.Screen name="MyWalks" component={MyWalks} options={{ title: 'My Walks' }} />
-      <Stack.Screen name="MyProfile" component={MyProfile} options={{ title: 'My Profile' }} />
-      <Stack.Screen name="MyPhotos" component={MyPhotos} options={{ title: 'My Photos' }} />
+      <Stack.Screen
+        name="MyWalks"
+        component={MyWalks}
+        options={{ title: "My Walks" }}
+      />
+      <Stack.Screen
+        name="MyProfile"
+        component={MyProfile}
+        options={{ title: "My Profile" }}
+      />
+      <Stack.Screen
+        name="MyPhotos"
+        component={MyPhotos}
+        options={{ title: "My Photos" }}
+      />
       <Stack.Screen name="PhotoForm" component={PhotoForm} />
       <Stack.Screen
         name="AddItem"
@@ -191,9 +235,16 @@ export default function App() {
       <Stack.Screen
         name="EditItem"
         component={EditItem}
-        options={{title: "Edit Item",}}
+        options={{ title: "Edit Item" }}
       />
-      <Stack.Screen name="Walk Record" component={WalkRecord} />
+      <Stack.Screen 
+        name="Walk Record" 
+        component={WalkRecord} 
+      />
+      <Stack.Screen 
+        name="Setting" 
+        component={Setting} 
+      />
     </>
   );
 

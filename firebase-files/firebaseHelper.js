@@ -11,8 +11,15 @@ import {
   where,
   orderBy,
 } from "firebase/firestore";
+import {
+  getStorage,
+  ref,
+  deleteObject,
+  listAll,
+  uploadBytesResumable,
+  getDownloadURL,
+} from "firebase/storage";
 import { database, auth } from "./firebaseSetup";
-import { err } from "react-native-svg";
 
 // CRUD
 // Create
@@ -28,12 +35,28 @@ export async function writeToDB(collectionName, data) {
         doc(database, "users", auth.currentUser.uid),
         {
           email: auth.currentUser.email,
-          fullName: data.fullName,
+          fullName: auth.currentUser.displayName,
         }
       );
+      console.log("User added to DB: ", auth.currentUser.uid);
     }
   } catch (err) {
-    console.log(err);
+    console.log("error from writeToDB: ", err);
+  }
+}
+
+export async function writeProfilePhotoToDB(imageURI) {
+  try {
+    const profileImgPath = `profileImages/${auth.currentUser.uid}`;
+    const storageRef = ref(getStorage(), profileImgPath);
+    const response = await fetch(imageURI);
+    const blob = await response.blob();
+    await uploadBytesResumable(storageRef, blob);
+    const photoURL = await getDownloadURL(storageRef);
+    console.log("upload profile photo successful:", photoURL);
+    return photoURL;
+  } catch (err) {
+    console.log("writeProfilePhotoToDB error:", err);
   }
 }
 
@@ -82,6 +105,17 @@ export async function getRecordsFromLastWeek(collectionName, dateAttribute) {
   ]);
 }
 
+
+export async function getWalksForToday() {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  //console.log("today:", today);
+  const ref = collection(database, "users", auth.currentUser.uid, "walks");
+  const q = query(ref, where("date", ">=", today));
+  const walksSnapshot = await getDocs(q);
+  return walksSnapshot.size;
+}
+
 // Update
 export async function updateToDB(collectionName, documentId, data) {
   const docRef = doc(
@@ -95,32 +129,84 @@ export async function updateToDB(collectionName, documentId, data) {
   try {
     await updateDoc(docRef, data);
   } catch (err) {
-    console.log(err);
+    console.log("updateToDB error:", err);
   }
 }
+
 
 // Delete
 export async function deleteFromDB(collectionName, documentId) {
   try {
-    const docRef = doc(
-      database,
-      "users",
-      auth.currentUser.uid,
-      collectionName,
-      documentId
-    );
-    await deleteDoc(docRef);
+    if (!documentId && !collectionName) {
+      // delete all subcollections of the user
+      const userDocRef = doc(database, "users", auth.currentUser.uid);
+      await deleteAllSubcollections(userDocRef);
+      // delete user document
+      await deleteDoc(userDocRef);
+      // delete photos of the user
+    await deletePhotosOfUser();
+    } else {
+      const docRef = doc(
+        database,
+        "users",
+        auth.currentUser.uid,
+        collectionName,
+        documentId
+      );
+      await deleteDoc(docRef);
+    }
   } catch (err) {
-    console.log(err);
+    console.log("deleteFromDB error:", err);
   }
 }
 
+export async function deleteAllSubcollections(parentDocRef) {
+  const collections = ["photos", "alarm", "notifications", "walkRecord", "spendRecord"];
+  for (let collectionName of collections) {
+    const subcollectionRef = collection(parentDocRef, collectionName);
+    const subcollectionDocs = await getDocs(subcollectionRef);
+    subcollectionDocs.forEach(async (doc) => {
+      await deleteDoc(doc.ref);
+    });
+  }
+}
+
+
 export async function deleteUserFromDB() {
   try {
+    // delete subcollections
+    await deleteFromDB("photos", null);
+    await deleteFromDB("alarm", null);
+    await deleteFromDB("notifications", null);
+    await deleteFromDB("walkRecord", null);
+    await deleteFromDB("spendRecord", null)
+    // delete user document
     const docRef = doc(database, "users", auth.currentUser.uid);
     await deleteDoc(docRef);
     console.log("User deleted from DB");
+    // delete photos of the user
+    await deletePhotosOfUser();
   } catch (err) {
-    console.log(err);
+    console.log("deleteUserFromDB error:", err);
+  }
+}
+
+export async function deletePhotosOfUser() {
+  try {
+    const folderPath = `photos/${auth.currentUser.uid}`;
+    const listRef = ref(getStorage(), folderPath);
+
+    const res = await listAll(listRef);
+    res.items.forEach((itemRef) => {
+      deleteObject(itemRef);
+    });
+
+    const profileImgPath = `profileImages/${auth.currentUser.uid}`;
+    const profileImgRef = ref(getStorage(), profileImgPath);
+    deleteObject(profileImgRef);
+
+    console.log("Photos deleted successfully");
+  } catch (err) {
+    console.log("deletePhotosOfUser error:", err);
   }
 }

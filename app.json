@@ -11,18 +11,27 @@
       "resizeMode": "contain",
       "backgroundColor": "#ffffff"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true,
       "config": {
         "googleMapsApiKey": "AIzaSyBquY8kH1FR9G-_g0jhnp8m6YdYYi2v3Tw"
-      }
+      },
+      "bundleIdentifier": "com.cs5520.pawlog"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
-      }
+      },
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ],
+      "package": "com.cs5520.pawlog"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -31,7 +40,8 @@
       [
         "expo-image-picker",
         {
-          "cameraPermission": "The app accesses your camera to take photos of your dogs."
+          "cameraPermission": "The app accesses your camera to take photos of your dogs.",
+          "photosPermission": "The app accesses your photos to select photos of your dogs."
         }
       ],
       [
@@ -43,9 +53,18 @@
       [
         "expo-font",
         {
-          "fonts": ["./assets/fonts/assets/fonts/MallkisDemoRegular-7BDLE.ttf"]
+          "fonts": [
+            "./assets/fonts/Mallkis.ttf", 
+            "./assets/fonts/Roboto-Bold.ttf"
+          ]
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "c9a68873-6ace-4242-80cf-0f9a67cc7ed9"
+      }
+    },
+    "owner": "anqiguo"
   }
 }
