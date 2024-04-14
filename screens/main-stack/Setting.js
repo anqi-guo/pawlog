@@ -12,7 +12,7 @@ export default function Setting() {
   const navigation = useNavigation();
   const [modalVisible, setModalVisible] = useState(false);
   const [alarms, setAlarms] = useState([]);
-  const [alarm, setAlarm] = useState(null);
+  const [thisAlarm, setThisAlarm] = useState(null);
 
   navigation.setOptions({ 
     title: "Alarm to Walk Dog",
@@ -31,9 +31,11 @@ export default function Setting() {
           const { time } = doc.data();
           return {
             id: doc.id,
-            time,
+            time
           }
-        });
+        }).sort((a, b) => 
+          parseInt(a.time.replace(":","")) - parseInt(b.time.replace(":",""))
+        );
         setAlarms(alarms);
       }
     );
@@ -47,7 +49,7 @@ export default function Setting() {
   function editHandler(item) {
     console.log("Edit Alarm");
     setModalVisible(true);
-    setAlarm(item);
+    setThisAlarm(item);
   }
 
   function deleteHandler(id) {
@@ -57,7 +59,7 @@ export default function Setting() {
 
   function dismissModal() {
     setModalVisible(false);
-    setAlarm(null);
+    setThisAlarm(null);
   }
 
 
@@ -66,7 +68,7 @@ export default function Setting() {
       <Alarm 
         visible={modalVisible} 
         dismissModal={dismissModal}
-        alarm={alarm}
+        alarm={thisAlarm}
       />
       <FlatList
         data={alarms}
