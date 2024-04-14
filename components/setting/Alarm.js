@@ -1,10 +1,14 @@
-import { StyleSheet, Text, View, Modal, Dimensions } from 'react-native'
-import React, { useState, useEffect } from 'react'
-import { GlobalStyles } from '../../util/constants/styles';
-import PressableButton from '../../util/UI/PressableButton';
-import { ButtonStyles } from '../../util/constants/buttonStyles';
-import DateTimePicker from '@react-native-community/datetimepicker';
-import { writeToDB, updateToDB } from '../../firebase-files/firebaseHelper';
+import { StyleSheet, Text, View, Modal, Dimensions } from "react-native";
+import React, { useState, useEffect } from "react";
+import { GlobalStyles } from "../../util/constants/styles";
+import PressableButton from "../../util/UI/PressableButton";
+import { ButtonStyles } from "../../util/constants/buttonStyles";
+import DateTimePicker from "@react-native-community/datetimepicker";
+import { writeToDB, updateToDB } from "../../firebase-files/firebaseHelper";
+import { 
+  setLocalNotification, 
+  cancelLocalNotification,
+} from "../NotificationManager";
 
 export default function Alarm({ visible, dismissModal, alarm }) {
   const [time, setTime] = useState(new Date());
@@ -30,19 +34,26 @@ export default function Alarm({ visible, dismissModal, alarm }) {
     return date;
   }
 
-  function saveHandler() {
+  async function saveHandler() {
     console.log("Save Alarm");
     dismissModal();
+    const formattedTime = time.toLocaleTimeString([], {
+      hour: "2-digit",
+      minute: "2-digit",
+    })
+    const notificationId = await setLocalNotification(formattedTime);
+    
     if (!alarm) {
       writeToDB("alarm", {
-        time: time.toLocaleTimeString(
-          [], { hour: '2-digit', minute: '2-digit' }
-        )});
+        time: formattedTime,
+        notificationId,
+      });
     } else {
+      await cancelLocalNotification(alarm.notificationId);
       updateToDB("alarm", alarm.id, {
-        time: time.toLocaleTimeString(
-          [], { hour: '2-digit', minute: '2-digit' }
-        )});
+        time: formattedTime,
+        notificationId,
+      });
     }
   }
   function cancelHandler() {
@@ -50,11 +61,7 @@ export default function Alarm({ visible, dismissModal, alarm }) {
     dismissModal();
   }
   return (
-    <Modal 
-      visible={visible} 
-      transparent={true}
-      animationType="slide"
-    >
+    <Modal visible={visible} transparent={true} animationType="slide">
       <View style={styles.container}>
         <View style={styles.topButtonContainer}>
           <PressableButton
@@ -79,7 +86,7 @@ export default function Alarm({ visible, dismissModal, alarm }) {
         />
       </View>
     </Modal>
-  )
+  );
 }
 
 const { width, height } = Dimensions.get("window");
@@ -88,7 +95,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     //justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: "center",
     backgroundColor: GlobalStyles.colors.white,
     marginTop: height * 0.5,
   },
@@ -96,16 +103,16 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     width: width * 0.9,
-    marginVertical: 20
+    marginVertical: 20,
   },
   closeButton: {
     backgroundColor: GlobalStyles.colors.secondary,
     padding: 10,
-    borderRadius: 5
+    borderRadius: 5,
   },
   saveButton: {
     backgroundColor: GlobalStyles.colors.secondary,
     padding: 10,
-    borderRadius: 5
-  }
-})
+    borderRadius: 5,
+  },
+});

@@ -1,27 +1,19 @@
 import { StyleSheet, Text, View, TouchableOpacity, FlatList, Dimensions, Alert } from 'react-native'
 import React, { useEffect, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
-import { Entypo } from '@expo/vector-icons';
+import { AntDesign, Entypo } from '@expo/vector-icons';
 import Alarm from '../../components/setting/Alarm';
 import { onSnapshot, collection, doc } from "firebase/firestore";
 import { database, auth } from "../../firebase-files/firebaseSetup";
-import { AntDesign } from "@expo/vector-icons";
 import { deleteFromDB } from "../../firebase-files/firebaseHelper";
+import { cancelLocalNotification } from "../../components/NotificationManager";
+import { getAllScheduledNotificationsAsync,cancelAllScheduledNotificationsAsync } from 'expo-notifications';
 
 export default function Setting() {
   const navigation = useNavigation();
   const [modalVisible, setModalVisible] = useState(false);
   const [alarms, setAlarms] = useState([]);
   const [thisAlarm, setThisAlarm] = useState(null);
-
-  navigation.setOptions({ 
-    title: "Alarm to Walk Dog",
-    headerRight: () => (
-      <TouchableOpacity onPress={plusHandler}>
-        <Entypo name="plus" size={24} color="black" style={{ marginRight: 2 }} />
-      </TouchableOpacity>
-    ), 
-  });
 
   useEffect(() => {
     const unsubscribe = onSnapshot(
@@ -42,6 +34,17 @@ export default function Setting() {
     return () => unsubscribe();
   }, []);
 
+  useEffect(() => {
+    navigation.setOptions({ 
+      title: "Alarm to Walk Dog" ,
+      headerRight: () => (
+        <TouchableOpacity onPress={plusHandler}>
+          <Entypo name="plus" size={24} color="black" style={{ marginRight: 2 }} />
+        </TouchableOpacity>
+      ), 
+    });
+  }, []);
+  
   function plusHandler() {
     setModalVisible(true);
   }
@@ -52,9 +55,10 @@ export default function Setting() {
     setThisAlarm(item);
   }
 
-  function deleteHandler(id) {
+  async function deleteHandler(item) {
     console.log("Delete Alarm");
-    deleteFromDB("alarm", id);
+    deleteFromDB("alarm", item.id);
+    await cancelLocalNotification(item.notificationId)
   }
 
   function dismissModal() {
@@ -62,8 +66,7 @@ export default function Setting() {
     setThisAlarm(null);
   }
 
-
-  return (
+ return (
     <View style={styles.container}>
       <Alarm 
         visible={modalVisible} 
@@ -85,7 +88,7 @@ export default function Setting() {
                     "Are you sure you want to delete this alarm?",
                     [
                       {text: "No", style: "cancel"},
-                      {text: "Yes", onPress: () => deleteHandler(item.id)},
+                      {text: "Yes", onPress: () => deleteHandler(item)},
                     ],
                     { cancelable: true }
                   );

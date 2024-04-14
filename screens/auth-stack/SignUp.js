@@ -17,7 +17,7 @@ import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../../firebase-files/firebaseSetup";
 import { writeToDB } from "../../firebase-files/firebaseHelper";
 import { updateProfile } from "firebase/auth";
-import { setNotification } from "../../components/notification/PushNotification";
+import { setPushNotifications } from "../../components/NotificationManager";
 
 export default function SignUp() {
   const [fullName, setFullName] = useState("");
@@ -42,7 +42,7 @@ export default function SignUp() {
       // Navigate to the home screen
       navigation.replace("Back");
       // Set up push notifications
-      await setNotification();
+      await setPushNotifications();
       // Update user's profile with full name
       await updateProfile(auth.currentUser, {
         displayName: fullName,

@@ -1,8 +1,8 @@
 import { Platform, Alert } from "react-native";
 import * as Notifications from "expo-notifications";
-import { getWalksForToday } from "../../firebase-files/firebaseHelper";
-import { getWeather } from "../Weather";
-import { writeToDB } from "../../firebase-files/firebaseHelper";
+import { getWalksForToday } from "../firebase-files/firebaseHelper";
+import { getWeather } from "./Weather";
+import { writeToDB } from "../firebase-files/firebaseHelper";
 import { useNavigation } from "@react-navigation/native";
 import { useEffect, useRef } from "react";
 
@@ -12,7 +12,6 @@ export default function PushNotification() {
   const responseListener = useRef();
 
   useEffect(() => {
-    //setNotification();
     notificationListener.current =
       Notifications.addNotificationReceivedListener(async (notification) => {
         try {
@@ -41,7 +40,7 @@ export default function PushNotification() {
   return null;
 }
 
-export async function setNotification() {
+export async function setPushNotifications() {
   try {
     await registerForPushNotificationAsync();
     // Check if the user has already walked the dog today
@@ -57,6 +56,23 @@ export async function setNotification() {
   }
 }
 
+async function verifyPermissions() {
+  try {
+    const { status } = await Notifications.getPermissionsAsync();
+    if (status !== "granted") {
+      const { status } = await Notifications.requestPermissionsAsync();
+      if (status !== "granted") {
+        Alert.alert("Permission not granted for notifications");
+        return false;
+      }
+    }
+    return true;
+  } catch (error) {
+    console.error("Error verifying permissions:", error);
+    return false;
+  }
+}
+
 async function registerForPushNotificationAsync() {
   let token;
 
@@ -69,16 +85,8 @@ async function registerForPushNotificationAsync() {
     });
   }
 
-  const { status: existingStatus } = await Notifications.getPermissionsAsync();
-  let finalStatus = existingStatus;
-
-  if (existingStatus !== "granted") {
-    const { status } = await Notifications.requestPermissionsAsync();
-    finalStatus = status;
-  }
-
-  if (finalStatus !== "granted") {
-    Alert.alert("Permission not granted for notifications");
+  const hasPermission = await verifyPermissions();
+  if (!hasPermission) {
     return;
   }
 
@@ -146,5 +154,39 @@ async function scheduleWalkCountPushNotification() {
     });
   } catch (error) {
     console.error("Error scheduling notification:", error);
+  }
+}
+
+export async function setLocalNotification(time) {
+  try {
+    const hasPermission = await verifyPermissions();
+    if (!hasPermission) {
+      return;
+    }
+    const id = await Notifications.scheduleNotificationAsync({
+      content: {
+        title: "Alarm to Walk Dog",
+        body: "It's time to walk your dog 🐕",
+        data: { screen: "Walk" },
+      },
+      trigger: {
+        hour: parseInt(time.split(":")[0]),
+        minute: parseInt(time.split(":")[1]),
+        repeats: true,
+      },
+    });
+    console.log("Notification set:", id);
+    return id;
+  } catch (error) {
+    console.error("Error setting local notification:", error);
+  }
+}
+
+export async function cancelLocalNotification(id) {
+  try {
+    await Notifications.cancelScheduledNotificationAsync(id);
+    console.log("Notification cancelled:", id);
+  } catch (error) {
+    console.error("Error cancelling notification:", error);
   }
 }
