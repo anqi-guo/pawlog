@@ -86,24 +86,24 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   notificationContainer: {
-    padding: 20,
     borderBottomWidth: 1,
+    borderBottomColor: "lightgrey",
+    margin: 10,
+    padding: 10,
   },
   horizontalNotification: {
     flexDirection: "row",
-    justifyContent: "space-evenly",
+    justifyContent: "space-between",
   },
   titleText: {
     fontSize: 14,
     fontWeight: "bold",
-    width: "80%",
   },
   dateText: {
     fontSize: 14,
     color: GlobalStyles.colors.dark_grey,
   },
   bodyContainer: {
-    marginLeft: 5,
     marginTop: 10,
   },
   bodyText: {
