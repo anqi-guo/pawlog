@@ -52,7 +52,6 @@ export default function Alarm({ visible, dismissModal, alarm }) {
       minute: "2-digit",
       hour12: false,
     });
-    console.log("formattedTime:", formattedTime);
     const notificationId = await setLocalNotification(formattedTime);
 
     if (!alarm) {
