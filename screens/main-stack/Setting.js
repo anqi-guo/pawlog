@@ -20,10 +20,10 @@ export default function Setting() {
       collection(doc(database, 'users', auth.currentUser.uid), 'alarm'),
       (snapshot) => {
         const alarms = snapshot.docs.map((doc) => {
-          const { time } = doc.data();
+          const data = doc.data();
           return {
             id: doc.id,
-            time
+            ...data,
           }
         }).sort((a, b) => 
           parseInt(a.time.replace(":","")) - parseInt(b.time.replace(":",""))

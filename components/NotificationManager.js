@@ -176,6 +176,7 @@ export async function setLocalNotification(time) {
       },
     });
     console.log("Notification set:", id);
+
     return id;
   } catch (error) {
     console.error("Error setting local notification:", error);
