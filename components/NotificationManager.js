@@ -130,8 +130,13 @@ async function scheduleWalkTimePushNotification() {
         body: bestWalkTime,
         data: { screen: "Notification" },
       },
-      trigger: null,
+      trigger: {
+        hour: 8,
+        minute: 0,
+        repeats: true
+      },
     });
+    console.log("Notification scheduled: walk time")
   } catch (error) {
     console.error("Error scheduling notification:", error);
   }
@@ -152,6 +157,7 @@ async function scheduleWalkCountPushNotification() {
         repeats: true,
       },
     });
+    console.log("Notification scheduled: walk count")
   } catch (error) {
     console.error("Error scheduling notification:", error);
   }

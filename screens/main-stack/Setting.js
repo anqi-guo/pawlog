@@ -46,11 +46,9 @@ export default function Setting() {
   }, []);
 
   useEffect(() => {
-    // cancelAllScheduledNotificationsAsync().then(() => {
-    //   console.log("All Scheduled Notifications Canceled");
-    // });
     getAllScheduledNotificationsAsync().then((notifications) => {
-      console.log("All Scheduled Notifications:", notifications.length);
+      console.log("All Scheduled Notifications:", notifications.map((n) => 
+        n.content.title));
     });
   
   },[])

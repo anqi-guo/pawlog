@@ -17,6 +17,7 @@ import {
   signOut,
 } from "firebase/auth";
 import { deleteFromDB } from "../../firebase-files/firebaseHelper";
+import { cancelAllScheduledNotificationsAsync } from "expo-notifications";
 
 export default function CredentialInput({ visible, dismissModal }) {
   const email = auth.currentUser.email;
@@ -43,6 +44,7 @@ export default function CredentialInput({ visible, dismissModal }) {
     if (await validatePassword()) {
       try {
         await deleteFromDB();
+        await cancelAllScheduledNotificationsAsync();
         await deleteUser(auth.currentUser);
         console.log("User deleted from Auth");
         await signOut(auth);
