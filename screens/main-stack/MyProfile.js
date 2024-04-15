@@ -4,7 +4,9 @@ import {
   View,
   TouchableOpacity,
   Image,
-  ScrollView,
+  TouchableHighlight,
+  TouchableWithoutFeedback,
+  Dimensions
 } from "react-native";
 import React, { useState, useEffect } from "react";
 import { GlobalStyles } from "../../util/constants/styles";
@@ -17,7 +19,7 @@ import * as ImagePicker from "expo-image-picker";
 import { useNavigation } from "@react-navigation/native";
 import { writeProfilePhotoToDB } from "../../firebase-files/firebaseHelper";
 import CredentialInput from "../../components/profile/CredentialInput";
-import { deleteUser,signOut } from "firebase/auth";
+import { deleteUser } from "firebase/auth";
 import { cancelAllScheduledNotificationsAsync } from "expo-notifications";
 
 export default function MyProfile() {
@@ -34,11 +36,7 @@ export default function MyProfile() {
   }, []);
 
   function pressImageHandler() {
-    if (image) {
-      removeImage();
-    } else {
-      uploadImage();
-    }
+    uploadImage();
   }
 
   const uploadImage = async () => {
@@ -55,14 +53,6 @@ export default function MyProfile() {
     } catch (error) {
       console.log(error.message);
       alert("Failed to upload image");
-    }
-  };
-
-  const removeImage = () => {
-    try {
-      setImage(null);
-    } catch (error) {
-      console.log(error.message);
     }
   };
 
@@ -89,13 +79,15 @@ export default function MyProfile() {
   }
 
   async function updateHandler() {
-    try {
-      const photoURL = await writeProfilePhotoToDB(image);
-      await updateProfile(auth.currentUser, { photoURL: photoURL });
-      navigation.goBack();
-    } catch (error) {
-      console.log(error.message);
-    }
+    navigation.goBack();
+    if (image !== auth.currentUser.photoURL) {
+      try {
+        const photoURL = await writeProfilePhotoToDB(image);
+        await updateProfile(auth.currentUser, { photoURL: photoURL });
+      } catch (error) {
+        console.log(error.message);
+      }
+    } 
   }
 
   return (
@@ -105,13 +97,15 @@ export default function MyProfile() {
         dismissModal={() => setModalVisible(false)}
         reauthenticateUser={() => setIsAuthenticated(true)}
       />
-      <TouchableOpacity onPress={pressImageHandler}>
+      <TouchableOpacity 
+        onPress={pressImageHandler}
+        style={styles.imageContainer}
+      >
         <Image
           source={image ? { uri: image } : require("../../assets/logo.png")}
-          style={styles.imageStyle}
+          style={styles.image}
         />
       </TouchableOpacity>
-
       <View style={styles.infoContainer}>
         <Text style={styles.secondary_title}>User Name</Text>
         <Text style={styles.content}>{displayName}</Text>
@@ -134,18 +128,24 @@ export default function MyProfile() {
   );
 }
 
+const { width, height } = Dimensions.get("window");
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  imageStyle: {
+  imageContainer: {
+    flex: .4,
     alignSelf: "center",
-    marginTop: 50,
-    width: 250,
-    height: 250,
-    borderRadius: 100, // Make the image circular
+    marginTop: height *.05,
+  },
+  image: {
+    borderRadius: width * .3, // Make the image circular
+    width: width * .6,
+    height: width * .6,
   },
   infoContainer: {
+    flex: .3,
     marginVertical: 10,
     marginHorizontal: 30,
   },
@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
     color: GlobalStyles.colors.dark_grey,
   },
   buttonContainer: {
-    flex: 1,
+    flex: .3,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-evenly",

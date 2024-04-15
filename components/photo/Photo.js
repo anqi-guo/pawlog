@@ -10,11 +10,10 @@ import {
   Modal
 } from "react-native";
 import { deletePhoto } from "../../firebase-files/photoService";
-import useAddress from "../../util/useAddress";
-import { add } from "@shopify/react-native-skia";
+// import useAddress from "../../util/useAddress";
 
 const Photo = ({ photo, onDeleted }) => {
-  const address = useAddress(photo.location.latitude, photo.location.longitude);
+  // const address = useAddress(photo.location.latitude, photo.location.longitude);
   const width = Dimensions.get("window").width;
   const [isFullScreen, setIsFullScreen] = useState(false);
 
@@ -75,13 +74,15 @@ const Photo = ({ photo, onDeleted }) => {
           resizeMode="contain"   
         />
       </TouchableHighlight>
-      <View style={styles.address}>
-        <Text>📍{address}</Text>
-      </View>
+      {/* <View style={styles.address}>
+        <Text style={{color:"white"}}>📍{address}</Text>
+      </View> */}
     </Modal>
     </View>
   );
 };
+
+const { width, height } = Dimensions.get("window");
 
 const styles = StyleSheet.create({
   photoContainer: {
@@ -108,14 +109,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   fullScreenImage: {
-    width: Dimensions.get('window').width,
-    height: Dimensions.get('window').height,
+    width: width,
+    height: height,
   },
   address: {
     position: 'absolute',
-    top: 130,
+    top: height * .9,
     left: 40,
-    backgroundColor: 'white',
+    //backgroundColor: 'white',
     padding: 10,
   },
 });

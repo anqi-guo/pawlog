@@ -8,6 +8,7 @@ export default function PressableButton({
   onPressFunction,
   children,
   listBtn,
+  disabled = false,
 }) {
   return (
     <Pressable
@@ -18,6 +19,7 @@ export default function PressableButton({
         pressed && styles.pressed,
         customStyle,
       ]}
+      disabled={disabled}
     >
       {listBtn ? (
         children
