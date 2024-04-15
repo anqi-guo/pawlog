@@ -12,11 +12,12 @@ import { auth } from "../../firebase-files/firebaseSetup";
 import { updateProfile } from "firebase/auth";
 import PressableButton from "../../util/UI/PressableButton";
 import { ButtonStyles } from "../../util/constants/buttonStyles";
-import { deleteUserFromDB } from "../../firebase-files/firebaseHelper";
+import { deleteFromDB } from "../../firebase-files/firebaseHelper";
 import * as ImagePicker from "expo-image-picker";
 import { useNavigation } from "@react-navigation/native";
 import { writeProfilePhotoToDB } from "../../firebase-files/firebaseHelper";
 import CredentialInput from "../../components/profile/CredentialInput";
+import { deleteUser,signOut } from "firebase/auth";
 
 export default function MyProfile() {
   const displayName = auth.currentUser.displayName;
@@ -62,9 +63,13 @@ export default function MyProfile() {
 
   async function deleteHandler() {
     try {
-      setModalVisible(true);
+      //setModalVisible(true);
+      await deleteFromDB();
+      deleteUser(auth.currentUser);
+      signOut(auth);
     } catch (error) {
       console.log(error.message);
+      setModalVisible(true)
     }
   }
 
