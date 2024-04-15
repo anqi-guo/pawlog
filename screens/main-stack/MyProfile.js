@@ -12,11 +12,13 @@ import { auth } from "../../firebase-files/firebaseSetup";
 import { updateProfile } from "firebase/auth";
 import PressableButton from "../../util/UI/PressableButton";
 import { ButtonStyles } from "../../util/constants/buttonStyles";
-import { deleteUserFromDB } from "../../firebase-files/firebaseHelper";
+import { deleteFromDB } from "../../firebase-files/firebaseHelper";
 import * as ImagePicker from "expo-image-picker";
 import { useNavigation } from "@react-navigation/native";
 import { writeProfilePhotoToDB } from "../../firebase-files/firebaseHelper";
 import CredentialInput from "../../components/profile/CredentialInput";
+import { deleteUser,signOut } from "firebase/auth";
+import { cancelAllScheduledNotificationsAsync } from "expo-notifications";
 
 export default function MyProfile() {
   const displayName = auth.currentUser.displayName;
@@ -24,8 +26,12 @@ export default function MyProfile() {
   const [image, setImage] = useState(auth.currentUser.photoURL);
   const navigation = useNavigation();
   const [modalVisible, setModalVisible] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  //console.log("image:",image);
+  useEffect(() => {
+    setIsAuthenticated(false);
+    console.log("isAuthenticated set to false");
+  }, []);
 
   function pressImageHandler() {
     if (image) {
@@ -61,10 +67,24 @@ export default function MyProfile() {
   };
 
   async function deleteHandler() {
-    try {
+    if (!isAuthenticated) {
       setModalVisible(true);
-    } catch (error) {
-      console.log(error.message);
+      return;
+    } else {
+      try {
+        // cancel all scheduled notifications
+        await cancelAllScheduledNotificationsAsync();
+        console.log("Notifications cancelled");
+        // delete user from database
+        await deleteFromDB();
+        // delete user from auth
+        deleteUser(auth.currentUser);
+        console.log("User deleted from Auth");
+        // signOut(auth);
+        // console.log("User signed out");
+      } catch (error) {
+        console.log(error.message);
+      }
     }
   }
 
@@ -83,6 +103,7 @@ export default function MyProfile() {
       <CredentialInput
         visible={modalVisible}
         dismissModal={() => setModalVisible(false)}
+        reauthenticateUser={() => setIsAuthenticated(true)}
       />
       <TouchableOpacity onPress={pressImageHandler}>
         <Image

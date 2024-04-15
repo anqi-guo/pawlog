@@ -7,49 +7,35 @@ import {
   TouchableOpacity,
   Dimensions,
   ScrollView,
+  Alert,
 } from "react-native";
 import React, { useState } from "react";
 import { auth } from "../../firebase-files/firebaseSetup";
 import {
   EmailAuthProvider,
   reauthenticateWithCredential,
-  deleteUser,
-  signOut,
 } from "firebase/auth";
-import { deleteFromDB } from "../../firebase-files/firebaseHelper";
-import { cancelAllScheduledNotificationsAsync } from "expo-notifications";
 
-export default function CredentialInput({ visible, dismissModal }) {
+export default function CredentialInput({ visible, dismissModal, reauthenticateUser }) {
   const email = auth.currentUser.email;
   const [password, setPassword] = useState("");
 
-  async function validatePassword() {
+  async function submitHandler() {
     try {
       const credential = EmailAuthProvider.credential(email, password);
       await reauthenticateWithCredential(auth.currentUser, credential);
-      return true;
+      console.log("User reauthenticated");
+      reauthenticateUser();
+      dismissModal();
+      Alert.alert("User reauthenticated","You can now delete your account.");
     } catch (err) {
       if (err.code === "auth/wrong-password") {
         alert("Wrong password");
       } else if (err.code === "auth/missing-password") {
         alert("Please enter your password");
       } else {
-        alert("checkPassword error");
-        console.log("checkPassword error:", err.code);
-      }
-    }
-  }
-
-  async function submitHandler() {
-    if (await validatePassword()) {
-      try {
-        await deleteFromDB();
-        await cancelAllScheduledNotificationsAsync();
-        await deleteUser(auth.currentUser);
-        console.log("User deleted from Auth");
-        await signOut(auth);
-      } catch (err) {
-        console.log("submitHandler error:", err);
+        alert("Error");
+        console.log("submitHandler error:", err.code);
       }
     }
   }
@@ -57,7 +43,7 @@ export default function CredentialInput({ visible, dismissModal }) {
     <Modal visible={visible} transparent animationType="slide">
       <ScrollView>
         <View style={styles.modalContainer}>
-          <Text>Enter your password to delete your account</Text>
+          <Text style={{lineHeight:20}}>Enter your password to reauthenticate your account:</Text>
           <TextInput
             style={styles.inputContainer}
             placeholder="Password"
