@@ -155,6 +155,7 @@ export async function deleteFromDB(collectionName, documentId) {
       );
       await deleteDoc(docRef);
     }
+    console.log("Document deleted from DB");
   } catch (err) {
     console.log("deleteFromDB error:", err);
   }
