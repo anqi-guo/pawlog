@@ -30,8 +30,6 @@ export default function MyProfile() {
   const [modalVisible, setModalVisible] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  console.log("image", image);
-
   useEffect(() => {
     setIsAuthenticated(false);
     console.log("isAuthenticated set to false");
@@ -55,14 +53,6 @@ export default function MyProfile() {
     } catch (error) {
       console.log(error.message);
       alert("Failed to upload image");
-    }
-  };
-
-  const removeImage = () => {
-    try {
-      setImage(null);
-    } catch (error) {
-      console.log(error.message);
     }
   };
 
