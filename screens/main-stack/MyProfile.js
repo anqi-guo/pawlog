@@ -4,7 +4,8 @@ import {
   View,
   TouchableOpacity,
   Image,
-  ScrollView,
+  TouchableHighlight,
+  TouchableWithoutFeedback,
 } from "react-native";
 import React, { useState, useEffect } from "react";
 import { GlobalStyles } from "../../util/constants/styles";
@@ -19,6 +20,8 @@ import { writeProfilePhotoToDB } from "../../firebase-files/firebaseHelper";
 import CredentialInput from "../../components/profile/CredentialInput";
 import { deleteUser } from "firebase/auth";
 import { cancelAllScheduledNotificationsAsync } from "expo-notifications";
+import { Ionicons } from '@expo/vector-icons';
+import { MaterialIcons } from '@expo/vector-icons';
 
 export default function MyProfile() {
   const displayName = auth.currentUser.displayName;
@@ -34,10 +37,12 @@ export default function MyProfile() {
   }, []);
 
   function pressImageHandler() {
+    uploadImage();
+  }
+
+  function longPressImageHandler() {
     if (image) {
       removeImage();
-    } else {
-      uploadImage();
     }
   }
 
@@ -105,13 +110,17 @@ export default function MyProfile() {
         dismissModal={() => setModalVisible(false)}
         reauthenticateUser={() => setIsAuthenticated(true)}
       />
-      <TouchableOpacity onPress={pressImageHandler}>
+      <View>
+      <TouchableWithoutFeedback 
+        onPress={pressImageHandler}
+        onLongPress={longPressImageHandler}
+      >
         <Image
           source={image ? { uri: image } : require("../../assets/logo.png")}
           style={styles.imageStyle}
         />
-      </TouchableOpacity>
-
+      </TouchableWithoutFeedback>
+      </View>
       <View style={styles.infoContainer}>
         <Text style={styles.secondary_title}>User Name</Text>
         <Text style={styles.content}>{displayName}</Text>
