@@ -41,17 +41,32 @@ export default function CredentialInput({ visible, dismissModal }) {
   }
 
   async function submitHandler() {
-    if (await validatePassword()) {
-      try {
-        await deleteFromDB();
-        await cancelAllScheduledNotificationsAsync();
-        await deleteUser(auth.currentUser);
-        console.log("User deleted from Auth");
-        await signOut(auth);
-      } catch (err) {
-        console.log("submitHandler error:", err);
+    try {
+      const credential = EmailAuthProvider.credential(email, password);
+      await reauthenticateWithCredential(auth.currentUser, credential);
+      console.log("User reauthenticated");
+      //await signOut(auth);
+    } catch (err) {
+      if (err.code === "auth/wrong-password") {
+        alert("Wrong password");
+      } else if (err.code === "auth/missing-password") {
+        alert("Please enter your password");
+      } else {
+        alert("submitHandler error");
+        console.log("submitHandler error:", err.code);
       }
     }
+    // if (await validatePassword()) {
+    //   try {
+    //     await deleteFromDB();
+    //     //await cancelAllScheduledNotificationsAsync();
+    //     //await signOut(auth);
+    //     //await deleteUser(auth.currentUser);
+    //     console.log("User deleted from Auth");
+    //   } catch (err) {
+    //     console.log("submitHandler error:", err);
+    //   }
+    // }
   }
   return (
     <Modal visible={visible} transparent animationType="slide">
