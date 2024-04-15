@@ -122,8 +122,13 @@ function getBestWalkTime(weatherData) {
 async function scheduleWalkTimePushNotification() {
   try {
     const weather = await getWeather();
-    console.log(weather.forecast.forecastday[0])
-    const bestWalkTime = getBestWalkTime(weather.forecast.forecastday[0].hour);
+    const weatherHourlyData = weather.forecast.forecastday[0].hour;
+    let bestWalkTime;
+    if (!weatherHourlyData) {
+      bestWalkTime = "No weather data available!";
+    } else {
+      bestWalkTime = getBestWalkTime(weatherHourlyData);
+    }
     // Send notification at 8am
     await Notifications.scheduleNotificationAsync({
       content: {
