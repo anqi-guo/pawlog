@@ -44,11 +44,11 @@ export async function setPushNotifications() {
   try {
     await registerForPushNotificationAsync();
     // Check if the user has already walked the dog today
-    const walkedDogToday = (await getWalksForToday()) > 0;
+    // const walkedDogToday = (await getWalksForToday()) > 0;
     //console.log("walkedDogToday:", walkedDogToday);
-    if (!walkedDogToday) {
-      await scheduleWalkCountPushNotification();
-    }
+    // if (!walkedDogToday) {
+    //   await scheduleWalkCountPushNotification();
+    // }
     // Give sugggestions on when to walk the dog
     await scheduleWalkTimePushNotification();
   } catch (error) {
@@ -122,6 +122,7 @@ function getBestWalkTime(weatherData) {
 async function scheduleWalkTimePushNotification() {
   try {
     const weather = await getWeather();
+    console.log(weather.forecast.forecastday[0])
     const bestWalkTime = getBestWalkTime(weather.forecast.forecastday[0].hour);
     // Send notification at 8am
     await Notifications.scheduleNotificationAsync({
