@@ -107,15 +107,15 @@ export default function MyProfile() {
         dismissModal={() => setModalVisible(false)}
         reauthenticateUser={() => setIsAuthenticated(true)}
       />
-      <PressableButton 
-        onPressFunction={pressImageHandler}
-        customStyle={styles.imageContainer}
+      <TouchableOpacity 
+        onPress={pressImageHandler}
+        style={styles.imageContainer}
       >
         <Image
           source={image ? { uri: image } : require("../../assets/logo.png")}
           style={styles.image}
         />
-      </PressableButton>
+      </TouchableOpacity>
       <View style={styles.infoContainer}>
         <Text style={styles.secondary_title}>User Name</Text>
         <Text style={styles.content}>{displayName}</Text>
