@@ -17,7 +17,7 @@ import * as ImagePicker from "expo-image-picker";
 import { useNavigation } from "@react-navigation/native";
 import { writeProfilePhotoToDB } from "../../firebase-files/firebaseHelper";
 import CredentialInput from "../../components/profile/CredentialInput";
-import { deleteUser,signOut } from "firebase/auth";
+import { deleteUser } from "firebase/auth";
 import { cancelAllScheduledNotificationsAsync } from "expo-notifications";
 
 export default function MyProfile() {
@@ -90,9 +90,9 @@ export default function MyProfile() {
 
   async function updateHandler() {
     try {
+      navigation.goBack();
       const photoURL = await writeProfilePhotoToDB(image);
       await updateProfile(auth.currentUser, { photoURL: photoURL });
-      navigation.goBack();
     } catch (error) {
       console.log(error.message);
     }
