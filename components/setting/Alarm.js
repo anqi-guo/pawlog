@@ -8,7 +8,7 @@ import { writeToDB, updateToDB } from "../../firebase-files/firebaseHelper";
 import {
   setLocalNotification,
   cancelLocalNotification,
-} from "../NotificationManager";
+} from "../notification/LocalNotification";
 
 export default function Alarm({ visible, dismissModal, alarm }) {
   const [time, setTime] = useState(new Date());
@@ -72,7 +72,6 @@ export default function Alarm({ visible, dismissModal, alarm }) {
     dismissModal();
   }
 
-
   if (Platform.OS === "ios") {
     return (
       <Modal visible={visible} transparent={true} animationType="slide">
@@ -100,7 +99,8 @@ export default function Alarm({ visible, dismissModal, alarm }) {
           />
         </View>
       </Modal>
-  )} else if (Platform.OS === "android" && visible){
+    );
+  } else if (Platform.OS === "android" && visible) {
     return (
       <DateTimePicker
         testID="dateTimePicker"
@@ -111,7 +111,8 @@ export default function Alarm({ visible, dismissModal, alarm }) {
         onChange={onChangeAndroid}
         themeVariant="light"
       />
-    )};
+    );
+  }
 }
 
 const { width, height } = Dimensions.get("window");

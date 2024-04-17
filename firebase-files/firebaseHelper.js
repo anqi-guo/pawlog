@@ -111,6 +111,16 @@ export async function getWalksForToday() {
   return walksSnapshot.size;
 }
 
+export async function getPushTokenFromDB() {
+  const docRef = doc(database, "users", auth.currentUser.uid);
+  try {
+    const docSnap = await getDoc(docRef);
+    return docSnap.data().pushToken;
+  } catch (err) {
+    console.log("getPushTokenFromDB error:", err);
+  }
+}
+
 // Update
 export async function updateToDB(subcollectionName, documentId, data) {
   let docRef;

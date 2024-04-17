@@ -14,7 +14,7 @@ import Alarm from "../../components/setting/Alarm";
 import { onSnapshot, collection, doc } from "firebase/firestore";
 import { database, auth } from "../../firebase-files/firebaseSetup";
 import { deleteFromDB } from "../../firebase-files/firebaseHelper";
-import { cancelLocalNotification } from "../../components/NotificationManager";
+import { cancelLocalNotification } from "../../components/notification/NotificationManager";
 import { getAllScheduledNotificationsAsync } from "expo-notifications";
 
 export default function Setting() {
@@ -92,10 +92,10 @@ export default function Setting() {
 
   return (
     <View style={styles.container}>
-      <Alarm 
-        visible={showModal} 
-        dismissModal={dismissModal} 
-        alarm={thisAlarm} 
+      <Alarm
+        visible={showModal}
+        dismissModal={dismissModal}
+        alarm={thisAlarm}
       />
       <FlatList
         data={alarms}
