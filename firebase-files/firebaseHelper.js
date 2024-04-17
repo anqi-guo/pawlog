@@ -20,6 +20,7 @@ import {
   getDownloadURL,
 } from "firebase/storage";
 import { database, auth } from "./firebaseSetup";
+import { Alert } from "react-native";
 
 // CRUD
 // Create
@@ -205,11 +206,20 @@ export async function joinPlan(planId, applicantId, applicantName) {
     const { applicants } = docSnap.data();
     const newApplicant = { applicantId, applicantName, status: "pending" };
     if (applicants) {
+      const isApplicantExist = applicants.some(
+        (applicant) => applicant.applicantId === applicantId
+      );
+      if (isApplicantExist) {
+        Alert.alert("You have already applied to this plan");
+        return;
+      }
       applicants.push(newApplicant);
       await updateDoc(docRef, { applicants });
     } else {
       await updateDoc(docRef, { applicants: [newApplicant] });
     }
+    console.log("Applicant added to plan");
+    return true;
   } catch (err) {
     console.log("addApplicantToPlan error:", err);
   }

@@ -2,18 +2,18 @@ import { StyleSheet, Text, View, Dimensions, FlatList, Modal, ScrollView, Toucha
 import React, { useState, useEffect } from 'react'
 import { getPlanApplicants, updateApplicantStatus } from '../../firebase-files/firebaseHelper';
 import { sendPushNotifications } from '../notification/PushNotification';
+import { database } from '../../firebase-files/firebaseSetup';
+import { onSnapshot, doc } from "firebase/firestore";
 
 export default function PlanApplicants({visible, dismissModal, planId}) {
   const [applicants, setApplicants] = useState([]);
 
   useEffect(() => {
-    async function getApplicants() {
-      const applicants = await getPlanApplicants(planId);
-      if (applicants) {
-        setApplicants(applicants);
-      }
-    }
-    getApplicants();
+    const subscribe = onSnapshot(
+      doc(database, "plans", planId), (doc) => {
+        setApplicants(doc.data().applicants);
+    });
+    return () => subscribe();
   }, [planId]);
 
   async function updateStatusHandler(applicant, status) {
@@ -35,10 +35,18 @@ export default function PlanApplicants({visible, dismissModal, planId}) {
               </View>
               <View style={styles.itemButtonContainer}>
                 <TouchableOpacity onPress={() => updateStatusHandler(item.applicantId, "reject")}>
-                  <Text>Reject</Text>
+                  {item.status === "reject" ? 
+                  <View style={styles.currentStatusButton}>
+                    <Text>Rejected</Text>
+                  </View>
+                 :  <Text>Reject</Text>}
                 </TouchableOpacity>
                 <TouchableOpacity onPress={() => updateStatusHandler(item.applicantId, "accept")}>
-                  <Text>Accept</Text>
+                {item.status === "accept" ? 
+                <View style={styles.currentStatusButton}>
+                  <Text>Accepted</Text>
+                </View>
+                : <Text>Accept</Text>}
                 </TouchableOpacity>
               </View>
             </View>
@@ -91,5 +99,12 @@ const styles = StyleSheet.create({
     flex: .6,
     flexDirection: "row",
     justifyContent: "space-around",
-  }
+  },
+  currentStatusButton: {
+    backgroundColor: "lightgreen",
+    padding: 5,
+    borderRadius: 5,
+    alignItems: "center",
+    justifyContent: "center",
+  },
 });
