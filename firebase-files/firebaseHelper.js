@@ -27,16 +27,11 @@ export async function writeToDB(collectionName, data) {
   try {
     if (collectionName !== "users") {
       const docRef = await addDoc(
-        collection(database, "users", auth.currentUser.uid, collectionName),
-        data
+        collection(database, "users", auth.currentUser.uid, collectionName), data
       );
     } else {
       const docRef = await setDoc(
-        doc(database, "users", auth.currentUser.uid),
-        {
-          email: auth.currentUser.email,
-          fullName: auth.currentUser.displayName,
-        }
+        doc(database, "users", auth.currentUser.uid), data
       );
       console.log("User added to DB: ", auth.currentUser.uid);
     }
@@ -117,15 +112,13 @@ export async function getWalksForToday() {
 }
 
 // Update
-export async function updateToDB(collectionName, documentId, data) {
-  const docRef = doc(
-    database,
-    "users",
-    auth.currentUser.uid,
-    collectionName,
-    documentId
-  );
-
+export async function updateToDB(subcollectionName, documentId, data) {
+  let docRef;
+  if (!subcollectionName && !documentId) {
+    docRef = doc(database, "users", auth.currentUser.uid);
+  } else {
+    docRef = doc(database, "users", auth.currentUser.uid, subcollectionName, documentId);
+  }
   try {
     await updateDoc(docRef, data);
   } catch (err) {

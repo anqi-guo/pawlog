@@ -42,14 +42,7 @@ export default function PushNotification() {
 
 export async function setPushNotifications() {
   try {
-    await registerForPushNotificationAsync();
-    // Check if the user has already walked the dog today
-    // const walkedDogToday = (await getWalksForToday()) > 0;
-    //console.log("walkedDogToday:", walkedDogToday);
-    // if (!walkedDogToday) {
-    //   await scheduleWalkCountPushNotification();
-    // }
-    // Give sugggestions on when to walk the dog
+    await getPushToken();
     await scheduleWalkTimePushNotification();
   } catch (error) {
     console.error("Error setting up push notifications:", error);
@@ -73,25 +66,27 @@ async function verifyPermissions() {
   }
 }
 
-async function registerForPushNotificationAsync() {
-  let token;
+export async function getPushToken() {
+  try {
+    const hasPermission = await verifyPermissions();
+    if (!hasPermission) {
+      return;
+    }
 
-  if (Platform.OS === "android") {
-    await Notifications.setNotificationChannelAsync("default", {
-      name: "default",
-      importance: Notifications.AndroidImportance.MAX,
-      vibrationPattern: [0, 250, 250, 250],
-      lightColor: "#FF231F7C",
-    });
+    if (Platform.OS === "android") {
+      await Notifications.setNotificationChannelAsync("default", {
+        name: "default",
+        importance: Notifications.AndroidImportance.MAX,
+        vibrationPattern: [0, 250, 250, 250],
+        lightColor: "#FF231F7C",
+      });
+    }
+
+    const token = (await Notifications.getExpoPushTokenAsync()).data;
+    return token;
+  } catch (error) {
+    console.error("Error registering for push notification:", error);
   }
-
-  const hasPermission = await verifyPermissions();
-  if (!hasPermission) {
-    return;
-  }
-
-  token = (await Notifications.getExpoPushTokenAsync()).data;
-  return token;
 }
 
 function getBestWalkTime(weatherData) {
@@ -139,10 +134,10 @@ async function scheduleWalkTimePushNotification() {
       trigger: {
         hour: 8,
         minute: 0,
-        repeats: true
+        repeats: true,
       },
     });
-    console.log("Notification scheduled: walk time")
+    console.log("Notification scheduled: walk time");
   } catch (error) {
     console.error("Error scheduling notification:", error);
   }
@@ -163,7 +158,7 @@ async function scheduleWalkCountPushNotification() {
         repeats: true,
       },
     });
-    console.log("Notification scheduled: walk count")
+    console.log("Notification scheduled: walk count");
   } catch (error) {
     console.error("Error scheduling notification:", error);
   }
