@@ -43,6 +43,7 @@ export default function SignUp() {
       navigation.replace("Back");
       // Set up get push token
       const pushToken = await getPushToken();
+      //console.log("Push token:", pushToken);
       // Update user's profile with full name
       await updateProfile(auth.currentUser, {
         displayName: fullName,

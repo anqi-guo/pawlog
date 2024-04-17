@@ -74,7 +74,7 @@ async function getBestWalkTime() {
   }
 }
 
-export async function sendPushNotifications(userId) {
+export async function sendPushNotifications(userId, content) {
   try {
     const pushToken = await getPushTokenFromDB(userId);
 
@@ -87,8 +87,8 @@ export async function sendPushNotifications(userId) {
       },
       body: JSON.stringify({
         to: pushToken,
-        title: "123",
-        body: "321",
+        title: content.title,
+        body: content.body,
       }),
     });
   } catch (error) {
