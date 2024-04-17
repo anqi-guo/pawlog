@@ -40,7 +40,7 @@ export async function createPlanInDB(data) {
   try {
     const fullData = {
       createdBy: auth.currentUser.uid,
-      applicants: [],
+      participants: [],
       ...data,
     };
     const docRef = await addDoc(collection(database, "plans"), fullData);
@@ -168,17 +168,36 @@ export async function getPushTokenFromDB(userId) {
   }
 }
 
-export async function getPlanApplicants(planId) {
+export async function getPlanFromDB(planId) {
   try {
     const docRef = doc(database, "plans", planId);
     const docSnap = await getDoc(docRef);
-    return docSnap.data().applicants;
+    return docSnap.data();
   } catch (err) {
-    console.log("getPlanApplicants error:", err);
+    console.log("getPlan error:", err);
+  }
+}
+
+export async function getUserInfoFromDB(userId) {
+  try {
+    const docRef = doc(database, "users", userId);
+    const docSnap = await getDoc(docRef);
+    return docSnap.data();
+  } catch (err) {
+    console.log("getUserInfoFromDB error:", err);
   }
 }
 
 // Update
+export async function updateProfileImage(imageURI) {
+  try {
+    const docRef = doc(database, "users", auth.currentUser.uid);
+    await updateDoc(docRef, { profileImage: imageURI });
+  } catch (err) {
+    console.log("updateProfileImage error:", err);
+  }
+}
+
 export async function updateToDB(subcollectionName, documentId, data) {
   let docRef;
   if (!subcollectionName && !documentId) {
@@ -199,49 +218,54 @@ export async function updateToDB(subcollectionName, documentId, data) {
   }
 }
 
-export async function joinPlan(planId, applicantId, applicantName) {
+export async function joinPlanInDB(planId, userId) {
   try {
     const docRef = doc(database, "plans", planId);
     const docSnap = await getDoc(docRef);
-    const { applicants } = docSnap.data();
-    const newApplicant = { applicantId, applicantName, status: "pending" };
-    if (applicants) {
-      const isApplicantExist = applicants.some(
-        (applicant) => applicant.applicantId === applicantId
-      );
-      if (isApplicantExist) {
+    const { participants } = docSnap.data();
+    if (participants) {
+      const isUserExist = participants.includes(userId);
+      if (isUserExist) {
         Alert.alert("You have already applied to this plan");
-        return;
+        return false;
       }
-      applicants.push(newApplicant);
-      await updateDoc(docRef, { applicants });
+      participants.push(userId);
+      await updateDoc(docRef, { participants });
     } else {
-      await updateDoc(docRef, { applicants: [newApplicant] });
+      await updateDoc(docRef, { participants: [userId] });
     }
-    console.log("Applicant added to plan");
+    console.log("User added to plan");
     return true;
   } catch (err) {
-    console.log("addApplicantToPlan error:", err);
+    console.log("joinPlan error:", err);
   }
 }
 
-export async function updateApplicantStatus(planId, applicantId, status) {
+export async function quitPlanFromDB(planId, userId) {
   try {
     const docRef = doc(database, "plans", planId);
     const docSnap = await getDoc(docRef);
-    const { applicants } = docSnap.data();
-    const updatedApplicants = applicants.map((applicant) => {
-      if (applicant.applicantId === applicantId) {
-        return { ...applicant, status };
-      } else {
-        return applicant;
-      }
-    });
-    await updateDoc(docRef, { applicants: updatedApplicants });
+    const { participants } = docSnap.data();
+    const updatedParticipants = participants.filter(
+      (participant) => participant !== userId
+    );
+    await updateDoc(docRef, { participants: updatedParticipants });
+    console.log("User quit the plan");
   } catch (err) {
-    console.log("updateApplicantStatus error:", err);
+    console.log("quitPlan error:", err);
   }
 }
+
+export async function updatePlanInDB(planId, data) {
+  try {
+    const docRef = doc(database, "plans", planId);
+    await updateDoc(docRef, data);
+    console.log("Plan updated in DB");
+  } catch (err) {
+    console.log("updatePlan error:", err);
+  }
+}
+
 
 // Delete
 export async function deleteFromDB(collectionName, documentId) {
@@ -326,7 +350,7 @@ export async function deletePhotosOfUser() {
   }
 }
 
-export async function deletePlan(planId) {
+export async function deletePlanFromDB(planId) {
   try {
     const docRef = doc(database, "plans", planId);
     await deleteDoc(docRef);

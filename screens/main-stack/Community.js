@@ -9,18 +9,17 @@ import {
 import React, { useEffect, useState } from "react";
 import { useNavigation } from "@react-navigation/native";
 import WalkPlanner from "../../components/walk/WalkPlanner";
-import PlanApplicants from "../../components/walk/PlanApplicants";
 import { onSnapshot, collection } from "firebase/firestore";
 import { database, auth } from "../../firebase-files/firebaseSetup";
-import { sendPushNotifications } from "../../components/notification/PushNotification";
 import { AntDesign } from "@expo/vector-icons";
 import { GlobalStyles } from "../../util/constants/styles";
-import { joinPlan, deletePlan } from "../../firebase-files/firebaseHelper";
+import {
+  deletePlanFromDB,
+} from "../../firebase-files/firebaseHelper";
 
 export default function Community() {
   const navigation = useNavigation();
-  const [showNewModal, setShowNewModal] = useState(false);
-  const [showExistingModal, setShowExistingModal] = useState(false);
+  const [showModal, setShowModal] = useState(false);
   const [plans, setPlans] = useState([]);
   const [planId, setPlanId] = useState(null);
 
@@ -33,67 +32,64 @@ export default function Community() {
     return () => subscribe();
   }, []);
 
-  function joinHandler(item) {
-    sendPushNotifications(item.createdBy, {
-      title: "Walk Invitation",
-      body: `${auth.currentUser.displayName} wants to join your walk!`,
-    });
-    joinPlan(item.id, auth.currentUser.uid, auth.currentUser.displayName);
-    console.log("Joining walk", item.createdBy);
-  }
-
-  function checkApplicantsHandler(planId) {
-    setShowExistingModal(true);
-    setPlanId(planId);
-  }
-
   function deleteHandler(planId) {
-    deletePlan(planId);
+    deletePlanFromDB(planId);
+  }
+
+  function openPlanHandler(planId) {
+    setPlanId(planId);
+    setShowModal(true);
+  }
+
+  function newPlanHandler() {
+    setShowModal(true);
+  }
+
+  function dismissModal() {
+    setShowModal(false);
+    setPlanId(null);
   }
 
   return (
     <View style={styles.container}>
       <WalkPlanner
-        visible={showNewModal}
-        dismissModal={() => setShowNewModal(false)}
-      />
-      <PlanApplicants
-        visible={showExistingModal}
-        dismissModal={() => setShowExistingModal(false)}
+        visible={showModal}
+        dismissModal={dismissModal}
         planId={planId}
       />
       <FlatList
         data={plans}
         renderItem={({ item }) => (
-          <TouchableOpacity style={styles.planContainer} onPress={() => checkApplicantsHandler(item.id)}>
+          <TouchableOpacity
+            style={styles.planContainer}
+            onPress={() => openPlanHandler(item.id)}
+          >
             <View>
               <Text>Time: {item.time}</Text>
               <Text>From: {item.startLocation}</Text>
               <Text>To: {item.endLocation}</Text>
             </View>
             {item.createdBy !== auth.currentUser.uid ? (
-              <TouchableOpacity
-                onPress={() => joinHandler(item)}
-                style={styles.existingPlanButton}
-              >
-                <Text>Join Walk</Text>
-              </TouchableOpacity>
+              item.participants.includes(auth.currentUser.uid) ? (
+                <View style={styles.checkButtonContainer}>
+                  <AntDesign name="checksquareo" size={24} color="black" />
+                </View>
+              ) : (
+                null
+              )
             ) : (
               <TouchableOpacity
                 onPress={() => deleteHandler(item.id)}
                 style={styles.existingPlanButton}
               >
-                <Text>Delete</Text>
+                <AntDesign name="delete" size={height / 40} color="black" />
               </TouchableOpacity>
             )}
           </TouchableOpacity>
         )}
         keyExtractor={(item) => item.id}
       />
-      <TouchableOpacity
-        onPress={() => setShowNewModal(true)}
-        style={styles.newPlanButton}
-      >
+      <TouchableOpacity onPress={newPlanHandler} style={styles.newPlanButton}>
         <Text>Publish Your Dog Walking Plan</Text>
       </TouchableOpacity>
     </View>
@@ -123,7 +119,6 @@ const styles = StyleSheet.create({
     backgroundColor: "lightgrey",
   },
   existingPlanButton: {
-    backgroundColor: "lightgreen",
     padding: 5,
     borderRadius: 5,
     alignItems: "center",
@@ -131,6 +126,12 @@ const styles = StyleSheet.create({
   },
   ownPlanText: {
     width: width * 0.3,
+    padding: 5,
+    borderRadius: 5,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  checkButtonContainer: {
     padding: 5,
     borderRadius: 5,
     alignItems: "center",

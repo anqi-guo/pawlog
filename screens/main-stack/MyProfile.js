@@ -16,12 +16,12 @@ import * as ImagePicker from "expo-image-picker";
 import { useNavigation } from "@react-navigation/native";
 import {
   deleteFromDB,
+  updateProfileImage,
   writeProfilePhotoToDB,
 } from "../../firebase-files/firebaseHelper";
 import CredentialInput from "../../components/profile/CredentialInput";
 import { deleteUser, signOut } from "firebase/auth";
 import { cancelAllScheduledNotificationsAsync } from "expo-notifications";
-import { unregisterBackgroundTask } from "../../components/notification/NotificationManager";
 
 export default function MyProfile() {
   const displayName = auth.currentUser.displayName;
@@ -82,6 +82,8 @@ export default function MyProfile() {
     if (image !== auth.currentUser.photoURL) {
       try {
         const photoURL = await writeProfilePhotoToDB(image);
+        console.log("Photo URL:", photoURL);
+        await updateProfileImage(photoURL);
         await updateProfile(auth.currentUser, { photoURL: photoURL });
       } catch (error) {
         console.log(error.message);
