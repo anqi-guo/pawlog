@@ -17,7 +17,7 @@ import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../../firebase-files/firebaseSetup";
 import { writeToDB, updateToDB } from "../../firebase-files/firebaseHelper";
 import { updateProfile } from "firebase/auth";
-import { getPushToken } from "../../components/notification/NotificationManager";
+import { getPushToken } from "../../components/notification/PushNotification";
 
 export default function SignUp() {
   const [fullName, setFullName] = useState("");

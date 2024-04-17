@@ -23,18 +23,58 @@ import { database, auth } from "./firebaseSetup";
 
 // CRUD
 // Create
+export async function createUserInDB(data) {
+  try {
+    const docRef = await setDoc(doc(database, "users", auth.currentUser.uid), data);
+    console.log("User added to DB: ", docRef.id);
+  } catch (err) {
+    console.log("createUserInDB error:", err);
+  }
+}
+
+export async function createPlanInDB(data) {
+  try {
+    const fullData = {
+      createdBy: auth.currentUser.uid,
+      ...data,
+    }
+    const docRef = await addDoc(collection(database, "plans"), fullData);
+    console.log("Plan added to DB: ", docRef.id);
+  } catch (err) {
+    console.log("createPlanInDB error:", err);
+  }
+}
+
+export async function addRecordToUserInDB(collectionName, data) {
+  try {
+    const docRef = await addDoc(
+      collection(database, "users", auth.currentUser.uid, collectionName), data
+    );
+    console.log("Record added to DB: ", docRef.id);
+  } catch (err) {
+    console.log("addRecordToUserInDB error:", err);
+  }
+}
+
 export async function writeToDB(collectionName, data) {
   try {
-    if (collectionName !== "users") {
-      const docRef = await addDoc(
-        collection(database, "users", auth.currentUser.uid, collectionName), data
-      );
-    } else {
+    if (collectionName === "users") {
       const docRef = await setDoc(
         doc(database, "users", auth.currentUser.uid), data
       );
       console.log("User added to DB: ", auth.currentUser.uid);
-    }
+    } else if (collectionName === "plans") {
+      const newData = {
+        createdBy: auth.currentUser.uid,
+        ...data,
+      }
+      const docRef = await addDoc(collection(database, "plans"), newData);
+      console.log("Plan added to DB: ", docRef.id);
+    } else {
+      const docRef = await addDoc(
+        collection(database, "users", auth.currentUser.uid, collectionName), data
+      );
+    } 
   } catch (err) {
     console.log("error from writeToDB: ", err);
   }
@@ -111,8 +151,8 @@ export async function getWalksForToday() {
   return walksSnapshot.size;
 }
 
-export async function getPushTokenFromDB() {
-  const docRef = doc(database, "users", auth.currentUser.uid);
+export async function getPushTokenFromDB(userId) {
+  const docRef = doc(database, "users", userId);
   try {
     const docSnap = await getDoc(docRef);
     return docSnap.data().pushToken;

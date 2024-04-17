@@ -34,8 +34,7 @@ import * as Notifications from "expo-notifications";
 import { GlobalStyles } from "./util/constants/styles";
 import { Dimensions } from "react-native";
 import Setting from "./screens/main-stack/Setting";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { registerBackgroundTask } from "./components/notification/NotificationManager";
+import Community from "./screens/main-stack/Community";
 
 const { width, height } = Dimensions.get("window");
 
@@ -120,6 +119,16 @@ function OverviewTabs() {
         }}
       />
       <BottomTabs.Screen
+        name="Community"
+        component={Community}
+        options={{
+          headerShown: false,
+          tabBarIcon: ({ color, size }) => (
+            <FontAwesome name="users" color={color} size={20} />
+          ),
+        }}
+      />
+      <BottomTabs.Screen
         name="Spend"
         component={Spend}
         options={{
@@ -174,18 +183,6 @@ export default function App() {
       }
     });
   }, []);
-
-  // useEffect(() => {
-  //   async function setupBackgroundTask () {
-  //     const isTaskSetup = await AsyncStorage.getItem("backgroundTaskSetup");
-  //     console.log("isTaskSetup:", isTaskSetup);
-  //     if (!isTaskSetup) {
-  //       registerBackgroundTask();
-  //       await AsyncStorage.setItem("backgroundTaskSetup", "true");
-  //     }
-  //   };
-  //   setupBackgroundTask();
-  // }, [])
 
   const onLayoutRootView = useCallback(async () => {
     if (fontsLoaded || fontError) {

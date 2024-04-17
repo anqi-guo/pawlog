@@ -5,8 +5,7 @@ import { getPushTokenFromDB } from "../../firebase-files/firebaseHelper";
 import { verifyPermissions } from "./NotificationManager";
 import { getWeather } from "../Weather";
 import { Platform } from "react-native";
-
-const BACKGROUND_FETCH_TASK = "pushNotificationTask";
+import * as Notifications from "expo-notifications";
 
 export async function getPushToken() {
   try {
@@ -75,10 +74,10 @@ async function getBestWalkTime() {
   }
 }
 
-export async function sendPushNotifications() {
+export async function sendPushNotifications(userId) {
   try {
-    const pushToken = await getPushTokenFromDB();
-    const bestWalkTime = await getBestWalkTime();
+    const pushToken = await getPushTokenFromDB(userId);
+
     fetch("https://exp.host/--/api/v2/push/send", {
       method: "POST",
       headers: {
@@ -88,8 +87,8 @@ export async function sendPushNotifications() {
       },
       body: JSON.stringify({
         to: pushToken,
-        title: "Today's best times to walk your dog 🐕 are...",
-        body: bestWalkTime,
+        title: "123",
+        body: "321",
       }),
     });
   } catch (error) {

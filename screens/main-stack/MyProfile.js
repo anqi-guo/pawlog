@@ -63,8 +63,6 @@ export default function MyProfile() {
       return;
     } else {
       try {
-        // unregister background task
-        //unregisterBackgroundTask();
         // cancel all scheduled notifications
         await cancelAllScheduledNotificationsAsync();
         console.log("Notifications cancelled");
