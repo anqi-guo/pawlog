@@ -97,7 +97,7 @@ export default function MyWalks() {
                 <AntDesign
                   name={item.like ? "heart" : "hearto"}
                   size={height / 40}
-                  color={item.like ? "red" : "green"}
+                  color={item.like ? "red" : "grey"}
                 />
               </TouchableOpacity>
 
