@@ -15,7 +15,7 @@ import { ButtonStyles } from "../../util/constants/buttonStyles";
 import * as ImagePicker from "expo-image-picker";
 import { useNavigation } from "@react-navigation/native";
 import {
-  deleteFromDB,
+  deleteUserFromDB,
   updateProfileImage,
   writeProfilePhotoToDB,
 } from "../../firebase-files/firebaseHelper";
@@ -67,7 +67,7 @@ export default function MyProfile() {
         await cancelAllScheduledNotificationsAsync();
         console.log("Notifications cancelled");
         // delete user from database
-        await deleteFromDB();
+        await deleteUserFromDB();
         // delete user from auth
         deleteUser(auth.currentUser);
         console.log("User deleted from Auth");

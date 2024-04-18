@@ -300,9 +300,8 @@ export async function deleteFromDB(collectionName, documentId) {
       const userDocRef = doc(database, "users", auth.currentUser.uid);
       await deleteAllSubcollections(userDocRef);
       // delete user document
-      await deleteDoc(userDocRef);
-      // delete photos of the user
-      await deletePhotosOfUser();
+      await deleteDoc(userDocRef);  
+      console.log("User deleted from DB");    
     } else {
       const docRef = doc(
         database,
@@ -322,7 +321,7 @@ export async function deleteFromDB(collectionName, documentId) {
 export async function deleteAllSubcollections(parentDocRef) {
   const collections = [
     "photos",
-    "alarm",
+    "alarms",
     "notifications",
     "walkRecord",
     "spendRecord",
@@ -339,17 +338,9 @@ export async function deleteAllSubcollections(parentDocRef) {
 export async function deleteUserFromDB() {
   try {
     // delete all plans of the user
-    await deleteAllPlansOfUser();
-    // delete subcollections
-    await deleteFromDB("photos", null);
-    await deleteFromDB("alarms", null);
-    await deleteFromDB("notifications", null);
-    await deleteFromDB("walkRecord", null);
-    await deleteFromDB("spendRecord", null);
-    // delete user document
-    const docRef = doc(database, "users", auth.currentUser.uid);
-    await deleteDoc(docRef);
-    console.log("User deleted from DB");
+    await deletePlansOfUser();
+    // delete all subcollections of the user
+    await deleteFromDB();
     // delete photos of the user
     await deletePhotosOfUser();
   } catch (err) {
@@ -399,7 +390,8 @@ export async function deleteAlarmFromDB(planId) {
   }
 }
 
-export async function deleteAllPlansOfUser() {
+export async function deletePlansOfUser() {
+  console.log("Deleting all plans of the user")
   try {
     const plansRef = collection(database, "plans");
     const q = query(plansRef, where("createdBy", "==", auth.currentUser.uid));
