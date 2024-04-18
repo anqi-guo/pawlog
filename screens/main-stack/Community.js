@@ -12,7 +12,7 @@ import { useNavigation } from "@react-navigation/native";
 import WalkPlanner from "../../components/walk/WalkPlanner";
 import { onSnapshot, collection } from "firebase/firestore";
 import { database, auth } from "../../firebase-files/firebaseSetup";
-import { FontAwesome5 } from '@expo/vector-icons';
+import { FontAwesome5, AntDesign } from '@expo/vector-icons';
 import { GlobalStyles } from "../../util/constants/styles";
 import {
   deletePlanFromDB,

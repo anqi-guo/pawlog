@@ -93,9 +93,16 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
   }
   
   function validateInput() {
+    if (!date || !time) {
+      alert("Invalid date and time");
+      return false;
+    }
     const trueDate = getTrueDate();
     if (trueDate < new Date()) {
       alert("Invalid date and time");
+      return false;
+    } else if (!startLocation || !endLocation) {
+      alert("Invalid location");
       return false;
     }
     return true;
