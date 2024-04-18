@@ -342,7 +342,7 @@ export async function deleteUserFromDB() {
     await deleteAllPlansOfUser();
     // delete subcollections
     await deleteFromDB("photos", null);
-    await deleteFromDB("alarm", null);
+    await deleteFromDB("alarms", null);
     await deleteFromDB("notifications", null);
     await deleteFromDB("walkRecord", null);
     await deleteFromDB("spendRecord", null);
