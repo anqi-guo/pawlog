@@ -11,8 +11,8 @@ export async function setLocalNotification(date) {
      }
      const id = await Notifications.scheduleNotificationAsync({
        content: {
-         title: "Alarm to Walk Dog",
-         body: "It's time to walk your dog 🐕",
+        title: "🐕 Walkies Call!",
+        body: "Who’s ready for walkies? Your dog sure is! Let’s go make some tracks. 🐾",
          data: { screen: "Walk" },
        },
        trigger: {
