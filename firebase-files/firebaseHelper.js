@@ -45,6 +45,8 @@ export async function createPlanInDB(data) {
     };
     const docRef = await addDoc(collection(database, "plans"), fullData);
     console.log("Plan added to DB: ", docRef.id);
+
+    return docRef.id;
   } catch (err) {
     console.log("createPlanInDB error:", err);
   }
@@ -100,6 +102,17 @@ export async function writeProfilePhotoToDB(imageURI) {
     return photoURL;
   } catch (err) {
     console.log("writeProfilePhotoToDB error:", err);
+  }
+}
+
+export async function addAlarmToDB(planId, notificationId, date) {
+  try {
+    const docRef = await setDoc(doc(database, "users", auth.currentUser.uid, "alarms", planId), {
+      date, notificationId
+    });
+    console.log("Alarm added to DB");
+  } catch (err) {
+    console.log("addAlarmToDB error:", err);
   }
 }
 
@@ -266,6 +279,18 @@ export async function updatePlanInDB(planId, data) {
   }
 }
 
+export async function updateAlarmInDB(planId, newNotificationId, newDate) {
+  try {
+    const docRef = doc(database, "users", auth.currentUser.uid, "alarms", planId);
+    const oldNotificationId = (await getDoc(docRef)).data().notificationId;
+    await updateDoc(docRef, { date: newDate, notificationId: newNotificationId });
+    console.log("Alarm updated in DB");
+    return oldNotificationId;
+  } catch (err) {
+    console.log("updateAlarm error:", err);
+  }
+}
+
 
 // Delete
 export async function deleteFromDB(collectionName, documentId) {
@@ -357,5 +382,17 @@ export async function deletePlanFromDB(planId) {
     console.log("Plan deleted from DB");
   } catch (err) {
     console.log("deletePlan error:", err);
+  }
+}
+
+export async function deleteAlarmFromDB(planId) {
+  try {
+    const docRef = doc(database, "users", auth.currentUser.uid, "alarms", planId);
+    const notificationId = (await getDoc(docRef)).data().notificationId;
+    await deleteDoc(docRef);
+    console.log("Alarm deleted from DB");
+    return notificationId;
+  } catch (err) {
+    console.log("deleteAlarm error:", err);
   }
 }

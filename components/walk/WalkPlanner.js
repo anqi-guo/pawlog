@@ -18,10 +18,14 @@ import {
   getUserInfoFromDB,
   joinPlanInDB,
   updatePlanInDB,
-  quitPlanFromDB
+  quitPlanFromDB,
+  updateAlarmInDB,
+  addAlarmToDB,
 } from "../../firebase-files/firebaseHelper";
 import { auth } from "../../firebase-files/firebaseSetup";
-import { sendPushNotifications } from "../../components/notification/PushNotification";
+import { sendPushNotifications } from "../notification/PushNotification";
+import { setLocalNotification, cancelLocalNotification } from "../notification/LocalNotification";
+import { get } from "firebase/database";
 
 export default function WalkPlanner({ visible, dismissModal, planId }) {
   const [creator, setCreator] = useState(null);
@@ -76,17 +80,44 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
     }
   }, [planId]);
 
+  function getTrueDate() {
+    const trueDate = new Date();
+    trueDate.setFullYear(date.getFullYear());
+    trueDate.setMonth(date.getMonth());
+    trueDate.setDate(date.getDate());
+    trueDate.setHours(time.getHours());
+    trueDate.setMinutes(time.getMinutes());
+    trueDate.setSeconds(0);
+    return trueDate;
+  }
+  
+  function validateInput() {
+    const trueDate = getTrueDate();
+    if (trueDate < new Date()) {
+      alert("Invalid date and time");
+      return false;
+    }
+    return true;
+  }
 
-  function submitHandler() {
-    createPlanInDB({ 
+  async function submitHandler() {
+    if (!validateInput()) {
+      return;
+    }
+
+    const planId = await createPlanInDB({ 
       date: dateToString(date), 
       time: time.toLocaleTimeString('en-US', {hour: 'numeric', minute: 'numeric', hour12: false}), 
       from: startLocation, 
       to: endLocation });
+
+    const trueDate = getTrueDate();
+    const notificationId = await setLocalNotification(trueDate);
+    await addAlarmToDB(planId, notificationId, trueDate);
     dismissModal();
   }
 
-  function updateHandler() {
+  async function updateHandler() {
     dismissModal();
     updatePlanInDB(planId, { 
       date: dateToString(date), 
@@ -100,6 +131,10 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
         body: "The walk details have been updated",
       });
     });
+    const trueDate = getTrueDate();
+    const notificationId = await setLocalNotification(trueDate);
+    const oldNotificationId = await updateAlarmInDB(planId, notificationId, trueDate);
+    await cancelLocalNotification(oldNotificationId);
   }
 
   function dateToString(date) {

@@ -15,7 +15,9 @@ import { AntDesign } from "@expo/vector-icons";
 import { GlobalStyles } from "../../util/constants/styles";
 import {
   deletePlanFromDB,
+  deleteAlarmFromDB,
 } from "../../firebase-files/firebaseHelper";
+import { cancelLocalNotification } from "../../components/notification/LocalNotification";
 
 export default function Community() {
   const navigation = useNavigation();
@@ -32,8 +34,10 @@ export default function Community() {
     return () => subscribe();
   }, []);
 
-  function deleteHandler(planId) {
-    deletePlanFromDB(planId);
+  async function deleteHandler(planId) {
+    await deletePlanFromDB(planId);
+    const notificationId = await deleteAlarmFromDB(planId);
+    await cancelLocalNotification(notificationId);
   }
 
   function openPlanHandler(planId) {
