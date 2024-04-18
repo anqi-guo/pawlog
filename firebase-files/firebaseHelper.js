@@ -40,7 +40,7 @@ export async function createPlanInDB(data) {
   try {
     const fullData = {
       createdBy: auth.currentUser.uid,
-      participants: [],
+      participants: [auth.currentUser.uid],
       ...data,
     };
     const docRef = await addDoc(collection(database, "plans"), fullData);

@@ -26,7 +26,7 @@ import {
 import { auth } from "../../firebase-files/firebaseSetup";
 import { sendPushNotifications } from "../notification/PushNotification";
 import { setLocalNotification, cancelLocalNotification } from "../notification/LocalNotification";
-import { get } from "firebase/database";
+import { set } from "firebase/database";
 
 export default function WalkPlanner({ visible, dismissModal, planId }) {
   const [creator, setCreator] = useState(null);
@@ -51,6 +51,8 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
         setIsEditable(plan.createdBy === auth.currentUser.uid);
         setDate(stringToDate(plan.date));
         setTime(stringToTime(plan.time));
+        setShowDatePicker(false);
+        setShowTimePicker(false);
 
         const participants = await Promise.all(
           plan.participants.map(async (userId) => {
@@ -136,6 +138,7 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
       to: endLocation
     });
     participants.forEach((participant) => {
+      participant.userId !== auth.currentUser.uid &&
       sendPushNotifications(participant.userId, {
         title: "Walk Update",
         body: "The walk details have been updated",
@@ -204,6 +207,10 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
                 style={[styles.textContent, styles.inputContent]}
                 value={startLocation}
                 onChangeText={setStartLocation}
+                onFocus={() => {
+                  setShowTimePicker(false);
+                  setShowDatePicker(false);
+                }}
               />
             ) : (
               <Text style={styles.textContent}>{startLocation}</Text>
@@ -218,6 +225,10 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
                 style={[styles.textContent, styles.inputContent]}
                 value={endLocation}
                 onChangeText={setEndLocation}
+                onFocus={() => {
+                  setShowTimePicker(false);
+                  setShowDatePicker(false);
+                }}
               />
             ) : (
               <Text style={styles.textContent}>{endLocation}</Text>
