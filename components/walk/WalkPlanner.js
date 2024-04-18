@@ -290,6 +290,7 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
             value={date || new Date()}
             mode="date"
             display="inline"
+            themeVariant="light"
             onChange={(event, selectedDate) => {
               setDate(selectedDate);
               if (Platform.OS === "android" && (event.type === "set" || event.type === "dismissed")) {
@@ -304,6 +305,7 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
             mode="time"
             display="spinner"
             is24Hour={true}
+            themeVariant="light"
             onChange={(event, selectedTime) => {
               setTime(selectedTime);
               if (Platform.OS === "android" && (event.type === "set" || event.type === "dismissed")) {
