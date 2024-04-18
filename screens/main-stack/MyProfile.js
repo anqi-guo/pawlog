@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   Image,
   Dimensions,
+  Alert,
 } from "react-native";
 import React, { useState, useEffect } from "react";
 import { GlobalStyles } from "../../util/constants/styles";
@@ -22,6 +23,8 @@ import {
 import CredentialInput from "../../components/profile/CredentialInput";
 import { deleteUser, signOut } from "firebase/auth";
 import { cancelAllScheduledNotificationsAsync } from "expo-notifications";
+import {FontAwesome} from '@expo/vector-icons';
+
 
 export default function MyProfile() {
   const displayName = auth.currentUser.displayName;
@@ -62,7 +65,44 @@ export default function MyProfile() {
       setModalVisible(true);
       return;
     } else {
-      try {
+      Alert.alert(
+        "Important",
+        "Are you sure you want to delete your account? This action cannot be undone.",
+        [
+          {
+            text: "No",
+            onPress: () => console.log("Deletion canceled by user."),
+            style: "cancel"
+          },
+          {
+            text: "Yes",
+            onPress: async () => {
+              try {
+                // Cancel all scheduled notifications
+                await cancelAllScheduledNotificationsAsync();
+                console.log('Notifications cancelled');
+    
+                // Delete user from database
+                await deleteFromDB();
+                console.log('User data deleted from database');
+    
+                // Delete user from Firebase Auth
+                deleteUser(auth.currentUser);
+                console.log('User deleted from Auth');
+    
+                // Optionally, sign out the user
+                // signOut(auth);
+                // console.log("User signed out");
+              } catch (error) {
+                console.log(error.message);
+              }
+            },
+            style: "destructive"
+          }
+        ],
+        { cancelable: true } // This allows users to tap outside the alert and cancel it
+      );
+      /* try {
         // cancel all scheduled notifications
         await cancelAllScheduledNotificationsAsync();
         console.log("Notifications cancelled");
@@ -73,7 +113,7 @@ export default function MyProfile() {
         console.log("User deleted from Auth");
       } catch (error) {
         console.log(error.message);
-      }
+      } */
     }
   }
 
