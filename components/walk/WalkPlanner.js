@@ -138,7 +138,7 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
       participant.userId !== auth.currentUser.uid &&
       sendPushNotifications(participant.userId, {
         title: "Walk Plan Update",
-        body: "The walk details have been updated",
+        body: `${dateToString(date)} ${timeToString(time)} ${startLocation} -> ${endLocation}.`,
       });
     });
     const trueDate = getTrueDate();
