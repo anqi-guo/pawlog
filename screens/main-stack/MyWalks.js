@@ -97,7 +97,7 @@ export default function MyWalks() {
                 <AntDesign
                   name={item.like ? "heart" : "hearto"}
                   size={height / 40}
-                  color={item.like ? "red" : "green"}
+                  color={item.like ? "red" : "grey"}
                 />
               </TouchableOpacity>
 
@@ -149,21 +149,21 @@ const styles = StyleSheet.create({
   },
   headerText: {
     fontSize: width / 25,
-    color: GlobalStyles.colors.secondary,
+    color: GlobalStyles.colors.dark_grey,
     fontWeight: "bold",
     marginHorizontal: 5,
     marginBottom: 10,
   },
   text: {
     fontSize: width / 30,
-    color: GlobalStyles.colors.secondary,
+    color: GlobalStyles.colors.dark_grey,
     marginHorizontal: 5,
   },
   buttonContainer: {
     flex: 1,
     flexDirection: "column",
     alignItems: "flex-end",
-    justifyContent: "space-evenly",
+    justifyContent: "space-between",
     marginRight: 10,
   },
 });

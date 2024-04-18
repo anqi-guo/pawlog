@@ -20,25 +20,70 @@ import {
   getDownloadURL,
 } from "firebase/storage";
 import { database, auth } from "./firebaseSetup";
+import { Alert } from "react-native";
 
 // CRUD
 // Create
+export async function createUserInDB(data) {
+  try {
+    const docRef = await setDoc(
+      doc(database, "users", auth.currentUser.uid),
+      data
+    );
+    console.log("User added to DB: ", docRef.id);
+  } catch (err) {
+    console.log("createUserInDB error:", err);
+  }
+}
+
+export async function createPlanInDB(data) {
+  try {
+    const fullData = {
+      createdBy: auth.currentUser.uid,
+      participants: [auth.currentUser.uid],
+      ...data,
+    };
+    const docRef = await addDoc(collection(database, "plans"), fullData);
+    console.log("Plan added to DB: ", docRef.id);
+
+    return docRef.id;
+  } catch (err) {
+    console.log("createPlanInDB error:", err);
+  }
+}
+
+export async function addRecordToUserInDB(collectionName, data) {
+  try {
+    const docRef = await addDoc(
+      collection(database, "users", auth.currentUser.uid, collectionName),
+      data
+    );
+    console.log("Record added to DB: ", docRef.id);
+  } catch (err) {
+    console.log("addRecordToUserInDB error:", err);
+  }
+}
+
 export async function writeToDB(collectionName, data) {
   try {
-    if (collectionName !== "users") {
+    if (collectionName === "users") {
+      const docRef = await setDoc(
+        doc(database, "users", auth.currentUser.uid),
+        data
+      );
+      console.log("User added to DB: ", auth.currentUser.uid);
+    } else if (collectionName === "plans") {
+      const newData = {
+        createdBy: auth.currentUser.uid,
+        ...data,
+      };
+      const docRef = await addDoc(collection(database, "plans"), newData);
+      console.log("Plan added to DB: ", docRef.id);
+    } else {
       const docRef = await addDoc(
         collection(database, "users", auth.currentUser.uid, collectionName),
         data
       );
-    } else {
-      const docRef = await setDoc(
-        doc(database, "users", auth.currentUser.uid),
-        {
-          email: auth.currentUser.email,
-          fullName: auth.currentUser.displayName,
-        }
-      );
-      console.log("User added to DB: ", auth.currentUser.uid);
     }
   } catch (err) {
     console.log("error from writeToDB: ", err);
@@ -57,6 +102,17 @@ export async function writeProfilePhotoToDB(imageURI) {
     return photoURL;
   } catch (err) {
     console.log("writeProfilePhotoToDB error:", err);
+  }
+}
+
+export async function addAlarmToDB(planId, notificationId, date) {
+  try {
+    const docRef = await setDoc(doc(database, "users", auth.currentUser.uid, "alarms", planId), {
+      date, notificationId
+    });
+    console.log("Alarm added to DB");
+  } catch (err) {
+    console.log("addAlarmToDB error:", err);
   }
 }
 
@@ -105,7 +161,6 @@ export async function getRecordsFromLastWeek(collectionName, dateAttribute) {
   ]);
 }
 
-
 export async function getWalksForToday() {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -116,20 +171,123 @@ export async function getWalksForToday() {
   return walksSnapshot.size;
 }
 
-// Update
-export async function updateToDB(collectionName, documentId, data) {
-  const docRef = doc(
-    database,
-    "users",
-    auth.currentUser.uid,
-    collectionName,
-    documentId
-  );
+export async function getPushTokenFromDB(userId) {
+  const docRef = doc(database, "users", userId);
+  try {
+    const docSnap = await getDoc(docRef);
+    return docSnap.data().pushToken;
+  } catch (err) {
+    console.log("getPushTokenFromDB error:", err);
+  }
+}
 
+export async function getPlanFromDB(planId) {
+  try {
+    const docRef = doc(database, "plans", planId);
+    const docSnap = await getDoc(docRef);
+    return docSnap.data();
+  } catch (err) {
+    console.log("getPlan error:", err);
+  }
+}
+
+export async function getUserInfoFromDB(userId) {
+  try {
+    const docRef = doc(database, "users", userId);
+    const docSnap = await getDoc(docRef);
+    return docSnap.data();
+  } catch (err) {
+    console.log("getUserInfoFromDB error:", err);
+  }
+}
+
+// Update
+export async function updateProfileImage(imageURI) {
+  try {
+    const docRef = doc(database, "users", auth.currentUser.uid);
+    await updateDoc(docRef, { profileImage: imageURI });
+  } catch (err) {
+    console.log("updateProfileImage error:", err);
+  }
+}
+
+export async function updateToDB(subcollectionName, documentId, data) {
+  let docRef;
+  if (!subcollectionName && !documentId) {
+    docRef = doc(database, "users", auth.currentUser.uid);
+  } else {
+    docRef = doc(
+      database,
+      "users",
+      auth.currentUser.uid,
+      subcollectionName,
+      documentId
+    );
+  }
   try {
     await updateDoc(docRef, data);
   } catch (err) {
     console.log("updateToDB error:", err);
+  }
+}
+
+export async function joinPlanInDB(planId, userId) {
+  try {
+    const docRef = doc(database, "plans", planId);
+    const docSnap = await getDoc(docRef);
+    const { participants } = docSnap.data();
+    if (participants) {
+      const isUserExist = participants.includes(userId);
+      if (isUserExist) {
+        Alert.alert("You have already applied to this plan");
+        return false;
+      }
+      participants.push(userId);
+      await updateDoc(docRef, { participants });
+    } else {
+      await updateDoc(docRef, { participants: [userId] });
+    }
+    console.log("User added to plan");
+    return true;
+  } catch (err) {
+    console.log("joinPlan error:", err);
+  }
+}
+
+export async function quitPlanFromDB(planId, userId) {
+  try {
+    const docRef = doc(database, "plans", planId);
+    const docSnap = await getDoc(docRef);
+    const { participants } = docSnap.data();
+    const updatedParticipants = participants.filter(
+      (participant) => participant !== userId
+    );
+    await updateDoc(docRef, { participants: updatedParticipants });
+    console.log("User quit the plan");
+  } catch (err) {
+    console.log("quitPlan error:", err);
+  }
+}
+
+export async function updatePlanInDB(planId, data) {
+  try {
+    const docRef = doc(database, "plans", planId);
+    await updateDoc(docRef, data);
+    console.log("Plan updated in DB");
+  } catch (err) {
+    console.log("updatePlan error:", err);
+  }
+}
+
+export async function updateAlarmInDB(planId, newNotificationId, newDate) {
+  try {
+    const docRef = doc(database, "users", auth.currentUser.uid, "alarms", planId);
+    const oldNotificationId = (await getDoc(docRef)).data().notificationId;
+    await updateDoc(docRef, { date: newDate, notificationId: newNotificationId });
+    console.log("Alarm updated in DB");
+    return oldNotificationId;
+  } catch (err) {
+    console.log("updateAlarm error:", err);
   }
 }
 
@@ -142,9 +300,8 @@ export async function deleteFromDB(collectionName, documentId) {
       const userDocRef = doc(database, "users", auth.currentUser.uid);
       await deleteAllSubcollections(userDocRef);
       // delete user document
-      await deleteDoc(userDocRef);
-      // delete photos of the user
-    await deletePhotosOfUser();
+      await deleteDoc(userDocRef);  
+      console.log("User deleted from DB");    
     } else {
       const docRef = doc(
         database,
@@ -162,7 +319,13 @@ export async function deleteFromDB(collectionName, documentId) {
 }
 
 export async function deleteAllSubcollections(parentDocRef) {
-  const collections = ["photos", "alarm", "notifications", "walkRecord", "spendRecord"];
+  const collections = [
+    "photos",
+    "alarms",
+    "notifications",
+    "walkRecord",
+    "spendRecord",
+  ];
   for (let collectionName of collections) {
     const subcollectionRef = collection(parentDocRef, collectionName);
     const subcollectionDocs = await getDocs(subcollectionRef);
@@ -172,19 +335,12 @@ export async function deleteAllSubcollections(parentDocRef) {
   }
 }
 
-
 export async function deleteUserFromDB() {
   try {
-    // delete subcollections
-    await deleteFromDB("photos", null);
-    await deleteFromDB("alarm", null);
-    await deleteFromDB("notifications", null);
-    await deleteFromDB("walkRecord", null);
-    await deleteFromDB("spendRecord", null)
-    // delete user document
-    const docRef = doc(database, "users", auth.currentUser.uid);
-    await deleteDoc(docRef);
-    console.log("User deleted from DB");
+    // delete all plans of the user
+    await deletePlansOfUser();
+    // delete all subcollections of the user
+    await deleteFromDB();
     // delete photos of the user
     await deletePhotosOfUser();
   } catch (err) {
@@ -209,5 +365,42 @@ export async function deletePhotosOfUser() {
     console.log("Photos deleted successfully");
   } catch (err) {
     console.log("deletePhotosOfUser error:", err);
+  }
+}
+
+export async function deletePlanFromDB(planId) {
+  try {
+    const docRef = doc(database, "plans", planId);
+    await deleteDoc(docRef);
+    console.log("Plan deleted from DB");
+  } catch (err) {
+    console.log("deletePlan error:", err);
+  }
+}
+
+export async function deleteAlarmFromDB(planId) {
+  try {
+    const docRef = doc(database, "users", auth.currentUser.uid, "alarms", planId);
+    const notificationId = (await getDoc(docRef)).data().notificationId;
+    await deleteDoc(docRef);
+    console.log("Alarm deleted from DB");
+    return notificationId;
+  } catch (err) {
+    console.log("deleteAlarm error:", err);
+  }
+}
+
+export async function deletePlansOfUser() {
+  console.log("Deleting all plans of the user")
+  try {
+    const plansRef = collection(database, "plans");
+    const q = query(plansRef, where("createdBy", "==", auth.currentUser.uid));
+    const plansSnapshot = await getDocs(q);
+    plansSnapshot.forEach(async (doc) => {
+      await deletePlanFromDB(doc.id);
+    });
+    console.log("All plans of the user deleted");
+  } catch (err) {
+    console.log("deleteAllPlansOfUser error:", err);
   }
 }

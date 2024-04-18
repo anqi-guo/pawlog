@@ -15,9 +15,9 @@ import { useNavigation } from "@react-navigation/native";
 import { TouchableOpacity } from "react-native";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../../firebase-files/firebaseSetup";
-import { writeToDB } from "../../firebase-files/firebaseHelper";
+import { writeToDB, updateToDB } from "../../firebase-files/firebaseHelper";
 import { updateProfile } from "firebase/auth";
-import { setPushNotifications } from "../../components/NotificationManager";
+import { getPushToken } from "../../components/notification/PushNotification";
 
 export default function SignUp() {
   const [fullName, setFullName] = useState("");
@@ -41,14 +41,15 @@ export default function SignUp() {
       await createUserWithEmailAndPassword(auth, email, password);
       // Navigate to the home screen
       navigation.replace("Back");
-      // Set up push notifications
-      await setPushNotifications();
+      // Set up get push token
+      const pushToken = await getPushToken();
+      //console.log("Push token:", pushToken);
       // Update user's profile with full name
       await updateProfile(auth.currentUser, {
         displayName: fullName,
       });
       // Write user's full name to the database
-      writeToDB("users");
+      writeToDB("users", { email, fullName, pushToken });
     } catch (error) {
       if (error.code === "auth/email-already-in-use") {
         alert("Email already in use");

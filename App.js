@@ -33,7 +33,7 @@ import { auth } from "./firebase-files/firebaseSetup";
 import * as Notifications from "expo-notifications";
 import { GlobalStyles } from "./util/constants/styles";
 import { Dimensions } from "react-native";
-import Setting from "./screens/main-stack/Setting";
+import Community from "./screens/main-stack/Community";
 
 const { width, height } = Dimensions.get("window");
 
@@ -77,10 +77,6 @@ function CustomDrawerContent(props) {
         />
       </View>
       <View style={{ marginBottom: height * 0.05 }}>
-      <DrawerItem
-          label="Setting"
-          onPress={() => {props.navigation.navigate("Setting")}}
-        />
         <DrawerItem
           label="Log Out"
           onPress={() => {
@@ -112,6 +108,16 @@ function OverviewTabs() {
           headerShown: false,
           tabBarIcon: ({ color, size }) => (
             <FontAwesome name="paw" color={color} size={20} />
+          ),
+        }}
+      />
+      <BottomTabs.Screen
+        name="Community"
+        component={Community}
+        options={{
+          headerShown: false,
+          tabBarIcon: ({ color, size }) => (
+            <FontAwesome name="users" color={color} size={20} />
           ),
         }}
       />
@@ -237,14 +243,7 @@ export default function App() {
         component={EditItem}
         options={{ title: "Edit Item" }}
       />
-      <Stack.Screen 
-        name="Walk Record" 
-        component={WalkRecord} 
-      />
-      <Stack.Screen 
-        name="Setting" 
-        component={Setting} 
-      />
+      <Stack.Screen name="Walk Record" component={WalkRecord} />
     </>
   );
 

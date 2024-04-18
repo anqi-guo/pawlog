@@ -54,17 +54,17 @@
         "expo-font",
         {
           "fonts": [
-            "./assets/fonts/Mallkis.ttf", 
+            "./assets/fonts/Mallkis.ttf",
             "./assets/fonts/Roboto-Bold.ttf"
           ]
         }
       ]
     ],
+    "owner": "anqiguo",
     "extra": {
       "eas": {
-        "projectId": "c9a68873-6ace-4242-80cf-0f9a67cc7ed9"
+        "projectId": "e6dab993-f9d0-44e3-b78f-3e5ec1cef78d"
       }
-    },
-    "owner": "anqiguo"
+    }
   }
 }

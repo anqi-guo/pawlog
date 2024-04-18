@@ -4,9 +4,7 @@ import {
   View,
   TouchableOpacity,
   Image,
-  TouchableHighlight,
-  TouchableWithoutFeedback,
-  Dimensions
+  Dimensions,
 } from "react-native";
 import React, { useState, useEffect } from "react";
 import { GlobalStyles } from "../../util/constants/styles";
@@ -14,12 +12,15 @@ import { auth } from "../../firebase-files/firebaseSetup";
 import { updateProfile } from "firebase/auth";
 import PressableButton from "../../util/UI/PressableButton";
 import { ButtonStyles } from "../../util/constants/buttonStyles";
-import { deleteFromDB } from "../../firebase-files/firebaseHelper";
 import * as ImagePicker from "expo-image-picker";
 import { useNavigation } from "@react-navigation/native";
-import { writeProfilePhotoToDB } from "../../firebase-files/firebaseHelper";
+import {
+  deleteUserFromDB,
+  updateProfileImage,
+  writeProfilePhotoToDB,
+} from "../../firebase-files/firebaseHelper";
 import CredentialInput from "../../components/profile/CredentialInput";
-import { deleteUser } from "firebase/auth";
+import { deleteUser, signOut } from "firebase/auth";
 import { cancelAllScheduledNotificationsAsync } from "expo-notifications";
 
 export default function MyProfile() {
@@ -66,12 +67,10 @@ export default function MyProfile() {
         await cancelAllScheduledNotificationsAsync();
         console.log("Notifications cancelled");
         // delete user from database
-        await deleteFromDB();
+        await deleteUserFromDB();
         // delete user from auth
         deleteUser(auth.currentUser);
         console.log("User deleted from Auth");
-        // signOut(auth);
-        // console.log("User signed out");
       } catch (error) {
         console.log(error.message);
       }
@@ -83,11 +82,13 @@ export default function MyProfile() {
     if (image !== auth.currentUser.photoURL) {
       try {
         const photoURL = await writeProfilePhotoToDB(image);
+        console.log("Photo URL:", photoURL);
+        await updateProfileImage(photoURL);
         await updateProfile(auth.currentUser, { photoURL: photoURL });
       } catch (error) {
         console.log(error.message);
       }
-    } 
+    }
   }
 
   return (
@@ -97,7 +98,7 @@ export default function MyProfile() {
         dismissModal={() => setModalVisible(false)}
         reauthenticateUser={() => setIsAuthenticated(true)}
       />
-      <TouchableOpacity 
+      <TouchableOpacity
         onPress={pressImageHandler}
         style={styles.imageContainer}
       >
@@ -135,17 +136,17 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   imageContainer: {
-    flex: .4,
+    flex: 0.4,
     alignSelf: "center",
-    marginTop: height *.05,
+    marginTop: height * 0.05,
   },
   image: {
-    borderRadius: width * .3, // Make the image circular
-    width: width * .6,
-    height: width * .6,
+    borderRadius: width * 0.3, // Make the image circular
+    width: width * 0.6,
+    height: width * 0.6,
   },
   infoContainer: {
-    flex: .3,
+    flex: 0.3,
     marginVertical: 10,
     marginHorizontal: 30,
   },
@@ -162,7 +163,7 @@ const styles = StyleSheet.create({
     color: GlobalStyles.colors.dark_grey,
   },
   buttonContainer: {
-    flex: .3,
+    flex: 0.3,
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-evenly",
