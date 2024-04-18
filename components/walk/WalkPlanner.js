@@ -28,7 +28,7 @@ import { sendPushNotifications } from "../notification/PushNotification";
 import { setLocalNotification, cancelLocalNotification } from "../notification/LocalNotification";
 import { set } from "firebase/database";
 
-export default function WalkPlanner({ visible, dismissModal, plan }) {
+export default function WalkPlanner({ visible, dismissModal, planId }) {
   const [creator, setCreator] = useState(null);
   const [startLocation, setStartLocation] = useState(null);
   const [endLocation, setEndLocation] = useState(null);
@@ -41,23 +41,24 @@ export default function WalkPlanner({ visible, dismissModal, plan }) {
   const [date, setDate] = useState(null);
 
   useEffect(() => {
-    if (plan) {
-      setCreator(plan.createdBy);
-      setStartLocation(plan.from);
-      setEndLocation(plan.to);
-      setIsEditable(plan.createdBy === auth.currentUser.uid);
-      setDate(stringToDate(plan.date));
-      setTime(stringToTime(plan.time));
+    if (planId) {
+      getPlanFromDB(planId).then((plan) => {
+        setCreator(plan.createdBy);
+        setStartLocation(plan.from);
+        setEndLocation(plan.to);
+        setIsEditable(plan.createdBy === auth.currentUser.uid);
+        setDate(stringToDate(plan.date));
+        setTime(stringToTime(plan.time));
+        setIsParticipant(plan.participants.includes(auth.currentUser.uid));
 
-      const participants = plan.participants.map((userId) => {
-        const user = getUserInfoFromDB(userId);
-        return { userId: userId, userImage: user.profileImage };
+        const participants = plan.participants.map((userId) => {
+          const user = getUserInfoFromDB(userId);
+          return { userId: userId, userImage: user.profileImage };
+        });
+        setParticipants(participants);
       });
-      setParticipants(participants);
-
-      setIsParticipant(plan.participants.includes(auth.currentUser.uid));
-    } 
-  }, [plan]);
+    }
+  }, [planId]);
 
   function removeContent() {
     setStartLocation(null);
@@ -268,7 +269,7 @@ export default function WalkPlanner({ visible, dismissModal, plan }) {
             )}
           </View>
           
-          {plan && (
+          {planId && (
           <View style={styles.inputContainer}>
             <View style={styles.inputLabel}>
               <Text>Who</Text>
@@ -325,7 +326,7 @@ export default function WalkPlanner({ visible, dismissModal, plan }) {
         </View>
 
         {isEditable ? ( // if the user is the creator of the plan
-          plan ? ( // if the plan is already created
+          planId ? ( // if the plan is already created
             <View style={styles.bottomContainer}>
               <TouchableOpacity onPress={updateHandler}>
                 <Text>Update</Text>

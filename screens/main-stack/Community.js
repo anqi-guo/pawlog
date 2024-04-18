@@ -25,7 +25,7 @@ import { set } from "firebase/database";
 export default function Community() {
   const [showModal, setShowModal] = useState(false);
   const [plans, setPlans] = useState([]);
-  const [plan, setPlan] = useState(null);
+  const [planId, setPlanId] = useState(null);
 
   useEffect(() => {
     const subscribe = onSnapshot(collection(database, "plans"), (snapshot) => {
@@ -54,19 +54,18 @@ export default function Community() {
   }
   
   async function openPlanHandler(planId) {
-    const plan = await getPlanFromDB(planId);
-    setPlan(plan);
+    setPlanId(planId);
     setShowModal(true);
   }
 
   function newPlanHandler() {
-    setPlan(null);
+    setPlanId(null);
     setShowModal(true);
   }
 
   function dismissModal() {
     setShowModal(false);
-    setPlan(null);
+    setPlanId(null);
   }
 
   return (
@@ -74,7 +73,7 @@ export default function Community() {
       <WalkPlanner
         visible={showModal}
         dismissModal={dismissModal}
-        plan={plan}
+        planId={planId}
       />
       <FlatList
         data={plans}
