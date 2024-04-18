@@ -104,7 +104,7 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
     if (!validateInput()) {
       return;
     }
-
+    dismissModal();
     const planId = await createPlanInDB({ 
       date: dateToString(date), 
       time: timeToString(time), 
@@ -114,14 +114,12 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
     const trueDate = getTrueDate();
     const notificationId = await setLocalNotification(trueDate);
     await addAlarmToDB(planId, notificationId, trueDate);
-    dismissModal();
   }
 
   async function updateHandler() {
     if (!validateInput()) {
       return;
     }
-
     dismissModal();
     updatePlanInDB(planId, { 
       date: dateToString(date), 
