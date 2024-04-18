@@ -118,6 +118,10 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
   }
 
   async function updateHandler() {
+    if (!validateInput()) {
+      return;
+    }
+
     dismissModal();
     updatePlanInDB(planId, { 
       date: dateToString(date), 

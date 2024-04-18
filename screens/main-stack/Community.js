@@ -68,10 +68,9 @@ export default function Community() {
             style={styles.planContainer}
             onPress={() => openPlanHandler(item.id)}
           >
-            <View>
-              <Text>Time: {item.date} {item.time}</Text>
-              <Text>From: {item.from}</Text>
-              <Text>To: {item.to}</Text>
+            <View style={styles.planTextContainer}>
+              <Text>{item.date} {item.time}</Text>
+              <Text>{item.from}{' -> '}{item.to}</Text>
             </View>
             {item.createdBy !== auth.currentUser.uid ? (
               item.participants.includes(auth.currentUser.uid) ? (
@@ -120,7 +119,8 @@ const styles = StyleSheet.create({
     padding: 10,
     margin: 10,
     borderRadius: 5,
-    backgroundColor: "lightgrey",
+    backgroundColor: "white",
+    height: height * 0.1,
   },
   existingPlanButton: {
     padding: 5,
@@ -140,5 +140,9 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     alignItems: "center",
     justifyContent: "center",
+  },
+  planTextContainer: {
+    flex:1,
+    justifyContent: "space-between"
   },
 });
