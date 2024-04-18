@@ -65,9 +65,9 @@ export default function Community() {
             onPress={() => openPlanHandler(item.id)}
           >
             <View>
-              <Text>Time: {item.time}</Text>
-              <Text>From: {item.startLocation}</Text>
-              <Text>To: {item.endLocation}</Text>
+              <Text>Time: {item.date} {item.time}</Text>
+              <Text>From: {item.from}</Text>
+              <Text>To: {item.to}</Text>
             </View>
             {item.createdBy !== auth.currentUser.uid ? (
               item.participants.includes(auth.currentUser.uid) ? (

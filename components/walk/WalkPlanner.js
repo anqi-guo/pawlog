@@ -5,10 +5,10 @@ import {
   Dimensions,
   TextInput,
   Modal,
-  ScrollView,
   TouchableOpacity,
   FlatList,
   Image,
+  Platform,
 } from "react-native";
 import React, { useEffect, useState } from "react";
 import DateTimePicker from "@react-native-community/datetimepicker";
@@ -22,17 +22,18 @@ import {
 } from "../../firebase-files/firebaseHelper";
 import { auth } from "../../firebase-files/firebaseSetup";
 import { sendPushNotifications } from "../../components/notification/PushNotification";
-import { onSnapshot, doc } from "firebase/firestore";
-import { database } from "../../firebase-files/firebaseSetup";
 
 export default function WalkPlanner({ visible, dismissModal, planId }) {
   const [creator, setCreator] = useState(null);
-  const [time, setTime] = useState(null);
   const [startLocation, setStartLocation] = useState(null);
   const [endLocation, setEndLocation] = useState(null);
   const [participants, setParticipants] = useState([]);
   const [isEditable, setIsEditable] = useState(true);
   const [isParticipant, setIsParticipant] = useState(false);
+  const [showTimePicker, setShowTimePicker] = useState(false);
+  const [showDatePicker, setShowDatePicker] = useState(false);
+  const [time, setTime] = useState(null);
+  const [date, setDate] = useState(null);
 
   useEffect(() => {
     async function getPlan() {
@@ -40,10 +41,11 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
         const plan = await getPlanFromDB(planId);
 
         setCreator(plan.createdBy);
-        setTime(plan.time);
-        setStartLocation(plan.startLocation);
-        setEndLocation(plan.endLocation);
+        setStartLocation(plan.from);
+        setEndLocation(plan.to);
         setIsEditable(plan.createdBy === auth.currentUser.uid);
+        setDate(stringToDate(plan.date));
+        setTime(stringToTime(plan.time));
 
         const participants = await Promise.all(
           plan.participants.map(async (userId) => {
@@ -60,32 +62,63 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
     }
     if (!planId) {
       setCreator(null);
+      setDate(null);
       setTime(null);
       setStartLocation(null);
       setEndLocation(null);
       setIsEditable(true);
       setParticipants([]);
       setIsParticipant(false);
+      setShowTimePicker(false);
+      setShowDatePicker(false);
     } else {
       getPlan();
     }
   }, [planId]);
 
+
   function submitHandler() {
-    console.log("Submitted time:", time);
-    createPlanInDB({ time, startLocation, endLocation });
+    createPlanInDB({ 
+      date: dateToString(date), 
+      time: time.toLocaleTimeString('en-US', {hour: 'numeric', minute: 'numeric', hour12: false}), 
+      from: startLocation, 
+      to: endLocation });
     dismissModal();
   }
 
   function updateHandler() {
     dismissModal();
-    updatePlanInDB(planId, { time, startLocation, endLocation });
+    updatePlanInDB(planId, { 
+      date: dateToString(date), 
+      time: time.toLocaleTimeString('en-US', {hour: 'numeric', minute: 'numeric', hour12: false}), 
+      from: startLocation, 
+      to: endLocation
+    });
     participants.forEach((participant) => {
       sendPushNotifications(participant.userId, {
         title: "Walk Update",
         body: "The walk details have been updated",
       });
     });
+  }
+
+  function dateToString(date) {
+    const year = date.getFullYear();
+    const month = date.getMonth() + 1;
+    const day = date.getDate();
+    return `${year}-${month}-${day}`;
+  }
+
+  function stringToDate(dateString) {
+    const [year, month, day] = dateString.split("-");
+    return new Date(year, month - 1, day);
+  }
+
+  function stringToTime(timeString) {
+    const [hours, minutes] = timeString.split(":");
+    const time = new Date();
+    time.setHours(hours, minutes);
+    return time;
   }
 
   function updateParticipantHandler() {
@@ -106,38 +139,68 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
       <View style={styles.modalContainer}>
         <View style={styles.topContainer}>
           <View style={styles.inputContainer}>
-            <Text style={styles.inputLabel}>From</Text>
+            <View style={styles.inputLabel}>
+              <Text>From</Text>
+            </View>
             <TextInput
               style={styles.inputContent}
-              placeholder="From Where?"
               value={startLocation}
               onChangeText={setStartLocation}
               editable={isEditable}
             />
           </View>
           <View style={styles.inputContainer}>
-            <Text style={styles.inputLabel}>To</Text>
+            <View style={styles.inputLabel}>
+              <Text>To</Text>
+            </View>
             <TextInput
               style={styles.inputContent}
-              placeholder="To Where?"
               value={endLocation}
               onChangeText={setEndLocation}
               editable={isEditable}
             />
           </View>
           <View style={styles.inputContainer}>
-            <Text style={styles.inputLabel}>When</Text>
-            <TextInput
-              style={styles.inputContent}
-              placeholder="When?"
-              value={time}
-              onChangeText={setTime}
-              editable={isEditable}
-            />
+            <View style={styles.inputLabel}>
+              <Text>When</Text>
+            </View>
+            <View style={styles.inputContent}>
+              <TouchableOpacity
+                onPress={() => {
+                  setShowDatePicker(!showDatePicker);
+                  setShowTimePicker(false);
+                }}
+              >
+                <View style={styles.dateContent}>
+                {date ? (
+                    <Text>{dateToString(date)}</Text>
+                  ) : (
+                    <Text style={{color:"grey"}}>Date</Text>
+                  )}
+                </View>
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => {
+                  setShowTimePicker(!showTimePicker);
+                  setShowDatePicker(false);
+                }}
+              >
+                <View style={styles.dateContent}>
+                  {time ? (
+                    <Text>{time.toLocaleTimeString('en-US', {hour: 'numeric', minute: 'numeric', hour12: false})}</Text>
+                  ) : (
+                    <Text style={{color:"grey"}}>Time</Text>
+                  )}
+                </View>
+              </TouchableOpacity>
+            </View>
           </View>
+          
           {planId && (
           <View style={styles.inputContainer}>
-            <Text style={styles.inputLabel}>Who</Text>
+            <View style={styles.inputLabel}>
+              <Text>Who</Text>
+            </View>
             <FlatList
               data={participants}
               renderItem={({ item }) => (
@@ -157,10 +220,39 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
           </View>
           )}
         </View>
+        <View style={styles.middleContainer}>
+        {showDatePicker && (
+          <DateTimePicker
+            value={date || new Date()}
+            mode="date"
+            display="inline"
+            onChange={(event, selectedDate) => {
+              setDate(selectedDate);
+              if (Platform.OS === "android" && (event.type === "set" || event.type === "dismissed")) {
+                setShowDatePicker(false);
+              }
+            }}
+          />
+        )}
+        {showTimePicker && (
+          <DateTimePicker
+            value={time || new Date()}
+            mode="time"
+            display="spinner"
+            is24Hour={true}
+            onChange={(event, selectedTime) => {
+              setTime(selectedTime);
+              if (Platform.OS === "android" && (event.type === "set" || event.type === "dismissed")) {
+                setShowTimePicker(false);
+              }
+            }}
+          />
+        )}
+        </View>
 
         {isEditable ? ( // if the user is the creator of the plan
           planId ? ( // if the plan is already created
-            <View style={styles.buttonContainer}>
+            <View style={styles.bottomContainer}>
               <TouchableOpacity onPress={updateHandler}>
                 <Text>Update</Text>
               </TouchableOpacity>
@@ -169,7 +261,7 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
               </TouchableOpacity>
             </View>
           ) : (
-            <View style={styles.buttonContainer}>
+            <View style={styles.bottomContainer}>
               <TouchableOpacity onPress={submitHandler}>
                 <Text>Submit</Text>
               </TouchableOpacity>
@@ -179,7 +271,7 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
             </View>
           )
         ) : (
-          <View style={styles.buttonContainer}>
+          <View style={styles.bottomContainer}>
             <TouchableOpacity onPress={updateParticipantHandler}>
               {isParticipant ? <Text>Quit</Text> : <Text>Join</Text>}
             </TouchableOpacity>
@@ -210,18 +302,16 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   inputLabel: {
-    width: "20%",
+    width: width * 0.15,
+    mariginRight: 10,
   },
   inputContent: {
-    width: "80%",
-    borderBottomWidth: 1,
-    padding: 10,
-    justifyContent: "center",
-  },
-  buttonContainer: {
     flexDirection: "row",
     justifyContent: "space-around",
-    width: "100%",
+    width: width * 0.7,
+    borderBottomWidth: 1,
+    borderBottomColor: "black",
+    padding: 10,
   },
   listContainer: {
     margin: 10,
@@ -230,5 +320,19 @@ const styles = StyleSheet.create({
     width: 50,
     height: 50,
     borderRadius: 25,
+  },
+  topContainer: {
+    flex: .3
+  },
+  middleContainer: {
+    flex: .6,
+    justifyContent: "center",
+  },
+  bottomContainer: {
+    flex: .1,
+    flexDirection: "row",
+    justifyContent: "space-around",
+    alignItems: "center",
+    width: "100%",
   },
 });
