@@ -8,9 +8,13 @@ import { getSunday } from "../../util/helper";
 
 export default function SpendReport() {
   const [data, setData] = useState([]);
+  const [weekRange, setWeekRange] = useState('');
 
   useEffect(() => {
     const startDate = getSunday();
+    const endDate = new Date(startDate.getTime() + 6 * 24 * 60 * 60 * 1000); // Adding 6 days to start date
+    setWeekRange(`${startDate.toLocaleDateString()} - ${endDate.toLocaleDateString()}`);
+
     const q = query(
       collection(database, "users", auth.currentUser.uid, "spendRecord"),
       where("date", ">=", startDate)
@@ -53,6 +57,7 @@ export default function SpendReport() {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Weekly Spending</Text>
+      <Text style={styles.weekRange}>{weekRange}</Text>
       <PieChartComponent data={data} />
     </View>
   );
@@ -76,7 +81,13 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     textAlign: "center",
     marginTop: 20,
-    marginBottom: 30,
+    marginBottom: 10,
+    color: GlobalStyles.colors.dark_grey,
+  },
+  weekRange: {
+    fontSize: width / 30,
+    textAlign: "center",
+    marginBottom: 20,
     color: GlobalStyles.colors.dark_grey,
   },
 });
