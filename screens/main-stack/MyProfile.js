@@ -146,19 +146,25 @@ export default function MyProfile() {
           source={image ? { uri: image } : require("../../assets/logo.png")}
           style={styles.image}
         />
+        <View style={styles.cameraLogo}>
+          <FontAwesome
+            name="camera"
+            color={GlobalStyles.colors.secondary}
+            size={25}
+          />
+        </View>
       </TouchableOpacity>
       <View style={styles.infoContainer}>
-        <Text style={styles.secondary_title}>User Name</Text>
-        <Text style={styles.content}>{displayName}</Text>
-        <Text style={styles.secondary_title}>Email</Text>
-        <Text style={styles.content}>{email}</Text>
+        <View style={styles.infoSection}>
+          <Text style={styles.secondary_title}>User Name: </Text>
+          <Text style={styles.content}>{displayName}</Text>
+        </View>
+        <View style={styles.infoSection}>
+          <Text style={styles.secondary_title}>Email: </Text>
+          <Text style={styles.content}>{email}</Text>
+        </View>
       </View>
       <View style={styles.buttonContainer}>
-        <PressableButton
-          customStyle={ButtonStyles.saveButton}
-          onPressFunction={updateHandler}
-          children={"Update"}
-        />
         <PressableButton
           customStyle={ButtonStyles.cancelButton}
           onPressFunction={deleteHandler}
@@ -189,6 +195,13 @@ const styles = StyleSheet.create({
     flex: 0.3,
     marginVertical: 10,
     marginHorizontal: 30,
+    alignItems: 'center',
+  },
+  infoSection: {
+    flexDirection: 'row',
+    marginVertical: 10,
+    marginHorizontal: 50,
+    alignItems: 'center',
   },
   secondary_title: {
     fontSize: 16,
@@ -197,7 +210,6 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
   },
   content: {
-    backgroundColor: "white",
     padding: 10,
     fontSize: 14,
     color: GlobalStyles.colors.dark_grey,
@@ -218,4 +230,9 @@ const styles = StyleSheet.create({
     color: "white",
     textAlign: "center",
   },
+  cameraLogo: {
+    position: 'absolute', // Position absolutely to place it over the image
+    bottom: 25,
+    right: 20,
+  }
 });
