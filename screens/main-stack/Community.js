@@ -5,7 +5,6 @@ import {
   TouchableOpacity,
   FlatList,
   Dimensions,
-  Keyboard
 } from "react-native";
 import React, { useEffect, useState } from "react";
 import { useNavigation } from "@react-navigation/native";
@@ -17,8 +16,10 @@ import { GlobalStyles } from "../../util/constants/styles";
 import {
   deletePlanFromDB,
   deleteAlarmFromDB,
+  getPlanFromDB
 } from "../../firebase-files/firebaseHelper";
 import { cancelLocalNotification } from "../../components/notification/LocalNotification";
+import { sendPushNotifications } from "../../components/notification/PushNotification";
 
 export default function Community() {
   const navigation = useNavigation();
@@ -36,11 +37,24 @@ export default function Community() {
   }, []);
 
   async function deleteHandler(planId) {
+    
+    const plan = await getPlanFromDB(planId);
+    console.log(plan.participants);
+    plan.participants.forEach((participant) => {
+      participant !== auth.currentUser.uid &&
+      sendPushNotifications(
+        participant,{
+          title: "Walk Plan Cancelled",
+          body: `Plan details: ${plan.date} ${plan.time} ${plan.from} -> ${plan.to}.`
+        }
+      );
+    })
+
     await deletePlanFromDB(planId);
     const notificationId = await deleteAlarmFromDB(planId);
     await cancelLocalNotification(notificationId);
   }
-
+  
   function openPlanHandler(planId) {
     setPlanId(planId);
     setShowModal(true);

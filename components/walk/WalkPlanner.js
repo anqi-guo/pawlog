@@ -26,7 +26,6 @@ import {
 import { auth } from "../../firebase-files/firebaseSetup";
 import { sendPushNotifications } from "../notification/PushNotification";
 import { setLocalNotification, cancelLocalNotification } from "../notification/LocalNotification";
-import { set } from "firebase/database";
 
 export default function WalkPlanner({ visible, dismissModal, planId }) {
   const [creator, setCreator] = useState(null);
