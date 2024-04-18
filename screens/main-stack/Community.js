@@ -45,7 +45,7 @@ export default function Community() {
       sendPushNotifications(
         participant,{
           title: "Walk Plan Cancelled",
-          body: `Plan details: ${plan.date} ${plan.time} ${plan.from} -> ${plan.to}.`
+          body: `${plan.date} ${plan.time} ${plan.from} -> ${plan.to}.`
         }
       );
     })
