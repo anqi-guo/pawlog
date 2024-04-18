@@ -107,7 +107,7 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
 
     const planId = await createPlanInDB({ 
       date: dateToString(date), 
-      time: time.toLocaleTimeString('en-US', {hour: 'numeric', minute: 'numeric', hour12: false}), 
+      time: timeToString(time), 
       from: startLocation, 
       to: endLocation });
 
@@ -125,7 +125,7 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
     dismissModal();
     updatePlanInDB(planId, { 
       date: dateToString(date), 
-      time: time.toLocaleTimeString('en-US', {hour: 'numeric', minute: 'numeric', hour12: false}), 
+      time: timeToString(time), 
       from: startLocation, 
       to: endLocation
     });
@@ -142,10 +142,22 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
   }
 
   function dateToString(date) {
+    if (!date) {
+      return null;
+    }
     const year = date.getFullYear();
     const month = date.getMonth() + 1;
     const day = date.getDate();
     return `${year}-${month}-${day}`;
+  }
+
+  function timeToString(time) {
+    if (!time) {
+      return null;
+    }
+    const hours = time.getHours();
+    const minutes = time.getMinutes();
+    return `${hours}:${minutes}`;
   }
 
   function stringToDate(dateString) {
@@ -233,7 +245,7 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
                 >
                   <View>
                     {time ? (
-                      <Text>{time.toLocaleTimeString('en-US', {hour: 'numeric', minute: 'numeric', hour12: false})}</Text>
+                      <Text>{timeToString(time)}</Text>
                     ) : (
                       <Text style={{color:"grey"}}>Time</Text>
                     )}
@@ -242,7 +254,7 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
               </View>
             ) : (
               <Text style={styles.textContent}>
-                {dateToString(date)} {time.toLocaleTimeString('en-US', {hour: 'numeric', minute: 'numeric', hour12: false})}
+                {dateToString(date)} {timeToString(time)}
               </Text>
             )}
           </View>
