@@ -168,7 +168,7 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
     }
     sendPushNotifications(creator, {
       title: "Walk Update",
-      body: `${auth.currentUser.displayName} updated your walk!`,
+      body: isParticipant ? `${auth.currentUser.displayName} quit your walk!` : `${auth.currentUser.displayName} joined your walk!`,
     });
     dismissModal();
   }
@@ -181,58 +181,70 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
             <View style={styles.inputLabel}>
               <Text>From</Text>
             </View>
-            <TextInput
-              style={styles.inputContent}
-              value={startLocation}
-              onChangeText={setStartLocation}
-              editable={isEditable}
-            />
+            {isEditable ? (
+              <TextInput
+                style={[styles.textContent, styles.inputContent]}
+                value={startLocation}
+                onChangeText={setStartLocation}
+              />
+            ) : (
+              <Text style={styles.textContent}>{startLocation}</Text>
+            )}
           </View>
           <View style={styles.inputContainer}>
             <View style={styles.inputLabel}>
               <Text>To</Text>
             </View>
-            <TextInput
-              style={styles.inputContent}
-              value={endLocation}
-              onChangeText={setEndLocation}
-              editable={isEditable}
-            />
+            {isEditable ? (
+              <TextInput
+                style={[styles.textContent, styles.inputContent]}
+                value={endLocation}
+                onChangeText={setEndLocation}
+              />
+            ) : (
+              <Text style={styles.textContent}>{endLocation}</Text>
+            )}
           </View>
           <View style={styles.inputContainer}>
             <View style={styles.inputLabel}>
               <Text>When</Text>
             </View>
-            <View style={styles.inputContent}>
-              <TouchableOpacity
-                onPress={() => {
-                  setShowDatePicker(!showDatePicker);
-                  setShowTimePicker(false);
-                }}
-              >
-                <View style={styles.dateContent}>
-                {date ? (
-                    <Text>{dateToString(date)}</Text>
-                  ) : (
-                    <Text style={{color:"grey"}}>Date</Text>
-                  )}
-                </View>
-              </TouchableOpacity>
-              <TouchableOpacity
-                onPress={() => {
-                  setShowTimePicker(!showTimePicker);
-                  setShowDatePicker(false);
-                }}
-              >
-                <View style={styles.dateContent}>
-                  {time ? (
-                    <Text>{time.toLocaleTimeString('en-US', {hour: 'numeric', minute: 'numeric', hour12: false})}</Text>
-                  ) : (
-                    <Text style={{color:"grey"}}>Time</Text>
-                  )}
-                </View>
-              </TouchableOpacity>
-            </View>
+            {isEditable ? (
+              <View style={[styles.textContent, styles.inputContent]}>
+                <TouchableOpacity
+                  onPress={() => {
+                    setShowDatePicker(!showDatePicker);
+                    setShowTimePicker(false);
+                  }}
+                >
+                  <View>
+                  {date ? (
+                      <Text>{dateToString(date)}</Text>
+                    ) : (
+                      <Text style={{color:"grey"}}>Date</Text>
+                    )}
+                  </View>
+                </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => {
+                    setShowTimePicker(!showTimePicker);
+                    setShowDatePicker(false);
+                  }}
+                >
+                  <View>
+                    {time ? (
+                      <Text>{time.toLocaleTimeString('en-US', {hour: 'numeric', minute: 'numeric', hour12: false})}</Text>
+                    ) : (
+                      <Text style={{color:"grey"}}>Time</Text>
+                    )}
+                  </View>
+                </TouchableOpacity>
+              </View>
+            ) : (
+              <Text style={styles.textContent}>
+                {dateToString(date)} {time.toLocaleTimeString('en-US', {hour: 'numeric', minute: 'numeric', hour12: false})}
+              </Text>
+            )}
           </View>
           
           {planId && (
@@ -345,11 +357,13 @@ const styles = StyleSheet.create({
     mariginRight: 10,
   },
   inputContent: {
+    borderBottomWidth: 1,
+    borderBottomColor: "black",
+  },
+  textContent: {
     flexDirection: "row",
     justifyContent: "space-around",
     width: width * 0.7,
-    borderBottomWidth: 1,
-    borderBottomColor: "black",
     padding: 10,
   },
   listContainer: {
