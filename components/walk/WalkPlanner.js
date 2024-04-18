@@ -26,8 +26,9 @@ import {
 import { auth } from "../../firebase-files/firebaseSetup";
 import { sendPushNotifications } from "../notification/PushNotification";
 import { setLocalNotification, cancelLocalNotification } from "../notification/LocalNotification";
+import { set } from "firebase/database";
 
-export default function WalkPlanner({ visible, dismissModal, planId }) {
+export default function WalkPlanner({ visible, dismissModal, plan }) {
   const [creator, setCreator] = useState(null);
   const [startLocation, setStartLocation] = useState(null);
   const [endLocation, setEndLocation] = useState(null);
@@ -40,47 +41,35 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
   const [date, setDate] = useState(null);
 
   useEffect(() => {
-    async function getPlan() {
-      try {
-        const plan = await getPlanFromDB(planId);
+    if (plan) {
+      setCreator(plan.createdBy);
+      setStartLocation(plan.from);
+      setEndLocation(plan.to);
+      setIsEditable(plan.createdBy === auth.currentUser.uid);
+      setDate(stringToDate(plan.date));
+      setTime(stringToTime(plan.time));
 
-        setCreator(plan.createdBy);
-        setStartLocation(plan.from);
-        setEndLocation(plan.to);
-        setIsEditable(plan.createdBy === auth.currentUser.uid);
-        setDate(stringToDate(plan.date));
-        setTime(stringToTime(plan.time));
-        setShowDatePicker(false);
-        setShowTimePicker(false);
+      const participants = plan.participants.map((userId) => {
+        const user = getUserInfoFromDB(userId);
+        return { userId: userId, userImage: user.profileImage };
+      });
+      setParticipants(participants);
 
-        const participants = await Promise.all(
-          plan.participants.map(async (userId) => {
-            const user = await getUserInfoFromDB(userId);
-            return { userId: userId, userImage: user.profileImage };
-          })
-        );
-        setParticipants(participants);
+      setIsParticipant(plan.participants.includes(auth.currentUser.uid));
+    } 
+  }, [plan]);
 
-        setIsParticipant(plan.participants.includes(auth.currentUser.uid));
-      } catch (err) {
-        console.log("getPlan error:", err);
-      }
-    }
-    if (!planId) {
-      setCreator(null);
-      setDate(null);
-      setTime(null);
-      setStartLocation(null);
-      setEndLocation(null);
-      setIsEditable(true);
-      setParticipants([]);
-      setIsParticipant(false);
-      setShowTimePicker(false);
-      setShowDatePicker(false);
-    } else {
-      getPlan();
-    }
-  }, [planId]);
+  function removeContent() {
+    setStartLocation(null);
+    setEndLocation(null);
+    setDate(null);
+    setTime(null);
+    setParticipants([]);
+    setIsEditable(true);
+    setIsParticipant(false);
+    setShowTimePicker(false);
+    setShowDatePicker(false);
+  }
 
   function getTrueDate() {
     const trueDate = new Date();
@@ -114,6 +103,7 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
       return;
     }
     dismissModal();
+    removeContent();
     const planId = await createPlanInDB({ 
       date: dateToString(date), 
       time: timeToString(time), 
@@ -130,6 +120,7 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
       return;
     }
     dismissModal();
+    removeContent();
     updatePlanInDB(planId, { 
       date: dateToString(date), 
       time: timeToString(time), 
@@ -277,7 +268,7 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
             )}
           </View>
           
-          {planId && (
+          {plan && (
           <View style={styles.inputContainer}>
             <View style={styles.inputLabel}>
               <Text>Who</Text>
@@ -334,7 +325,7 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
         </View>
 
         {isEditable ? ( // if the user is the creator of the plan
-          planId ? ( // if the plan is already created
+          plan ? ( // if the plan is already created
             <View style={styles.bottomContainer}>
               <TouchableOpacity onPress={updateHandler}>
                 <Text>Update</Text>

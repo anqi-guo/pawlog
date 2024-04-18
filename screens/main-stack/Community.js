@@ -20,24 +20,22 @@ import {
 } from "../../firebase-files/firebaseHelper";
 import { cancelLocalNotification } from "../../components/notification/LocalNotification";
 import { sendPushNotifications } from "../../components/notification/PushNotification";
+import { set } from "firebase/database";
 
 export default function Community() {
-  const navigation = useNavigation();
   const [showModal, setShowModal] = useState(false);
   const [plans, setPlans] = useState([]);
-  const [planId, setPlanId] = useState(null);
+  const [plan, setPlan] = useState(null);
 
   useEffect(() => {
     const subscribe = onSnapshot(collection(database, "plans"), (snapshot) => {
       const plans = snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
       setPlans(plans);
-      //console.log("Plans:", plans);
     });
     return () => subscribe();
   }, []);
 
   async function deleteHandler(planId) {
-    
     const plan = await getPlanFromDB(planId);
     console.log(plan.participants);
     plan.participants.forEach((participant) => {
@@ -55,18 +53,20 @@ export default function Community() {
     await cancelLocalNotification(notificationId);
   }
   
-  function openPlanHandler(planId) {
-    setPlanId(planId);
+  async function openPlanHandler(planId) {
+    const plan = await getPlanFromDB(planId);
+    setPlan(plan);
     setShowModal(true);
   }
 
   function newPlanHandler() {
+    setPlan(null);
     setShowModal(true);
   }
 
   function dismissModal() {
     setShowModal(false);
-    setPlanId(null);
+    setPlan(null);
   }
 
   return (
@@ -74,7 +74,7 @@ export default function Community() {
       <WalkPlanner
         visible={showModal}
         dismissModal={dismissModal}
-        planId={planId}
+        plan={plan}
       />
       <FlatList
         data={plans}
