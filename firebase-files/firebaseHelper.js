@@ -338,6 +338,8 @@ export async function deleteAllSubcollections(parentDocRef) {
 
 export async function deleteUserFromDB() {
   try {
+    // delete all plans of the user
+    await deleteAllPlansOfUser();
     // delete subcollections
     await deleteFromDB("photos", null);
     await deleteFromDB("alarm", null);
@@ -394,5 +396,19 @@ export async function deleteAlarmFromDB(planId) {
     return notificationId;
   } catch (err) {
     console.log("deleteAlarm error:", err);
+  }
+}
+
+export async function deleteAllPlansOfUser() {
+  try {
+    const plansRef = collection(database, "plans");
+    const q = query(plansRef, where("createdBy", "==", auth.currentUser.uid));
+    const plansSnapshot = await getDocs(q);
+    plansSnapshot.forEach(async (doc) => {
+      await deletePlanFromDB(doc.id);
+    });
+    console.log("All plans of the user deleted");
+  } catch (err) {
+    console.log("deleteAllPlansOfUser error:", err);
   }
 }
