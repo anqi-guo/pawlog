@@ -139,7 +139,7 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
     participants.forEach((participant) => {
       participant.userId !== auth.currentUser.uid &&
       sendPushNotifications(participant.userId, {
-        title: "Walk Update",
+        title: "Walk Plan Update",
         body: "The walk details have been updated",
       });
     });
@@ -187,7 +187,7 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
       joinPlanInDB(planId, auth.currentUser.uid);
     }
     sendPushNotifications(creator, {
-      title: "Walk Update",
+      title: "Walk Plan Update",
       body: isParticipant ? `${auth.currentUser.displayName} quit your walk!` : `${auth.currentUser.displayName} joined your walk!`,
     });
     dismissModal();
