@@ -9,6 +9,7 @@ import {
   FlatList,
   Image,
   Platform,
+  Keyboard,
 } from "react-native";
 import React, { useEffect, useState } from "react";
 import DateTimePicker from "@react-native-community/datetimepicker";
@@ -225,6 +226,7 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
                   onPress={() => {
                     setShowDatePicker(!showDatePicker);
                     setShowTimePicker(false);
+                    Keyboard.dismiss();
                   }}
                 >
                   <View>
@@ -239,6 +241,7 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
                   onPress={() => {
                     setShowTimePicker(!showTimePicker);
                     setShowDatePicker(false);
+                    Keyboard.dismiss();
                   }}
                 >
                   <View>

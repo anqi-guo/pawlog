@@ -5,13 +5,14 @@ import {
   TouchableOpacity,
   FlatList,
   Dimensions,
+  Keyboard
 } from "react-native";
 import React, { useEffect, useState } from "react";
 import { useNavigation } from "@react-navigation/native";
 import WalkPlanner from "../../components/walk/WalkPlanner";
 import { onSnapshot, collection } from "firebase/firestore";
 import { database, auth } from "../../firebase-files/firebaseSetup";
-import { AntDesign } from "@expo/vector-icons";
+import { FontAwesome5 } from '@expo/vector-icons';
 import { GlobalStyles } from "../../util/constants/styles";
 import {
   deletePlanFromDB,
@@ -93,7 +94,7 @@ export default function Community() {
         keyExtractor={(item) => item.id}
       />
       <TouchableOpacity onPress={newPlanHandler} style={styles.newPlanButton}>
-        <Text>Publish Your Dog Walking Plan</Text>
+        <FontAwesome5 name="plus-circle" size={50} color="#81b8a8" />
       </TouchableOpacity>
     </View>
   );
@@ -107,7 +108,6 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   newPlanButton: {
-    backgroundColor: GlobalStyles.colors.primary,
     padding: 10,
     margin: 30,
     borderRadius: 5,
