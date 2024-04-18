@@ -25,8 +25,11 @@ export default function Notification() {
     responseListener.current =
       Notifications.addNotificationResponseReceivedListener((response) => {
         const screenName = response.notification.request.content.data.screen;
-        console.log("screenName:", screenName);
-        navigation.navigate(screenName);
+        if (!screenName) {
+          navigation.navigate("Notification");
+        } else {
+          navigation.navigate(screenName);
+        }
       });
     return () => {
       Notifications.removeNotificationSubscription(
