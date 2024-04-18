@@ -189,11 +189,7 @@ export default function Walk() {
   };
 
   if (!currentLocation) {
-    return (
-      <View>
-        <Text>Loading...</Text>
-      </View>
-    );
+    return;
   }
 
   return (
