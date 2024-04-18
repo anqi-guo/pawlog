@@ -40,22 +40,29 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
   const [date, setDate] = useState(null);
 
   useEffect(() => {
-    if (planId) {
-      getPlanFromDB(planId).then((plan) => {
-        setCreator(plan.createdBy);
-        setStartLocation(plan.from);
-        setEndLocation(plan.to);
-        setIsEditable(plan.createdBy === auth.currentUser.uid);
-        setDate(stringToDate(plan.date));
-        setTime(stringToTime(plan.time));
-        setIsParticipant(plan.participants.includes(auth.currentUser.uid));
+    async function getPlan() {
+      const plan = await getPlanFromDB(planId);
+      setCreator(plan.createdBy);
+      setStartLocation(plan.from);
+      setEndLocation(plan.to);
+      setIsEditable(plan.createdBy === auth.currentUser.uid);
+      setDate(stringToDate(plan.date));
+      setTime(stringToTime(plan.time));
+      setIsParticipant(plan.participants.includes(auth.currentUser.uid));
 
-        const participants = plan.participants.map((userId) => {
-          const user = getUserInfoFromDB(userId);
-          return { userId: userId, userImage: user.profileImage };
+      const participantsData = [];
+      for (const participant of plan.participants) {
+        const participantData = await getUserInfoFromDB(participant);
+        participantsData.push({
+          userId: participant,
+          userImage: participantData.profileImage
         });
-        setParticipants(participants);
-      });
+      }
+
+      setParticipants(participantsData);
+    }
+    if (planId) {
+      getPlan();
     }
   }, [planId]);
 
@@ -182,6 +189,11 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
       body: isParticipant ? `${auth.currentUser.displayName} quit your walk!` : `${auth.currentUser.displayName} joined your walk!`,
     });
     dismissModal();
+  }
+
+  function closeHandler() {
+    dismissModal();
+    removeContent();
   }
 
   return (
@@ -327,30 +339,30 @@ export default function WalkPlanner({ visible, dismissModal, planId }) {
         {isEditable ? ( // if the user is the creator of the plan
           planId ? ( // if the plan is already created
             <View style={styles.bottomContainer}>
+              <TouchableOpacity onPress={closeHandler}>
+                <Text>Close</Text>
+              </TouchableOpacity>
               <TouchableOpacity onPress={updateHandler}>
                 <Text>Update</Text>
-              </TouchableOpacity>
-              <TouchableOpacity onPress={dismissModal}>
-                <Text>Close</Text>
               </TouchableOpacity>
             </View>
           ) : (
             <View style={styles.bottomContainer}>
+              <TouchableOpacity onPress={closeHandler}>
+                <Text>Close</Text>
+              </TouchableOpacity>
               <TouchableOpacity onPress={submitHandler}>
                 <Text>Submit</Text>
-              </TouchableOpacity>
-              <TouchableOpacity onPress={dismissModal}>
-                <Text>Close</Text>
               </TouchableOpacity>
             </View>
           )
         ) : (
           <View style={styles.bottomContainer}>
+            <TouchableOpacity onPress={closeHandler}>
+              <Text>Close</Text>
+            </TouchableOpacity>
             <TouchableOpacity onPress={updateParticipantHandler}>
               {isParticipant ? <Text>Quit</Text> : <Text>Join</Text>}
-            </TouchableOpacity>
-            <TouchableOpacity onPress={dismissModal}>
-              <Text>Close</Text>
             </TouchableOpacity>
           </View>
         )}
