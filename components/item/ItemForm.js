@@ -163,25 +163,6 @@ export default function ItemForm({ item }) {
     );
   };
 
-/*   //Add "Delete" button to navigation and handle delete action
-  useEffect(() => {
-    navigation.setOptions({
-      headerRight: () => (
-        <PressableButton
-          onPressFunction={() => {
-            handleDelete();
-          }}
-          customStyle={{ marginRight: 10, marginBottom: 2 }}
-        >
-          <FontAwesome
-            name="trash"
-            size={GlobalStyles.fontSizes.extra_large}
-            color={GlobalStyles.colors.dark_grey}
-          />
-        </PressableButton>
-      ),
-    });
-  }, []); */
 
   return (
     <TouchableWithoutFeedback onPress={() => setShow(false)}>

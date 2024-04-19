@@ -13,7 +13,6 @@ export default function Spend() {
 
   return (
     <View style={styles.container}>
-      {/* <TitleBar titleName={"All Spendings"}/> */}
       <View style={styles.spendItems}>
         <ItemList />
       </View>
