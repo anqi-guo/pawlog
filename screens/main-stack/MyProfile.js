@@ -165,6 +165,11 @@ export default function MyProfile() {
         </View>
       </View>
       <View style={styles.buttonContainer}>
+      <PressableButton
+          customStyle={ButtonStyles.saveButton}
+          onPressFunction={updateHandler}
+          children={"Update"}
+        />
         <PressableButton
           customStyle={ButtonStyles.cancelButton}
           onPressFunction={deleteHandler}

@@ -141,7 +141,7 @@ const styles = StyleSheet.create ({
     margin: 10,
     borderRadius: 10,
     backgroundColor: 'white',
-    height: height * 0.1,
+    height: height * 0.08,
     backgroundColor: GlobalStyles.colors.primary,
   },
   existingPlanButton: {

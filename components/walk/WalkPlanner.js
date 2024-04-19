@@ -426,12 +426,14 @@ const styles = StyleSheet.create ({
     borderWidth: 2,
     borderColor: GlobalStyles.colors.secondary,
     borderRadius: 5,
+    paddingLeft: 3,
   },
   textContent: {
     flexDirection: 'row',
     justifyContent: 'space-around',
     width: width * 0.8,
-    padding: 10,
+    paddingVertical: 5,
+    paddingLeft: 3,
   },
   listContainer: {
     margin: 10,
@@ -445,7 +447,7 @@ const styles = StyleSheet.create ({
     flex: 0.3,
   },
   middleContainer: {
-    flex: 0.6,
+    flex: 0.4,
     justifyContent: 'center',
   },
   bottomContainer: {
@@ -463,5 +465,8 @@ const styles = StyleSheet.create ({
   planTitleContainer: {
     alignItems: 'center',
     marginVertical: 30,
+  },
+  cityLocationText:{
+    paddingLeft: 3,
   },
 });
