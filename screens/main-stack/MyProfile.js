@@ -83,7 +83,7 @@ export default function MyProfile() {
                 console.log('Notifications cancelled');
     
                 // Delete user from database
-                await deleteFromDB();
+                await deleteUserFromDB();
                 console.log('User data deleted from database');
     
                 // Delete user from Firebase Auth
@@ -188,13 +188,15 @@ const styles = StyleSheet.create({
   },
   imageContainer: {
     flex: 0.4,
+    justifyContent: "center",
+    alignItems: "center",
     alignSelf: "center",
     marginTop: height * 0.05,
   },
   image: {
-    borderRadius: width * 0.3, // Make the image circular
-    width: width * 0.6,
-    height: width * 0.6,
+    borderRadius: height * .1, // Make the image circular
+    width: height * .2,
+    height: height * .2,
   },
   infoContainer: {
     flex: 0.3,
@@ -237,7 +239,7 @@ const styles = StyleSheet.create({
   },
   cameraLogo: {
     position: 'absolute', // Position absolutely to place it over the image
-    bottom: 25,
-    right: 20,
+    bottom: height * .04, // Place it 20% from the bottom
+    right: width * .01, // Place it 20% from the right
   }
 });
