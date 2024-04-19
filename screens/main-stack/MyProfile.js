@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   Image,
   Dimensions,
+  Alert,
 } from "react-native";
 import React, { useState, useEffect } from "react";
 import { GlobalStyles } from "../../util/constants/styles";
@@ -22,6 +23,8 @@ import {
 import CredentialInput from "../../components/profile/CredentialInput";
 import { deleteUser, signOut } from "firebase/auth";
 import { cancelAllScheduledNotificationsAsync } from "expo-notifications";
+import {FontAwesome} from '@expo/vector-icons';
+
 
 export default function MyProfile() {
   const displayName = auth.currentUser.displayName;
@@ -62,7 +65,44 @@ export default function MyProfile() {
       setModalVisible(true);
       return;
     } else {
-      try {
+      Alert.alert(
+        "Important",
+        "Are you sure you want to delete your account? This action cannot be undone.",
+        [
+          {
+            text: "No",
+            onPress: () => console.log("Deletion canceled by user."),
+            style: "cancel"
+          },
+          {
+            text: "Yes",
+            onPress: async () => {
+              try {
+                // Cancel all scheduled notifications
+                await cancelAllScheduledNotificationsAsync();
+                console.log('Notifications cancelled');
+    
+                // Delete user from database
+                await deleteFromDB();
+                console.log('User data deleted from database');
+    
+                // Delete user from Firebase Auth
+                deleteUser(auth.currentUser);
+                console.log('User deleted from Auth');
+    
+                // Optionally, sign out the user
+                // signOut(auth);
+                // console.log("User signed out");
+              } catch (error) {
+                console.log(error.message);
+              }
+            },
+            style: "destructive"
+          }
+        ],
+        { cancelable: true } // This allows users to tap outside the alert and cancel it
+      );
+      /* try {
         // cancel all scheduled notifications
         await cancelAllScheduledNotificationsAsync();
         console.log("Notifications cancelled");
@@ -73,7 +113,7 @@ export default function MyProfile() {
         console.log("User deleted from Auth");
       } catch (error) {
         console.log(error.message);
-      }
+      } */
     }
   }
 
@@ -106,19 +146,25 @@ export default function MyProfile() {
           source={image ? { uri: image } : require("../../assets/logo.png")}
           style={styles.image}
         />
+        <View style={styles.cameraLogo}>
+          <FontAwesome
+            name="camera"
+            color={GlobalStyles.colors.secondary}
+            size={25}
+          />
+        </View>
       </TouchableOpacity>
       <View style={styles.infoContainer}>
-        <Text style={styles.secondary_title}>User Name</Text>
-        <Text style={styles.content}>{displayName}</Text>
-        <Text style={styles.secondary_title}>Email</Text>
-        <Text style={styles.content}>{email}</Text>
+        <View style={styles.infoSection}>
+          <Text style={styles.secondary_title}>User Name: </Text>
+          <Text style={styles.content}>{displayName}</Text>
+        </View>
+        <View style={styles.infoSection}>
+          <Text style={styles.secondary_title}>Email: </Text>
+          <Text style={styles.content}>{email}</Text>
+        </View>
       </View>
       <View style={styles.buttonContainer}>
-        <PressableButton
-          customStyle={ButtonStyles.saveButton}
-          onPressFunction={updateHandler}
-          children={"Update"}
-        />
         <PressableButton
           customStyle={ButtonStyles.cancelButton}
           onPressFunction={deleteHandler}
@@ -149,6 +195,13 @@ const styles = StyleSheet.create({
     flex: 0.3,
     marginVertical: 10,
     marginHorizontal: 30,
+    alignItems: 'center',
+  },
+  infoSection: {
+    flexDirection: 'row',
+    marginVertical: 10,
+    marginHorizontal: 50,
+    alignItems: 'center',
   },
   secondary_title: {
     fontSize: 16,
@@ -157,7 +210,6 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
   },
   content: {
-    backgroundColor: "white",
     padding: 10,
     fontSize: 14,
     color: GlobalStyles.colors.dark_grey,
@@ -178,4 +230,9 @@ const styles = StyleSheet.create({
     color: "white",
     textAlign: "center",
   },
+  cameraLogo: {
+    position: 'absolute', // Position absolutely to place it over the image
+    bottom: 25,
+    right: 20,
+  }
 });

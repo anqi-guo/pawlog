@@ -10,9 +10,14 @@ export default function WalkReport({ attribute }) {
   const [data, setData] = useState([]);
   const weekdays = ["Su", "M", "Tu", "W", "Th", "F", "Sa"];
   const unit = attribute === "distance" ? "km" : "min";
+  const [weekRange, setWeekRange] = useState('');
+
 
   useEffect(() => {
     const startDate = getSunday();
+    const endDate = new Date(startDate.getTime() + 6 * 24 * 60 * 60 * 1000); // Adding 6 days to start date
+    setWeekRange(`${startDate.toLocaleDateString()} - ${endDate.toLocaleDateString()}`);
+
     const q = query(
       collection(database, "users", auth.currentUser.uid, "walkRecord"),
       where("startTime", ">=", startDate)
@@ -73,6 +78,7 @@ export default function WalkReport({ attribute }) {
       <Text style={styles.title}>
         Weekly {capitalizeFirstLetter(attribute)} ({unit})
       </Text>
+      <Text style={styles.weekRange}>{weekRange}</Text>
       <BarChart
         maxValue={getMaxValue(data)}
         yAxisLabelWidth={40}
@@ -117,7 +123,13 @@ const styles = StyleSheet.create({
     fontSize: width / 20,
     fontWeight: "bold",
     textAlign: "center",
-    marginBottom: 30,
+    marginBottom: 10,
     color: GlobalStyles.colors.dark_grey,
   },
+  weekRange: {
+    fontSize: width / 30,
+    textAlign: "center",
+    marginBottom: 20,
+    color: GlobalStyles.colors.dark_grey,
+  },	
 });
