@@ -431,7 +431,7 @@ const styles = StyleSheet.create ({
     flexDirection: 'row',
     justifyContent: 'space-around',
     width: width * 0.8,
-    padding: 10,
+    paddingVertical: 5,
   },
   listContainer: {
     margin: 10,
