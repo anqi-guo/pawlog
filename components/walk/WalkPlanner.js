@@ -396,14 +396,13 @@ const styles = StyleSheet.create ({
     borderWidth: 2,
     borderColor: GlobalStyles.colors.secondary,
     borderRadius: 5,
-    paddingLeft: 3,
   },
   textContent: {
     flexDirection: 'row',
     justifyContent: 'space-around',
     width: width * 0.8,
     paddingVertical: 5,
-    paddingLeft: 3,
+    paddingLeft: 5,
   },
   listContainer: {
     margin: 10,
