@@ -231,6 +231,9 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
               ? <View style={[styles.textContent, styles.inputContent]}>
                   <TouchableOpacity
                     onPress={() => {
+                      if (!date) {
+                        setDate (new Date ());
+                      }
                       setShowDatePicker (!showDatePicker);
                       setShowTimePicker (false);
                       Keyboard.dismiss ();
@@ -244,6 +247,9 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
                   </TouchableOpacity>
                   <TouchableOpacity
                     onPress={() => {
+                      if (!time) {
+                        setTime (new Date ());
+                      }
                       setShowTimePicker (!showTimePicker);
                       setShowDatePicker (false);
                       Keyboard.dismiss ();
