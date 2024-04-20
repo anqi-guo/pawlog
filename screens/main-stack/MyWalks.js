@@ -1,11 +1,4 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  FlatList,
-  TouchableOpacity,
-  Dimensions,
-} from "react-native";
+import { StyleSheet, Text, View, FlatList, TouchableOpacity, Dimensions } from "react-native";
 import React, { useEffect, useState } from "react";
 import { useNavigation } from "@react-navigation/native";
 import { onSnapshot, collection, doc } from "firebase/firestore";
@@ -15,6 +8,7 @@ import { AntDesign } from "@expo/vector-icons";
 import { deleteFromDB, updateToDB } from "../../firebase-files/firebaseHelper";
 import { Alert } from "react-native";
 
+// MyWalks screen to display user's walk records
 export default function MyWalks() {
   const [myWalks, setMyWalks] = useState([]);
   const navigation = useNavigation();
@@ -60,16 +54,17 @@ export default function MyWalks() {
 
   // Function to handle press on a walk record
   const pressWalkHandler = (walkId) => {
-    //console.log("walkId = ", walkId);
     navigation.navigate("Walk Record", {
       data: myWalks.filter((walk) => walk.id === walkId),
     });
   };
 
+  // Function to handle delete walk record
   function deleteWalkHandler(walkId) {
     deleteFromDB("walkRecord", walkId);
   }
 
+  // Function to handle like walk record
   function likeWalkHandler(walkId, updatedLike) {
     updateToDB("walkRecord", walkId, { like: updatedLike });
   }

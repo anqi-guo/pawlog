@@ -4,6 +4,7 @@ import { writeToDB } from "../../firebase-files/firebaseHelper";
 import { useNavigation } from "@react-navigation/native";
 import { useEffect, useRef } from "react";
 
+// Notification component to handle notifications
 export default function Notification() {
   const navigation = useNavigation();
   const notificationListener = useRef();
@@ -41,6 +42,7 @@ export default function Notification() {
   return null;
 }
 
+// Function to verify permissions for notifications
 export async function verifyPermissions() {
   try {
     const { status } = await Notifications.getPermissionsAsync();

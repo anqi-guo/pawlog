@@ -1,6 +1,6 @@
 import { StyleSheet, Text, View } from "react-native";
 
-
+// Monitor component to display the duration and distance of a walk
 export default function Monitor({ duration, distance }) {
   
   return (
@@ -10,7 +10,6 @@ export default function Monitor({ duration, distance }) {
     </View>
   );
 }
-
 
 const styles = StyleSheet.create({
   container: {
