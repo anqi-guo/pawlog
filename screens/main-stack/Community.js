@@ -46,7 +46,7 @@ export default function Community () {
       participant !== auth.currentUser.uid &&
         sendPushNotifications (participant, {
           title: 'Walk Plan Cancelled',
-          body: `${plan.date} ${plan.time} ${plan.city} -> ${plan.location}.`,
+          body: `${plan.date} ${plan.time} ${plan.city} - ${plan.location}.`,
         });
     });
 
