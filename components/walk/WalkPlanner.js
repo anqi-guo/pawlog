@@ -10,6 +10,7 @@ import {
   Image,
   Platform,
   Keyboard,
+  ScrollView,
 } from 'react-native';
 import React, {useEffect, useState} from 'react';
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -32,6 +33,7 @@ import {
 import {GlobalStyles} from '../../util/constants/styles';
 import PressableButton from '../../util/UI/PressableButton';
 import {ButtonStyles} from '../../util/constants/buttonStyles';
+import { dateToString, timeToString, stringToDate, stringToTime } from '../../util/helper';
 
 export default function WalkPlanner({visible, dismissModal, planId}) {
   const [creator, setCreator] = useState (null);
@@ -161,37 +163,6 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
     await cancelLocalNotification (oldNotificationId);
   }
 
-  function dateToString (date) {
-    if (!date) {
-      return null;
-    }
-    const year = date.getFullYear ();
-    const month = date.getMonth () + 1;
-    const day = date.getDate ();
-    return `${year}-${month}-${day}`;
-  }
-
-  function timeToString (time) {
-    if (!time) {
-      return null;
-    }
-    const hours = time.getHours ();
-    const minutes = time.getMinutes ();
-    return `${hours}:${minutes}`;
-  }
-
-  function stringToDate (dateString) {
-    const [year, month, day] = dateString.split ('-');
-    return new Date (year, month - 1, day);
-  }
-
-  function stringToTime (timeString) {
-    const [hours, minutes] = timeString.split (':');
-    const time = new Date ();
-    time.setHours (hours, minutes);
-    return time;
-  }
-
   function updateParticipantHandler () {
     if (isParticipant) {
       quitPlanFromDB (planId, auth.currentUser.uid);
@@ -214,6 +185,7 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
 
   return (
     <Modal visible={visible} transparent animationType="slide">
+      <ScrollView contentContainerStyle={{flexGrow:1}}>
       <View style={styles.modalContainer}>
         <View style={styles.topContainer}>
           <View style={styles.planTitleContainer}>
@@ -391,6 +363,7 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
   )
 }
       </View>
+      </ScrollView>
     </Modal>
   );
 }
@@ -426,14 +399,13 @@ const styles = StyleSheet.create ({
     borderWidth: 2,
     borderColor: GlobalStyles.colors.secondary,
     borderRadius: 5,
-    paddingLeft: 3,
   },
   textContent: {
     flexDirection: 'row',
     justifyContent: 'space-around',
     width: width * 0.8,
     paddingVertical: 5,
-    paddingLeft: 3,
+    paddingLeft: 5,
   },
   listContainer: {
     margin: 10,

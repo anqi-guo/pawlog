@@ -141,8 +141,8 @@ const styles = StyleSheet.create ({
     margin: 10,
     borderRadius: 10,
     backgroundColor: 'white',
-    height: height * 0.08,
-    backgroundColor: GlobalStyles.colors.primary,
+    height: height > 1000 ? height * .07 : height * 0.1,
+    backgroundColor: GlobalStyles.colors.white,
   },
   existingPlanButton: {
     padding: 5,
@@ -173,8 +173,7 @@ const styles = StyleSheet.create ({
     fontWeight: 'bold',
   },
   planRouteText: {
-    color: GlobalStyles.colors.secondary,
-    fontSize: GlobalStyles.fontSizes.extra_large,
-    fontWeight: 'bold',
+    color: GlobalStyles.colors.dark_grey,
+    fontSize: GlobalStyles.fontSizes.large,
   },
 });
