@@ -16,10 +16,12 @@ import {
   reauthenticateWithCredential,
 } from "firebase/auth";
 
+// CredentialInput component to reauthenticate user
 export default function CredentialInput({ visible, dismissModal, reauthenticateUser }) {
   const email = auth.currentUser.email;
   const [password, setPassword] = useState("");
 
+  // Function to reauthenticate user
   async function submitHandler() {
     try {
       const credential = EmailAuthProvider.credential(email, password);
@@ -39,6 +41,7 @@ export default function CredentialInput({ visible, dismissModal, reauthenticateU
       }
     }
   }
+  
   return (
     <Modal visible={visible} transparent animationType="slide">
       <ScrollView>

@@ -12,6 +12,7 @@ import { onSnapshot, collection, doc } from "firebase/firestore";
 import { database, auth } from "../../firebase-files/firebaseSetup";
 import { deleteFromDB } from "../../firebase-files/firebaseHelper";
 
+// Notification component to display user's notifications
 export default function Notification() {
   const [notifications, setNotifications] = useState([]);
 
@@ -37,12 +38,14 @@ export default function Notification() {
     return () => unsubscribe();
   }, []);
 
+  // Function to format the date
   function formatDate(date) {
     const month = date.toLocaleString("default", { month: "short" });
     const day = date.getDate();
     return `${month} ${day}`;
   }
 
+  // Function to handle the delete event
   function deleteHandler(id) {
     Alert.alert(
       "Delete Notification",

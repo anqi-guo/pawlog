@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, Pressable, Dimensions } from "react-native";
+import { StyleSheet, Text, View, Dimensions } from "react-native";
 import React, { useEffect, useState } from "react";
 import { GlobalStyles } from "../../util/constants/styles";
 import { database, auth } from "../../firebase-files/firebaseSetup";
@@ -6,12 +6,12 @@ import { collection, query, where, onSnapshot } from "firebase/firestore";
 import { BarChart } from "react-native-gifted-charts";
 import { getSunday, capitalizeFirstLetter } from "../../util/helper";
 
+// WalkReport component to display weekly walk report
 export default function WalkReport({ attribute }) {
   const [data, setData] = useState([]);
   const weekdays = ["Su", "M", "Tu", "W", "Th", "F", "Sa"];
   const unit = attribute === "distance" ? "km" : "min";
   const [weekRange, setWeekRange] = useState('');
-
 
   useEffect(() => {
     const startDate = getSunday();
@@ -37,6 +37,7 @@ export default function WalkReport({ attribute }) {
     return () => unsubscribe();
   }, []);
 
+  // Function to initialize the weekdays array
   function initializeWeekdaysArray() {
     return weekdays.map((day) => ({
       label: day,
@@ -44,6 +45,7 @@ export default function WalkReport({ attribute }) {
     }));
   }
 
+  // Function to group data by startDate
   function groupData(inputData) {
     // Initialize an object to store cumulative distances by startDate
     const data = {};
@@ -66,12 +68,11 @@ export default function WalkReport({ attribute }) {
     return weeklyData;
   }
 
+  // Function to get the maximum value for the y-axis
   function getMaxValue(data) {
     const result = Math.max(...data.map((item) => item.value));
     return result < 5 ? 5 : Math.ceil(result / 10) * 10;
   }
-
-  //console.log("walk report:", data);
 
   return (
     <View style={styles.container}>

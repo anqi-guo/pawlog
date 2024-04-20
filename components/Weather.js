@@ -27,6 +27,7 @@ export async function getWeather() {
   }
 }
 
+// Weather component to display the weather
 export default function Weather() {
   const [weather, setWeather] = useState(null);
 
@@ -49,6 +50,7 @@ export default function Weather() {
     snow: "❄️",
   };
 
+  //   Function to get the weather emoji
   function getWeatherEmoji(condition) {
     const words = condition.toLowerCase().split(" ");
     const lastWord = words[words.length - 1];

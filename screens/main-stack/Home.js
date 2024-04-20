@@ -1,5 +1,5 @@
-import { StyleSheet, Text, View, ScrollView, Dimensions } from "react-native";
-import React, { useState, useEffect } from "react";
+import { StyleSheet, View, ScrollView, Dimensions } from "react-native";
+import React, { useState } from "react";
 import { GlobalStyles } from "../../util/constants/styles";
 import WalkReport from "../../components/walk/WalkReport";
 import SpendReport from "../../components/spend/SpendReport";
@@ -7,8 +7,10 @@ import Weather from "../../components/Weather";
 import { useFocusEffect, useIsFocused } from "@react-navigation/native";
 import Notification from "../../components/notification/NotificationManager";
 
+const { width, height } = Dimensions.get("window");
+
+// Home screen to display the weather, spend report, and walk reports
 export default function Home() {
-  const { width, height } = Dimensions.get("window");
   const [focused, setFocused] = useState(false);
   const isFocused = useIsFocused();
 

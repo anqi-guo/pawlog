@@ -1,12 +1,4 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  TouchableOpacity,
-  Image,
-  Dimensions,
-  Alert,
-} from "react-native";
+import { StyleSheet, Text, View, TouchableOpacity, Image, Dimensions, Alert } from "react-native";
 import React, { useState, useEffect } from "react";
 import { GlobalStyles } from "../../util/constants/styles";
 import { auth } from "../../firebase-files/firebaseSetup";
@@ -15,17 +7,13 @@ import PressableButton from "../../util/UI/PressableButton";
 import { ButtonStyles } from "../../util/constants/buttonStyles";
 import * as ImagePicker from "expo-image-picker";
 import { useNavigation } from "@react-navigation/native";
-import {
-  deleteUserFromDB,
-  updateProfileImage,
-  writeProfilePhotoToDB,
-} from "../../firebase-files/firebaseHelper";
+import { deleteUserFromDB, updateProfileImage, writeProfilePhotoToDB } from "../../firebase-files/firebaseHelper";
 import CredentialInput from "../../components/profile/CredentialInput";
-import { deleteUser, signOut } from "firebase/auth";
+import { deleteUser } from "firebase/auth";
 import { cancelAllScheduledNotificationsAsync } from "expo-notifications";
 import {FontAwesome} from '@expo/vector-icons';
 
-
+// MyProfile screen to display user's profile information
 export default function MyProfile() {
   const displayName = auth.currentUser.displayName;
   const email = auth.currentUser.email;
@@ -35,14 +23,17 @@ export default function MyProfile() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   useEffect(() => {
+    // Set isAuthenticated to false when the component is mounted
     setIsAuthenticated(false);
     console.log("isAuthenticated set to false");
   }, []);
 
+  // Function to handle the press event of the image
   function pressImageHandler() {
     uploadImage();
   }
 
+  // Function to upload an image
   const uploadImage = async () => {
     try {
       await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -60,6 +51,7 @@ export default function MyProfile() {
     }
   };
 
+  // Function to handle the delete event
   async function deleteHandler() {
     if (!isAuthenticated) {
       setModalVisible(true);
@@ -102,21 +94,10 @@ export default function MyProfile() {
         ],
         { cancelable: true } // This allows users to tap outside the alert and cancel it
       );
-      /* try {
-        // cancel all scheduled notifications
-        await cancelAllScheduledNotificationsAsync();
-        console.log("Notifications cancelled");
-        // delete user from database
-        await deleteUserFromDB();
-        // delete user from auth
-        deleteUser(auth.currentUser);
-        console.log("User deleted from Auth");
-      } catch (error) {
-        console.log(error.message);
-      } */
     }
   }
 
+  // Function to update the user's profile
   async function updateHandler() {
     navigation.goBack();
     if (image !== auth.currentUser.photoURL) {

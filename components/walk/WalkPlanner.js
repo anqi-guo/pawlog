@@ -1,17 +1,4 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  Dimensions,
-  TextInput,
-  Modal,
-  TouchableOpacity,
-  FlatList,
-  Image,
-  Platform,
-  Keyboard,
-  ScrollView,
-} from 'react-native';
+import { StyleSheet, Text, View, Dimensions, TextInput, Modal, TouchableOpacity, FlatList, Image, Platform, Keyboard, ScrollView } from 'react-native';
 import React, {useEffect, useState} from 'react';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import {
@@ -35,135 +22,268 @@ import PressableButton from '../../util/UI/PressableButton';
 import {ButtonStyles} from '../../util/constants/buttonStyles';
 import { dateToString, timeToString, stringToDate, stringToTime } from '../../util/helper';
 
+const {width, height} = Dimensions.get ('window');
+
+// InputField component
+const InputField = ({label, value, onChangeText, editable}) => (
+  <View style={styles.inputContainer}>
+    <Text style={styles.labelText}>{label}</Text>
+    {editable ? (
+      <TextInput
+        style={[styles.inputContent, styles.textContent]}
+        value={value}
+        onChangeText={onChangeText}
+      />
+    ) : (
+      <Text style={styles.textContent}>{value}</Text>
+    )}
+  </View>
+);
+// DateTimeField component
+const DateTimeField = ({ label, dateValue, onDateChange, timeValue, onTimeChange, editable }) => (
+  <View style={styles.inputContainer}>
+    <Text style={styles.labelText}>{label}</Text>
+    {editable ? (
+      <View style={[styles.inputContent, styles.textContent]}>
+        <TouchableOpacity onPress={onDateChange}>
+          <Text>{dateValue ? dateToString(dateValue) : 'Date'}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={onTimeChange}>
+          <Text>{timeValue ? timeToString(timeValue) : 'Time'}</Text>
+        </TouchableOpacity>
+      </View>
+    ) : (
+      <Text style={styles.textContent}>
+        {dateToString(dateValue)} {timeToString(timeValue)}
+      </Text>
+    )}
+  </View>
+);
+// ParticipantsField component
+const ParticipantsField = (data) => (
+  <View style={styles.inputContainer}>
+    <View style={styles.inputLabel}>
+      <Text style={styles.labelText}>Who</Text>
+    </View>
+    <FlatList
+      data={data.participants}
+      renderItem={({item}) => (
+        <Image
+          source={
+            item.userImage
+              ? {uri: item.userImage}
+              : require ('../../assets/logo.png')
+          }
+          style={styles.image}
+        />
+      )}
+      keyExtractor={item => item.userId}
+      style={styles.listContainer}
+      horizontal={true}
+    />
+  </View>
+);
+// DateTimePickerField component
+const DateTimePickerField = ({value, onChange, mode, display}) => (
+  <DateTimePicker
+    value={value || new Date ()}
+    mode={mode}
+    display={display}
+    themeVariant="light"
+    onChange={onChange}
+    is24Hour={true}
+  />
+)
+// ButtonField component
+const ButtonField = ({leftButtonStyle, leftButtonFunction, leftButtonChildren, rightButtonStyle, rightButtonFunction, rightButtonChildren}) => (
+  <>
+    <PressableButton
+      customStyle={leftButtonStyle}
+      onPressFunction={leftButtonFunction}
+      children={leftButtonChildren}
+    />
+    <PressableButton
+      customStyle={rightButtonStyle}
+      onPressFunction={rightButtonFunction}
+      children={rightButtonChildren}
+    />
+  </>
+)
+// WalkPlanner component
 export default function WalkPlanner({visible, dismissModal, planId}) {
-  const [creator, setCreator] = useState (null);
-  const [startCity, setStartCity] = useState (null);
-  const [startLocation, setStartLocation] = useState (null);
-  const [participants, setParticipants] = useState ([]);
-  const [isEditable, setIsEditable] = useState (true);
-  const [isParticipant, setIsParticipant] = useState (false);
-  const [showTimePicker, setShowTimePicker] = useState (false);
-  const [showDatePicker, setShowDatePicker] = useState (false);
-  const [time, setTime] = useState (null);
-  const [date, setDate] = useState (null);
+  const [planData, setPlanData] = useState ({
+    creator: null,
+    location: { startCity: null, startLocation: null },
+    participants: [],
+    isEditable: true,
+    isParticipant: false,
+    showTimePicker: false,
+    showDatePicker: false,
+    time: null,
+    date: null,
+  });
 
-  useEffect (
-    () => {
-      async function getPlan () {
-        const plan = await getPlanFromDB (planId);
-        setCreator (plan.createdBy);
-        setStartCity (plan.city);
-        setStartLocation (plan.location);
-        setIsEditable (plan.createdBy === auth.currentUser.uid);
-        setDate (stringToDate (plan.date));
-        setTime (stringToTime (plan.time));
-        setIsParticipant (plan.participants.includes (auth.currentUser.uid));
+  useEffect (() => {
+    // Fetch plan data from database
+    async function fetchPlan() {
+      const plan = await getPlanFromDB(planId);
+      setPlanData({
+        creator: plan.createdBy,
+        location: { startCity: plan.city, startLocation: plan.location },
+        isEditable: plan.createdBy === auth.currentUser.uid,
+        isParticipant: plan.participants.includes(auth.currentUser.uid),
+        participants: await fetchParticipantsData(plan.participants),
+        showTimePicker: false,
+        showDatePicker: false,
+        time: stringToTime(plan.time),
+        date: stringToDate(plan.date),
+      });
+    }
+    // If planId is not null, fetch plan data
+    if (planId) {
+      fetchPlan ();
+    }
+  }, [planId]);
 
-        const participantsData = [];
-        for (const participant of plan.participants) {
-          const participantData = await getUserInfoFromDB (participant);
-          participantsData.push ({
-            userId: participant,
-            userImage: participantData.profileImage,
-          });
-        }
-
-        setParticipants (participantsData);
-      }
-      if (planId) {
-        getPlan ();
-      }
-    },
-    [planId]
-  );
-
-  function removeContent () {
-    setStartCity (null);
-    setStartLocation (null);
-    setDate (null);
-    setTime (null);
-    setParticipants ([]);
-    setIsEditable (true);
-    setIsParticipant (false);
-    setShowTimePicker (false);
-    setShowDatePicker (false);
+  // Fetch participants data from database
+  async function fetchParticipantsData(participants) {
+    const participantsData = [];
+    for (const participant of participants) {
+      const participantData = await getUserInfoFromDB(participant);
+      participantsData.push({
+        userId: participant,
+        userImage: participantData.profileImage,
+      });
+    }
+    return participantsData;
   }
 
+  // Handle date change
+  function handleDateChange(event, selectedDate) {
+    setPlanData({...planData, date: selectedDate});
+    if (
+      Platform.OS === 'android' &&
+      (event.type === 'set' || event.type === 'dismissed')
+    ) {
+      setShowDatePicker (false);
+    }
+  }
+
+  // Handle time change
+  function handleTimeChange(event, selectedTime) {
+    setPlanData({...planData, time: selectedTime});
+    if (
+      Platform.OS === 'android' &&
+      (event.type === 'set' || event.type === 'dismissed')
+    ) {
+      setShowTimePicker (false);
+    }
+  }
+
+  // Remove content from the planner
+  function removeContent () {
+    setPlanData({
+      creator: null,
+      location: { startCity: null, startLocation: null },
+      participants: [],
+      isEditable: true,
+      isParticipant: false,
+      showTimePicker: false,
+      showDatePicker: false,
+      time: null,
+      date: null,
+    });
+  }
+
+  // Get the true date and time
   function getTrueDate () {
+    const {date, time} = planData;
     const trueDate = new Date ();
-    trueDate.setFullYear (date.getFullYear ());
-    trueDate.setMonth (date.getMonth ());
-    trueDate.setDate (date.getDate ());
-    trueDate.setHours (time.getHours ());
-    trueDate.setMinutes (time.getMinutes ());
-    trueDate.setSeconds (0);
+    trueDate.setFullYear (date.getFullYear (), date.getMonth (), date.getDate ());
+    trueDate.setHours( time.getHours (), time.getMinutes (), 0, 0 );
     return trueDate;
   }
 
+  // Validate input
   function validateInput () {
+    const {date, time, location} = planData;
     if (!date || !time) {
-      alert ('Invalid date and time');
+      alert ('No date or time selected');
       return false;
     }
     const trueDate = getTrueDate ();
+
     if (trueDate < new Date ()) {
-      alert ('Invalid date and time');
+      alert ('Future date and time required');
       return false;
-    } else if (!startCity || !startLocation) {
-      alert ('Invalid location');
+    } else if (!location.startCity || !location.startLocation) {
+      alert ('No city or location selected');
       return false;
     }
     return true;
   }
 
+  // Submit handler
   async function submitHandler () {
     if (!validateInput ()) {
       return;
     }
     dismissModal ();
-    removeContent ();
+    const {date, time, location} = planData;
     const planId = await createPlanInDB ({
       date: dateToString (date),
       time: timeToString (time),
-      city: startCity,
-      location: startLocation,
+      city: location.startCity,
+      location: location.startLocation,
     });
-
+    
     const trueDate = getTrueDate ();
     const notificationId = await setLocalNotification (trueDate);
     await addAlarmToDB (planId, notificationId, trueDate);
+    removeContent ();
   }
 
+  // Update handler
   async function updateHandler () {
     if (!validateInput ()) {
       return;
     }
     dismissModal ();
     removeContent ();
-    updatePlanInDB (planId, {
+
+    const { date, time, location, participants } = planData;
+
+    // Update plan in database
+    const updatedPlan = {
       date: dateToString (date),
       time: timeToString (time),
-      city: startCity,
-      location: startLocation,
-    });
+      city: location.startCity,
+      location: location.startLocation,
+    }
+
+    updatePlanInDB (planId, updatedPlan);
+
+    // Send push notifications to all participants except the creator
+    const message = `${dateToString (date)} ${timeToString (time)} ${location.startCity}, ${location.startLocation}.`;
     participants.forEach (participant => {
       participant.userId !== auth.currentUser.uid &&
         sendPushNotifications (participant.userId, {
           title: 'Walk Plan Update',
-          body: `${dateToString (date)} ${timeToString (time)} ${startCity} - ${startLocation}.`,
+          body: message,
         });
     });
+
+    // Update alarm in database
     const trueDate = getTrueDate ();
     const notificationId = await setLocalNotification (trueDate);
-    const oldNotificationId = await updateAlarmInDB (
-      planId,
-      notificationId,
-      trueDate
-    );
+    const oldNotificationId = await updateAlarmInDB ( planId, notificationId, trueDate );
     await cancelLocalNotification (oldNotificationId);
   }
 
+  // Update handler for participants
   function updateParticipantHandler () {
+    const {creator, isParticipant} = planData;
+
     if (isParticipant) {
       quitPlanFromDB (planId, auth.currentUser.uid);
     } else {
@@ -178,6 +298,7 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
     dismissModal ();
   }
 
+  // Close handler
   function closeHandler () {
     dismissModal ();
     removeContent ();
@@ -186,189 +307,100 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
   return (
     <Modal visible={visible} transparent animationType="slide">
       <ScrollView contentContainerStyle={{flexGrow:1}}>
-      <View style={styles.modalContainer}>
-        <View style={styles.topContainer}>
-          <View style={styles.planTitleContainer}>
-            <Text style={styles.plannerTitle}>Dog Walk Planner</Text>
-          </View>
-          <View style={styles.inputContainer}>
-            <View style={styles.inputLabel}>
-              <Text style={styles.labelText}>City</Text>
+        <View style={styles.modalContainer}>
+          <View style={styles.topContainer}>
+            <View style={styles.planTitleContainer}>
+              <Text style={styles.plannerTitle}>Dog Walk Planner</Text>
             </View>
-            {isEditable
-              ? <TextInput
-                  style={[styles.textContent, styles.inputContent]}
-                  value={startCity}
-                  onChangeText={setStartCity}
-                  onFocus={() => {
-                    setShowTimePicker (false);
-                    setShowDatePicker (false);
-                  }}
-                />
-              : <Text style={styles.textContent}>{startCity}</Text>}
+            <InputField
+              label="City"
+              value={planData.location.startCity}
+              editable={planData.isEditable}
+              onChangeText={text => setPlanData({...planData, location: {...planData.location, startCity: text}})}
+            />
+            <InputField
+              label="Place"
+              value={planData.location.startLocation}
+              editable={planData.isEditable}
+              onChangeText={text => setPlanData({...planData, location: {...planData.location, startLocation: text}})}
+            />
+            <DateTimeField
+              label="When"
+              dateValue={planData.date}
+              onDateChange={() => setPlanData({
+                ...planData, 
+                showDatePicker: !planData.showDatePicker, 
+                showTimePicker: false,
+                date: planData.date ? planData.date : new Date()
+              })}
+              timeValue={planData.time}
+              onTimeChange={() => setPlanData({
+                ...planData, 
+                showTimePicker: !planData.showTimePicker, 
+                showDatePicker: false,
+                time: planData.time ? planData.time : new Date()
+              })}
+              editable={planData.isEditable}
+            />
+            {planId && <ParticipantsField participants={planData.participants}/>}
           </View>
-          <View style={styles.inputContainer}>
-            <View style={styles.inputLabel}>
-              <Text style={styles.labelText}>Place</Text>
-            </View>
-            {isEditable
-              ? <TextInput
-                  style={[styles.textContent, styles.inputContent]}
-                  value={startLocation}
-                  onChangeText={setStartLocation}
-                  onFocus={() => {
-                    setShowTimePicker (false);
-                    setShowDatePicker (false);
-                  }}
-                />
-              : <Text style={styles.textContent}>{startLocation}</Text>}
-          </View>
-          <View style={styles.inputContainer}>
-            <View style={styles.inputLabel}>
-              <Text style={styles.labelText}>When</Text>
-            </View>
-            {isEditable
-              ? <View style={[styles.textContent, styles.inputContent]}>
-                  <TouchableOpacity
-                    onPress={() => {
-                      setShowDatePicker (!showDatePicker);
-                      setShowTimePicker (false);
-                      Keyboard.dismiss ();
-                    }}
-                  >
-                    <View>
-                      {date
-                        ? <Text>{dateToString (date)}</Text>
-                        : <Text style={{color: 'grey'}}>Date</Text>}
-                    </View>
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    onPress={() => {
-                      setShowTimePicker (!showTimePicker);
-                      setShowDatePicker (false);
-                      Keyboard.dismiss ();
-                    }}
-                  >
-                    <View>
-                      {time
-                        ? <Text>{timeToString (time)}</Text>
-                        : <Text style={{color: 'grey'}}>Time</Text>}
-                    </View>
-                  </TouchableOpacity>
-                </View>
-              : <Text style={styles.textContent}>
-                  {dateToString (date)} {timeToString (time)}
-                </Text>}
-          </View>
-
-          {planId &&
-            <View style={styles.inputContainer}>
-              <View style={styles.inputLabel}>
-                <Text style={styles.labelText}>Who</Text>
-              </View>
-              <FlatList
-                data={participants}
-                renderItem={({item}) => (
-                  <Image
-                    source={
-                      item.userImage
-                        ? {uri: item.userImage}
-                        : require ('../../assets/logo.png')
-                    }
-                    style={styles.image}
-                  />
-                )}
-                keyExtractor={item => item.userId}
-                style={styles.listContainer}
-                horizontal={true}
+          <View style={styles.middleContainer}>
+            {planData.showDatePicker && (
+              <DateTimePickerField
+                value={planData.date}
+                onChange={handleDateChange}
+                mode="date"
+                display="inline"
               />
-            </View>}
-        </View>
-        <View style={styles.middleContainer}>
-          {showDatePicker &&
-            <DateTimePicker
-              value={date || new Date ()}
-              mode="date"
-              display="inline"
-              themeVariant="light"
-              onChange={(event, selectedDate) => {
-                setDate (selectedDate);
-                if (
-                  Platform.OS === 'android' &&
-                  (event.type === 'set' || event.type === 'dismissed')
-                ) {
-                  setShowDatePicker (false);
-                }
-              }}
-            />}
-          {showTimePicker &&
-            <DateTimePicker
-              value={time || new Date ()}
-              mode="time"
-              display="spinner"
-              is24Hour={true}
-              themeVariant="light"
-              onChange={(event, selectedTime) => {
-                setTime (selectedTime);
-                if (
-                  Platform.OS === 'android' &&
-                  (event.type === 'set' || event.type === 'dismissed')
-                ) {
-                  setShowTimePicker (false);
-                }
-              }}
-            />}
-        </View>
-
-        {
-  (!showTimePicker && !showDatePicker) &&
-  (isEditable
-    ? (planId
-        ? <View style={styles.bottomContainer}>
-            <PressableButton
-              customStyle={ButtonStyles.cancelButton}
-              onPressFunction={closeHandler}
-              children={'Close'}
-            />
-            <PressableButton
-              customStyle={ButtonStyles.saveButton}
-              onPressFunction={updateHandler}
-              children={'Update'}
-            />
+            )}
+            {planData.showTimePicker && (
+              <DateTimePickerField
+                value={planData.time}
+                onChange={handleTimeChange}
+                mode="time"
+                display="spinner"
+              />
+            )}
           </View>
-        : <View style={styles.bottomContainer}>
-            <PressableButton
-              customStyle={ButtonStyles.cancelButton}
-              onPressFunction={closeHandler}
-              children={'Close'}
-            />
-            <PressableButton
-              customStyle={ButtonStyles.saveButton}
-              onPressFunction={submitHandler}
-              children={'Submit'}
-            />
-          </View>)
-    : <View style={styles.bottomContainer}>
-        <PressableButton
-          customStyle={ButtonStyles.cancelButton}
-          onPressFunction={closeHandler}
-          children={'Close'}
-        />
-        <PressableButton
-          customStyle={ButtonStyles.saveButton}
-          onPressFunction={updateParticipantHandler}
-          children={isParticipant ? 'Quit' : 'Join'}
-        />
-      </View>
-  )
-}
-      </View>
+          <View style={styles.bottomContainer}>
+            { planData.showDatePicker || planData.showTimePicker ? null // datetimepicker is open then no buttons
+            : planData.isEditable // isEditable is true then the user is the creator
+            ? planId 
+            ? ( // planId is true then the user is updating a plan
+              <ButtonField
+                leftButtonStyle={ButtonStyles.cancelButton}
+                leftButtonFunction={closeHandler}
+                leftButtonChildren={'Close'}
+                rightButtonStyle={ButtonStyles.saveButton}
+                rightButtonFunction={updateHandler}
+                rightButtonChildren={'Update'}
+              />
+            ) : ( // planId is false then the user is creating a plan
+              <ButtonField
+                leftButtonStyle={ButtonStyles.cancelButton}
+                leftButtonFunction={closeHandler}
+                leftButtonChildren={'Close'}
+                rightButtonStyle={ButtonStyles.saveButton}
+                rightButtonFunction={submitHandler}
+                rightButtonChildren={'Submit'}
+              />
+            ) : ( // isEditable is false then the user is a participant
+              <ButtonField
+                leftButtonStyle={ButtonStyles.cancelButton}
+                leftButtonFunction={closeHandler}
+                leftButtonChildren={'Close'}
+                rightButtonStyle={ButtonStyles.saveButton}
+                rightButtonFunction={updateParticipantHandler}
+                rightButtonChildren={planData.isParticipant ? 'Quit' : 'Join'} // isParticipant is true then the user is quitting the plan
+              />
+            )}
+            </View>
+        </View>
       </ScrollView>
     </Modal>
   );
 }
 
-const {width, height} = Dimensions.get ('window');
 
 const styles = StyleSheet.create ({
   modalContainer: {
@@ -414,6 +446,7 @@ const styles = StyleSheet.create ({
     width: 50,
     height: 50,
     borderRadius: 25,
+    margin: 2,
   },
   topContainer: {
     flex: 0.3,

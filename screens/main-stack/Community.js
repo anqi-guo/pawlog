@@ -1,31 +1,16 @@
-import {
-  StyleSheet,
-  Text,
-  View,
-  TouchableOpacity,
-  FlatList,
-  Dimensions,
-} from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, FlatList, Dimensions } from 'react-native';
 import React, {useEffect, useState} from 'react';
 import WalkPlanner from '../../components/walk/WalkPlanner';
 import {onSnapshot, collection} from 'firebase/firestore';
 import {database, auth} from '../../firebase-files/firebaseSetup';
 import {FontAwesome5, AntDesign} from '@expo/vector-icons';
-import {
-  deletePlanFromDB,
-  deleteAlarmFromDB,
-  getPlanFromDB,
-} from '../../firebase-files/firebaseHelper';
-import {
-  cancelLocalNotification,
-} from '../../components/notification/LocalNotification';
-import {
-  sendPushNotifications,
-} from '../../components/notification/PushNotification';
-import {set} from 'firebase/database';
+import { deletePlanFromDB, deleteAlarmFromDB, getPlanFromDB } from '../../firebase-files/firebaseHelper';
+import { cancelLocalNotification } from '../../components/notification/LocalNotification';
+import { sendPushNotifications } from '../../components/notification/PushNotification';
 import {GlobalStyles} from '../../util/constants/styles';
 import {FontAwesome} from '@expo/vector-icons';
 
+// Community screen to display all walk plans
 export default function Community () {
   const [showModal, setShowModal] = useState (false);
   const [plans, setPlans] = useState ([]);
@@ -39,6 +24,7 @@ export default function Community () {
     return () => subscribe ();
   }, []);
 
+  // delete a walk plan
   async function deleteHandler (planId) {
     const plan = await getPlanFromDB (planId);
     console.log (plan.participants);
@@ -46,7 +32,7 @@ export default function Community () {
       participant !== auth.currentUser.uid &&
         sendPushNotifications (participant, {
           title: 'Walk Plan Cancelled',
-          body: `${plan.date} ${plan.time} ${plan.city} -> ${plan.location}.`,
+          body: `${plan.date} ${plan.time} ${plan.city}, ${plan.location}.`,
         });
     });
 
@@ -55,16 +41,19 @@ export default function Community () {
     await cancelLocalNotification (notificationId);
   }
 
+  // open a walk plan
   async function openPlanHandler (planId) {
     setPlanId (planId);
     setShowModal (true);
   }
 
+  // create a new walk plan
   function newPlanHandler () {
     setPlanId (null);
     setShowModal (true);
   }
 
+  // dismiss the modal
   function dismissModal () {
     setShowModal (false);
     setPlanId (null);
@@ -87,15 +76,8 @@ export default function Community () {
             <View style={styles.planTextContainer}>
               <Text style={styles.planDateText}>{item.date} {item.time}</Text>
               <Text style={styles.planRouteText}>
-                <FontAwesome
-                  name="map-pin"
-                  size={14}
-                  color={GlobalStyles.colors.red}
-                />
-                {'  '}
-                {item.city}
-                {', '}
-                {item.location}
+                <FontAwesome name="map-pin" size={14} color={GlobalStyles.colors.red} />
+                {'  '}{item.city}{', '}{item.location}
               </Text>
             </View>
             {item.createdBy !== auth.currentUser.uid
@@ -165,7 +147,7 @@ const styles = StyleSheet.create ({
   },
   planTextContainer: {
     flex: 1,
-    justifyContent: 'space-between',
+    justifyContent: 'space-around',
   },
   planDateText: {
     color: GlobalStyles.colors.dark_grey,

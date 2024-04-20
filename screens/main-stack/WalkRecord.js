@@ -5,6 +5,7 @@ import MapView, { Marker, Polyline } from "react-native-maps";
 import { GlobalStyles } from "../../util/constants/styles";
 import { getPhotosOfWalk } from "../../firebase-files/photoService";
 
+// WalkRecord screen to display a walk record
 export default function WalkRecord() {
   const route = useRoute();
 
@@ -17,11 +18,13 @@ export default function WalkRecord() {
     getPhotoFromDB();
   }, []);
 
+  // Function to get photos from the database
   async function getPhotoFromDB() {
     const photos = await getPhotosOfWalk(photoWalkId);
     setPhotos(photos);
   }
 
+  // Function to zoom the map
   function zoom() {
     // Calculate bounding box
     const minLat = Math.min(...positions.map((coord) => coord.latitude));
