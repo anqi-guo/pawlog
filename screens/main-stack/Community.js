@@ -22,7 +22,6 @@ import {
 import {
   sendPushNotifications,
 } from '../../components/notification/PushNotification';
-import {set} from 'firebase/database';
 import {GlobalStyles} from '../../util/constants/styles';
 import {FontAwesome} from '@expo/vector-icons';
 
@@ -46,7 +45,7 @@ export default function Community () {
       participant !== auth.currentUser.uid &&
         sendPushNotifications (participant, {
           title: 'Walk Plan Cancelled',
-          body: `${plan.date} ${plan.time} ${plan.city} - ${plan.location}.`,
+          body: `${plan.date} ${plan.time} ${plan.city}, ${plan.location}.`,
         });
     });
 
