@@ -24,6 +24,7 @@ import { dateToString, timeToString, stringToDate, stringToTime } from '../../ut
 
 const {width, height} = Dimensions.get ('window');
 
+// InputField component
 const InputField = ({label, value, onChangeText, editable}) => (
   <View style={styles.inputContainer}>
     <Text style={styles.labelText}>{label}</Text>
@@ -38,7 +39,7 @@ const InputField = ({label, value, onChangeText, editable}) => (
     )}
   </View>
 );
-
+// DateTimeField component
 const DateTimeField = ({ label, dateValue, onDateChange, timeValue, onTimeChange, editable }) => (
   <View style={styles.inputContainer}>
     <Text style={styles.labelText}>{label}</Text>
@@ -58,7 +59,7 @@ const DateTimeField = ({ label, dateValue, onDateChange, timeValue, onTimeChange
     )}
   </View>
 );
-
+// ParticipantsField component
 const ParticipantsField = (data) => (
   <View style={styles.inputContainer}>
     <View style={styles.inputLabel}>
@@ -82,7 +83,7 @@ const ParticipantsField = (data) => (
     />
   </View>
 );
-
+// DateTimePickerField component
 const DateTimePickerField = ({value, onChange, mode, display}) => (
   <DateTimePicker
     value={value || new Date ()}
@@ -93,7 +94,7 @@ const DateTimePickerField = ({value, onChange, mode, display}) => (
     is24Hour={true}
   />
 )
-
+// ButtonField component
 const ButtonField = ({leftButtonStyle, leftButtonFunction, leftButtonChildren, rightButtonStyle, rightButtonFunction, rightButtonChildren}) => (
   <>
     <PressableButton
@@ -108,7 +109,7 @@ const ButtonField = ({leftButtonStyle, leftButtonFunction, leftButtonChildren, r
     />
   </>
 )
-
+// WalkPlanner component
 export default function WalkPlanner({visible, dismissModal, planId}) {
   const [planData, setPlanData] = useState ({
     creator: null,
@@ -123,6 +124,7 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
   });
 
   useEffect (() => {
+    // Fetch plan data from database
     async function fetchPlan() {
       const plan = await getPlanFromDB(planId);
       setPlanData({
@@ -137,11 +139,13 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
         date: stringToDate(plan.date),
       });
     }
+    // If planId is not null, fetch plan data
     if (planId) {
       fetchPlan ();
     }
   }, [planId]);
 
+  // Fetch participants data from database
   async function fetchParticipantsData(participants) {
     const participantsData = [];
     for (const participant of participants) {
@@ -154,6 +158,7 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
     return participantsData;
   }
 
+  // Handle date change
   function handleDateChange(event, selectedDate) {
     setPlanData({...planData, date: selectedDate});
     if (
@@ -164,6 +169,7 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
     }
   }
 
+  // Handle time change
   function handleTimeChange(event, selectedTime) {
     setPlanData({...planData, time: selectedTime});
     if (
@@ -174,6 +180,7 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
     }
   }
 
+  // Remove content from the planner
   function removeContent () {
     setPlanData({
       creator: null,
@@ -188,6 +195,7 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
     });
   }
 
+  // Get the true date and time
   function getTrueDate () {
     const {date, time} = planData;
     const trueDate = new Date ();
@@ -196,6 +204,7 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
     return trueDate;
   }
 
+  // Validate input
   function validateInput () {
     const {date, time, location} = planData;
     if (!date || !time) {
@@ -214,6 +223,7 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
     return true;
   }
 
+  // Submit handler
   async function submitHandler () {
     if (!validateInput ()) {
       return;
@@ -233,6 +243,7 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
     removeContent ();
   }
 
+  // Update handler
   async function updateHandler () {
     if (!validateInput ()) {
       return;
@@ -269,6 +280,7 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
     await cancelLocalNotification (oldNotificationId);
   }
 
+  // Update handler for participants
   function updateParticipantHandler () {
     const {creator, isParticipant} = planData;
 
@@ -286,6 +298,7 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
     dismissModal ();
   }
 
+  // Close handler
   function closeHandler () {
     dismissModal ();
     removeContent ();
