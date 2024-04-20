@@ -10,6 +10,7 @@ import {
   Image,
   Platform,
   Keyboard,
+  ScrollView,
 } from 'react-native';
 import React, {useEffect, useState} from 'react';
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -184,6 +185,7 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
 
   return (
     <Modal visible={visible} transparent animationType="slide">
+      <ScrollView contentContainerStyle={{flexGrow:1}}>
       <View style={styles.modalContainer}>
         <View style={styles.topContainer}>
           <View style={styles.planTitleContainer}>
@@ -361,6 +363,7 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
   )
 }
       </View>
+      </ScrollView>
     </Modal>
   );
 }
