@@ -79,7 +79,7 @@ Stores walk plan information including city, location, date and time.
 ## Screenshots
 
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/e930eaab-5a6f-4cb5-9956-9219f367ca74 width="200"/>
-<img src=https://github.com/Lenore8963/pawlog/assets/121272886/2e418922-4f54-48d3-a55c-4b39c49508b0 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/c1e1c849-a16d-4e65-81f3-03459320f111 width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/0109a1df-ddcd-4703-a341-d5e462b152ff width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/967e6bf3-b27c-4056-94d3-38978018636b width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/3ebff14f-df81-44d3-806a-c3778929882e width="200"/>
@@ -98,7 +98,14 @@ Stores walk plan information including city, location, date and time.
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/2d7da662-b6fa-490b-8320-b952ca50f5d9 width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/e5ad1eaf-934a-46f8-80b2-5e9042f89989 width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/2820ca99-4b8d-4d06-bb2e-1749beae37ff width="200"/>
-
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/706a6917-b237-4008-ba51-c73556b23bb9 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/b6554a6e-4ad2-4a94-b317-ebcc9f71a6bb width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/c8cad5e0-581e-4a92-baa8-7b5481cf5856 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/174af0d4-6de6-40b6-bdf2-92c6ce32240e width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/2a71a61d-778b-490a-a4b0-6b781c346ce6 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/9b4a79e7-45ee-48e1-880b-cccc55a57eef width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/b3e0d803-e59a-400f-978f-5c4ca90141a3 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/e99d4736-81bf-42b8-b6d3-2e20f4044700 width="200"/>
 
 ## Contributing
 
