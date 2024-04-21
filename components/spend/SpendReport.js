@@ -6,6 +6,7 @@ import { database, auth } from "../../firebase-files/firebaseSetup";
 import { collection, query, where, onSnapshot } from "firebase/firestore";
 import { getSunday } from "../../util/helper";
 
+//SpendReport filters the data from the most recent week and groups them by category (displays on home screen).
 export default function SpendReport() {
   const [data, setData] = useState([]);
   const [weekRange, setWeekRange] = useState('');

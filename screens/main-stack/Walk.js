@@ -15,6 +15,8 @@ import { GlobalStyles } from "../../util/constants/styles";
 import { FontAwesome5 } from "@expo/vector-icons";
 import { savePhoto } from "../../firebase-files/photoService";
 
+//Walk screen allows the user to record walk route on a map, walk duration and time. 
+//The user can also take photos while walk the dog, the photo will be pined on the route map. 
 export default function Walk() {
   const navigation = useNavigation();
   const route = useRoute();

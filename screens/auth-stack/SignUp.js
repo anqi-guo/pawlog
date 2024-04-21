@@ -19,6 +19,7 @@ import {writeToDB, updateToDB} from '../../firebase-files/firebaseHelper';
 import {updateProfile} from 'firebase/auth';
 import {getPushToken} from '../../components/notification/PushNotification';
 
+//SignUp screen handles user sign up.
 export default function SignUp () {
   const [fullName, setFullName] = useState ('');
   const [email, setEmail] = useState ('');

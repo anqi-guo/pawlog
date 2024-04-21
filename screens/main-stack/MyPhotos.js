@@ -4,6 +4,7 @@ import { getPhotos } from "../../firebase-files/photoService";
 import Photo from "../../components/photo/Photo";
 import { GlobalStyles } from "../../util/constants/styles";
 
+//My Photo screen displays photos taken by the user
 const MyPhotos = () => {
   const [photos, setPhotos] = useState([]);
 

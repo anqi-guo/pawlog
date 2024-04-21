@@ -8,6 +8,9 @@ Our app enhances the lives of dog owners and their furry companions through vari
 
 Experience Pawlog, where every step is cherished, and managing your dog's needs is effortless.
 
+## Iteration 3 has added the following:
+Notification
+
 ## Iteration 2 has added the following:
 Authentication
 Camera use
@@ -51,7 +54,7 @@ Captures details about walking activities, including duration, distance, start t
 
 - Delete: Users can delete walk records by hitting the delete icon on the "My Walks" screen.
 
-### 4. Photos:
+### 4. Photos(photos):
 
 Store photos taken by the user and potentially with timestamps and GPS coordinates.
 
@@ -61,11 +64,17 @@ Store photos taken by the user and potentially with timestamps and GPS coordinat
 
 - Delete: Users can delete photos from their gallery.
 
-### 5. Notification:
+### 5. Notification(notifications):
 
 The app includes a feature for notifications.
-
 - Read: Read notifications when they are displayed to the user. The creation, update, and deletion of notifications might be managed internally by the app's logic or through a third-party service. It might not directly interact with a Firestore collection as other data does.
+
+### 6. Walk Plans (plans):
+Stores walk plan information including city, location, date and time.
+- Create: A user can create walk plans.
+- Read: Walk Plans can be read on the "Community Screen"
+- Update: A user can update his/her own walk plan
+- Delete: A user can delete his/her own walk plan
 
 ## Screenshots
 
@@ -111,6 +120,7 @@ The app includes a feature for notifications.
 - Implemented charts for Walk and Spend Report
 - Retrieved data from an external weather API and displayed it on the Home screen
 - Added markers of start and end points along with photos taken during the dog walk in the WalkRecord page
+- Implemented local and push notifications. 
 
 ### Chaoyi Shi
 
@@ -119,7 +129,7 @@ The app includes a feature for notifications.
 - Connected "spendRecord" collection to Firebase, CRUD can function.
 - Added content to Home/Profile screens and fixed styles across screens.
 - Worked on UI across screens and improved features to ensure the app was user-friendly.
-- Tested current vision to find bugs and fix issues. 
+- Tested iteration 2 & 3 to find bugs, imporve UI and fix bugs. 
 
 ## Current State
 
@@ -170,6 +180,13 @@ The app includes a feature for notifications.
 3. On the "My Photos" page, it displays the photos added by the user.
 5. The photos can be deleted when the user long presses a photo.
 6. The locations are readable physical addresses transferred from latitude and longitude.
+
+### Notification is working
+1. User can create their own walk plans on "Community" Screen, it will trigger a local notification when it is time to walk the dog. The user can also edit and delete a walk plan.
+2. A user can choose to join a walk plan created by other users, this will trigger push notifications to allow the plan owner know someone has joined his/her walk plan. 
+3. If the walk plan owner update/delete a walk plan, the participants who joined the walk plan will be notified through push notifications as well.
+3. A participant can also quit the walk plan he/she joined. 
+
 
 ## Todo
 

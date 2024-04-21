@@ -7,7 +7,7 @@ import { useNavigation } from "@react-navigation/native";
 import { onSnapshot, collection, doc } from "firebase/firestore";
 import { database, auth } from "../../firebase-files/firebaseSetup";
 
-//Component for detailed info about an activity on "All Activities" and "Sepcial Activities" screen
+//Component for list all spending history
 export default function ItemList() {
   const navigation = useNavigation();
   const [spendRecord, setSpendRecord] = useState([]);
