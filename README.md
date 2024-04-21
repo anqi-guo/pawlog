@@ -8,6 +8,9 @@ Our app enhances the lives of dog owners and their furry companions through vari
 
 Experience Pawlog, where every step is cherished, and managing your dog's needs is effortless.
 
+## Iteration 3 has added the following:
+Notification
+
 ## Iteration 2 has added the following:
 Authentication
 Camera use
@@ -51,7 +54,7 @@ Captures details about walking activities, including duration, distance, start t
 
 - Delete: Users can delete walk records by hitting the delete icon on the "My Walks" screen.
 
-### 4. Photos:
+### 4. Photos(photos):
 
 Store photos taken by the user and potentially with timestamps and GPS coordinates.
 
@@ -61,16 +64,22 @@ Store photos taken by the user and potentially with timestamps and GPS coordinat
 
 - Delete: Users can delete photos from their gallery.
 
-### 5. Notification:
+### 5. Notification(notifications):
 
 The app includes a feature for notifications.
-
 - Read: Read notifications when they are displayed to the user. The creation, update, and deletion of notifications might be managed internally by the app's logic or through a third-party service. It might not directly interact with a Firestore collection as other data does.
+
+### 6. Walk Plans (plans):
+Stores walk plan information including city, location, date and time.
+- Create: A user can create walk plans.
+- Read: Walk Plans can be read on the "Community Screen"
+- Update: A user can update his/her own walk plan
+- Delete: A user can delete his/her own walk plan
 
 ## Screenshots
 
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/e930eaab-5a6f-4cb5-9956-9219f367ca74 width="200"/>
-<img src=https://github.com/Lenore8963/pawlog/assets/121272886/2e418922-4f54-48d3-a55c-4b39c49508b0 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/c1e1c849-a16d-4e65-81f3-03459320f111 width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/0109a1df-ddcd-4703-a341-d5e462b152ff width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/967e6bf3-b27c-4056-94d3-38978018636b width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/3ebff14f-df81-44d3-806a-c3778929882e width="200"/>
@@ -89,7 +98,14 @@ The app includes a feature for notifications.
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/2d7da662-b6fa-490b-8320-b952ca50f5d9 width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/e5ad1eaf-934a-46f8-80b2-5e9042f89989 width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/2820ca99-4b8d-4d06-bb2e-1749beae37ff width="200"/>
-
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/706a6917-b237-4008-ba51-c73556b23bb9 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/b6554a6e-4ad2-4a94-b317-ebcc9f71a6bb width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/c8cad5e0-581e-4a92-baa8-7b5481cf5856 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/174af0d4-6de6-40b6-bdf2-92c6ce32240e width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/2a71a61d-778b-490a-a4b0-6b781c346ce6 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/9b4a79e7-45ee-48e1-880b-cccc55a57eef width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/b3e0d803-e59a-400f-978f-5c4ca90141a3 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/e99d4736-81bf-42b8-b6d3-2e20f4044700 width="200"/>
 
 ## Contributing
 
@@ -111,6 +127,7 @@ The app includes a feature for notifications.
 - Implemented charts for Walk and Spend Report
 - Retrieved data from an external weather API and displayed it on the Home screen
 - Added markers of start and end points along with photos taken during the dog walk in the WalkRecord page
+- Implemented local and push notifications. 
 
 ### Chaoyi Shi
 
@@ -119,7 +136,7 @@ The app includes a feature for notifications.
 - Connected "spendRecord" collection to Firebase, CRUD can function.
 - Added content to Home/Profile screens and fixed styles across screens.
 - Worked on UI across screens and improved features to ensure the app was user-friendly.
-- Tested current vision to find bugs and fix issues. 
+- Tested iteration 2 & 3 to find bugs, imporve UI and fix bugs. 
 
 ## Current State
 
@@ -170,6 +187,13 @@ The app includes a feature for notifications.
 3. On the "My Photos" page, it displays the photos added by the user.
 5. The photos can be deleted when the user long presses a photo.
 6. The locations are readable physical addresses transferred from latitude and longitude.
+
+### Notification is working
+1. User can create their own walk plans on "Community" Screen, it will trigger a local notification when it is time to walk the dog. The user can also edit and delete a walk plan.
+2. A user can choose to join a walk plan created by other users, this will trigger push notifications to allow the plan owner know someone has joined his/her walk plan. 
+3. If the walk plan owner update/delete a walk plan, the participants who joined the walk plan will be notified through push notifications as well.
+3. A participant can also quit the walk plan he/she joined. 
+
 
 ## Todo
 

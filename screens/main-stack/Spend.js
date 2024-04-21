@@ -4,6 +4,7 @@ import ItemList from "../../components/item/ItemsList";
 import IconButton from "../../util/UI/IconButton";
 import { GlobalStyles } from "../../util/constants/styles";
 
+//Spend screen displays spending history entered by the user
 export default function Spend() {
   const navigation = useNavigation();
 

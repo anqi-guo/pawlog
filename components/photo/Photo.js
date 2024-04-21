@@ -10,8 +10,8 @@ import {
   Modal
 } from "react-native";
 import { deletePhoto } from "../../firebase-files/photoService";
-// import useAddress from "../../util/useAddress";
 
+//Component for showing the information about a photo, allows user to delete a photo. 
 const Photo = ({ photo, onDeleted }) => {
   // const address = useAddress(photo.location.latitude, photo.location.longitude);
   const width = Dimensions.get("window").width;

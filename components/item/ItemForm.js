@@ -23,6 +23,7 @@ import {
   deleteFromDB,
 } from "../../firebase-files/firebaseHelper";
 
+//Component for input related information about a spending history
 export default function ItemForm({ item }) {
   const navigation = useNavigation();
   const [category, setCategory] = useState(null);

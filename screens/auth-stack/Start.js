@@ -3,6 +3,7 @@ import { GlobalStyles } from "../../util/constants/styles";
 import { useNavigation } from "@react-navigation/native";
 import { useFonts } from "expo-font";
 
+//Start screen welcomes the user, allowing them to choose to login or sign up. 
 export default function Start() {
   const navigation = useNavigation();
   const [fontsLoaded] = useFonts({
