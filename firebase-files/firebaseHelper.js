@@ -51,17 +51,17 @@ export async function createPlanInDB(data) {
   }
 }
 
-export async function addRecordToUserInDB(collectionName, data) {
-  try {
-    const docRef = await addDoc(
-      collection(database, "users", auth.currentUser.uid, collectionName),
-      data
-    );
-    console.log("Record added to DB: ", docRef.id);
-  } catch (err) {
-    console.log("addRecordToUserInDB error:", err);
-  }
-}
+// export async function addRecordToUserInDB(collectionName, data) {
+//   try {
+//     const docRef = await addDoc(
+//       collection(database, "users", auth.currentUser.uid, collectionName),
+//       data
+//     );
+//     console.log("Record added to DB: ", docRef.id);
+//   } catch (err) {
+//     console.log("addRecordToUserInDB error:", err);
+//   }
+// }
 
 export async function writeToDB(collectionName, data) {
   try {
