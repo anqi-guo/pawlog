@@ -261,13 +261,13 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
       location: location.startLocation,
     }
 
-    updatePlanInDB (planId, updatedPlan);
+    await updatePlanInDB (planId, updatedPlan);
 
     // Send push notifications to all participants except the creator
     const message = `${dateToString (date)} ${timeToString (time)} ${location.startCity}, ${location.startLocation}.`;
-    participants.forEach (participant => {
+    participants.forEach (async (participant) => {
       participant.userId !== auth.currentUser.uid &&
-        sendPushNotifications (participant.userId, {
+        await sendPushNotifications (participant.userId, {
           title: 'Walk Plan Update',
           body: message,
         });
@@ -281,15 +281,15 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
   }
 
   // Update handler for participants
-  function updateParticipantHandler () {
+  async function updateParticipantHandler () {
     const {creator, isParticipant} = planData;
 
     if (isParticipant) {
-      quitPlanFromDB (planId, auth.currentUser.uid);
+      await quitPlanFromDB (planId, auth.currentUser.uid);
     } else {
-      joinPlanInDB (planId, auth.currentUser.uid);
+      await joinPlanInDB (planId, auth.currentUser.uid);
     }
-    sendPushNotifications (creator, {
+    await sendPushNotifications (creator, {
       title: 'Walk Plan Update',
       body: isParticipant
         ? `${auth.currentUser.displayName} quit your walk!`
