@@ -19,6 +19,11 @@ export default function Community () {
   useEffect (() => {
     const subscribe = onSnapshot (collection (database, 'plans'), snapshot => {
       const plans = snapshot.docs.map (doc => ({id: doc.id, ...doc.data ()}));
+      plans.sort ((a, b) => {
+        const dateA = parseInt(a.date.split ('-').join("") + a.time.split (':').join(""), 10);
+        const dateB = parseInt(b.date.split ('-').join("") + b.time.split (':').join(""), 10);
+        return dateA - dateB;
+      });
       setPlans (plans);
     });
     return () => subscribe ();
