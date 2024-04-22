@@ -106,6 +106,7 @@ Stores walk plan information including city, location, date and time.
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/9b4a79e7-45ee-48e1-880b-cccc55a57eef width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/b3e0d803-e59a-400f-978f-5c4ca90141a3 width="200"/>
 <img src=https://github.com/Lenore8963/pawlog/assets/121272886/e99d4736-81bf-42b8-b6d3-2e20f4044700 width="200"/>
+<img src=https://github.com/Lenore8963/pawlog/assets/121272886/6e2dd462-95b0-44b9-8452-2f6376f9839c width="200"/>
 
 ## Contributing
 
