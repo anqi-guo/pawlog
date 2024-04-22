@@ -20,6 +20,7 @@ import {
 } from "firebase/storage";
 import { database, auth } from "./firebaseSetup";
 import { Alert } from "react-native";
+import { sendPushNotifications } from "../components/notification/PushNotification";
 
 // CRUD
 // Create
@@ -413,6 +414,10 @@ export async function quitPlansOfUser() {
     const plansSnapshot = await getDocs(q);
     plansSnapshot.forEach(async (doc) => {
       await quitPlanFromDB(doc.id, auth.currentUser.uid);
+      await sendPushNotifications(doc.createdBy, {
+        title: "User quit the plan",
+        body: `${auth.currentUser.displayName} has quit the plan you created`,
+      })
     });
     console.log("User quit all plans");
   } catch (err) {
