@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View, TouchableOpacity, FlatList, Dimensions } from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity, FlatList, Dimensions, Alert } from 'react-native';
 import React, {useEffect, useState} from 'react';
 import WalkPlanner from '../../components/walk/WalkPlanner';
 import {onSnapshot, collection} from 'firebase/firestore';
@@ -26,19 +26,34 @@ export default function Community () {
 
   // delete a walk plan
   async function deleteHandler (planId) {
-    const plan = await getPlanFromDB (planId);
-    console.log (plan.participants);
-    plan.participants.forEach (participant => {
-      participant !== auth.currentUser.uid &&
-        sendPushNotifications (participant, {
-          title: 'Walk Plan Cancelled',
-          body: `${plan.date} ${plan.time} ${plan.city}, ${plan.location}.`,
-        });
-    });
-
-    await deletePlanFromDB (planId);
-    const notificationId = await deleteAlarmFromDB (planId);
-    await cancelLocalNotification (notificationId);
+    Alert.alert (
+      'Delete Plan',
+      'Are you sure you want to delete this plan?',
+      [
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+        {
+          text: 'Delete',
+          onPress: async () => {
+            const plan = await getPlanFromDB (planId);
+            plan.participants.forEach (participant => {
+              participant !== auth.currentUser.uid &&
+                sendPushNotifications (participant, {
+                  title: 'Walk Plan Cancelled',
+                  body: `${plan.date} ${plan.time} ${plan.city}, ${plan.location}.`,
+                });
+            });
+        
+            await deletePlanFromDB (planId);
+            const notificationId = await deleteAlarmFromDB (planId);
+            await cancelLocalNotification (notificationId);
+          },
+        },
+      ],
+      {cancelable: true}
+    );
   }
 
   // open a walk plan
