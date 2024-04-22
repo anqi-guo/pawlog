@@ -86,7 +86,7 @@ const ParticipantsField = (data) => (
 // DateTimePickerField component
 const DateTimePickerField = ({value, onChange, mode, display}) => (
   <DateTimePicker
-    value={value || new Date ()}
+    value={value}
     mode={mode}
     display={display}
     themeVariant="light"
@@ -304,9 +304,6 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
     removeContent ();
   }
 
-  console.log("DATE:", planData.date);
-  console.log("TIME:", planData.time);
-
   return (
     <Modal visible={visible} transparent animationType="slide">
       <ScrollView contentContainerStyle={{flexGrow:1}}>
@@ -329,17 +326,19 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
             />
             <DateTimeField
               label="When"
-              dateValue={planData.date || new Date()}
+              dateValue={planData.date}
               onDateChange={() => setPlanData({
                 ...planData, 
                 showDatePicker: !planData.showDatePicker, 
-                showTimePicker: false
+                showTimePicker: false,
+                date: planData.date || new Date(),
               })}
-              timeValue={planData.time || new Date()}
+              timeValue={planData.time}
               onTimeChange={() => setPlanData({
                 ...planData, 
                 showTimePicker: !planData.showTimePicker, 
                 showDatePicker: false,
+                time: planData.time || new Date(),
               })}
               editable={planData.isEditable}
             />
