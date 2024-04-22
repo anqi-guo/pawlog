@@ -296,6 +296,7 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
         : `${auth.currentUser.displayName} joined your walk!`,
     });
     dismissModal ();
+    removeContent();
   }
 
   // Close handler
