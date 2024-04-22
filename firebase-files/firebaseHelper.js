@@ -297,7 +297,7 @@ export async function deleteFromDB(collectionName, documentId) {
     if (!documentId && !collectionName) {
       // delete all subcollections of the user
       const userDocRef = doc(database, "users", auth.currentUser.uid);
-      await deleteAllSubcollections(userDocRef);
+      await deleteAllSubcolOfUser(userDocRef);
       // delete user document
       await deleteDoc(userDocRef);  
       console.log("User deleted from DB");    
@@ -317,7 +317,7 @@ export async function deleteFromDB(collectionName, documentId) {
   }
 }
 
-export async function deleteAllSubcollections(parentDocRef) {
+export async function deleteAllSubcolOfUser(parentDocRef) {
   const collections = [
     "photos",
     "alarms",
@@ -338,6 +338,8 @@ export async function deleteUserFromDB() {
   try {
     // delete all plans of the user
     await deletePlansOfUser();
+    // quit all plans of the user
+    await quitPlansOfUser();
     // delete all subcollections of the user
     await deleteFromDB();
     // delete photos of the user
@@ -401,5 +403,19 @@ export async function deletePlansOfUser() {
     console.log("All plans of the user deleted");
   } catch (err) {
     console.log("deleteAllPlansOfUser error:", err);
+  }
+}
+
+export async function quitPlansOfUser() {
+  try {
+    const plansRef = collection(database, "plans");
+    const q = query(plansRef, where("participants", "array-contains", auth.currentUser.uid));
+    const plansSnapshot = await getDocs(q);
+    plansSnapshot.forEach(async (doc) => {
+      await quitPlanFromDB(doc.id, auth.currentUser.uid);
+    });
+    console.log("User quit all plans");
+  } catch (err) {
+    console.log("quitPlansOfUser error:", err);
   }
 }
