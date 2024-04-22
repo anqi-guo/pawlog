@@ -38,7 +38,7 @@ export async function sendPushNotifications(userId, content) {
   try {
     const pushToken = await getPushTokenFromDB(userId);
 
-    fetch("https://exp.host/--/api/v2/push/send", {
+    const result = await fetch("https://exp.host/--/api/v2/push/send", {
       method: "POST",
       headers: {
         Accept: "application/json",
@@ -51,6 +51,12 @@ export async function sendPushNotifications(userId, content) {
         body: content.body,
       }),
     });
+
+    if (result.ok) {
+      console.log("Push notification sent successfully");
+    } else {
+      console.log("Failed to send push notification");
+    }
   } catch (error) {
     console.error("Error setting up push notifications:", error);
   }
