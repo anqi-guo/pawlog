@@ -160,23 +160,23 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
 
   // Handle date change
   function handleDateChange(event, selectedDate) {
-    setPlanData({...planData, date: selectedDate});
-    if (
-      Platform.OS === 'android' &&
-      (event.type === 'set' || event.type === 'dismissed')
-    ) {
-      setShowDatePicker (false);
+    if (Platform.OS === 'ios') {
+      setPlanData({...planData, date: selectedDate});
+    } else if (Platform.OS === 'android' && event.type === 'set') {
+      setPlanData({...planData, date: selectedDate, showDatePicker: false});
+    } else if (Platform.OS === 'android' && event.type === 'dismissed') {
+      setPlanData({...planData, showDatePicker: false});
     }
   }
 
   // Handle time change
   function handleTimeChange(event, selectedTime) {
-    setPlanData({...planData, time: selectedTime});
-    if (
-      Platform.OS === 'android' &&
-      (event.type === 'set' || event.type === 'dismissed')
-    ) {
-      setShowTimePicker (false);
+    if (Platform.OS === 'ios') {
+      setPlanData({...planData, time: selectedTime});
+    } else if (Platform.OS === 'android' && event.type === 'set') {
+      setPlanData({...planData, time: selectedTime, showTimePicker: false});
+    } else if (Platform.OS === 'android' && event.type === 'dismissed') {
+      setPlanData({...planData, showTimePicker: false});
     }
   }
 
@@ -304,6 +304,9 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
     removeContent ();
   }
 
+  console.log("DATE:", planData.date);
+  console.log("TIME:", planData.time);
+
   return (
     <Modal visible={visible} transparent animationType="slide">
       <ScrollView contentContainerStyle={{flexGrow:1}}>
@@ -326,19 +329,17 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
             />
             <DateTimeField
               label="When"
-              dateValue={planData.date}
+              dateValue={planData.date || new Date()}
               onDateChange={() => setPlanData({
                 ...planData, 
                 showDatePicker: !planData.showDatePicker, 
-                showTimePicker: false,
-                date: planData.date ? planData.date : new Date()
+                showTimePicker: false
               })}
-              timeValue={planData.time}
+              timeValue={planData.time || new Date()}
               onTimeChange={() => setPlanData({
                 ...planData, 
                 showTimePicker: !planData.showTimePicker, 
                 showDatePicker: false,
-                time: planData.time ? planData.time : new Date()
               })}
               editable={planData.isEditable}
             />
