@@ -284,6 +284,7 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
   async function updateParticipantHandler () {
     const {creator, isParticipant} = planData;
 
+    dismissModal ();
     if (isParticipant) {
       await quitPlanFromDB (planId, auth.currentUser.uid);
     } else {
@@ -295,7 +296,6 @@ export default function WalkPlanner({visible, dismissModal, planId}) {
         ? `${auth.currentUser.displayName} quit your walk!`
         : `${auth.currentUser.displayName} joined your walk!`,
     });
-    dismissModal ();
     removeContent();
   }
 
