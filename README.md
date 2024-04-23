@@ -12,13 +12,13 @@ Experience Pawlog, where every step is cherished, and managing your dog's needs 
 https://youtu.be/hn8nNHya4NE
 
 ## Iteration 3 has added the following:
-Notification
+- Notification
 
 ## Iteration 2 has added the following:
-Authentication
-Camera use
-Location use
-External API use (weather API)
+- Authentication
+- Camera use
+- Location use
+- External API use (weather API)
 
 ## Data Model and Collections
 
@@ -30,14 +30,14 @@ Stores user-specific information such as email, phone number, username, and pote
 
 - Read: User profiles are read during login sessions or when displaying user profile information on the MyProfile screen.
 
-Delete: For a user to delete their account, a delete operation on their document within the user's collection would be necessary. Meanwhile, the account will be removed from authentication data as well. 
+- Delete: For a user to delete their account, a delete operation on their document within the user's collection would be necessary. Meanwhile, the account will be removed from authentication data as well. 
 
 
 ### 2. Spending Records (spendRecord):
 
 Tracks user spending, with each record containing information such as category, amount spent (price), and date of expenditure.
 
-Create: The user adds new spending records through the "Add Item" screen, which represents a create operation.
+- Create: The user adds new spending records through the "Add Item" screen, representing a create operation.
 
 - Read: Spending records are read and displayed in various parts of the app. The "Spend" screen displays a list of spending. On the home screen, spending in the last seven days is visualized by category.
 
@@ -59,11 +59,11 @@ Captures details about walking activities, including duration, distance, start t
 
 ### 4. Photos(photos):
 
-Store photos taken by the user and potentially with timestamps and GPS coordinates.
+Stores photos taken by the user with time stamps and location information. 
 
 - Create: Users can upload photos.
 
-- Read: Displaying photos in a gallery view on the MyPhotos screen. When a single photo is tapped, the related photo taken address info will be displayed. 
+- Read: Photos are displayed in a gallery view on the MyPhotos screen. 
 
 - Delete: Users can delete photos from their gallery.
 
@@ -72,11 +72,11 @@ Stores walk plan information including city, location, date and time.
 
 - Create: A user can create walk plans.
   
-- Read: Walk Plans can be read on the "Community Screen"
+- Read: Walk Plans can be read on the "Community Screen."
   
-- Update: A user can update his/her own walk plan
+- Update: A user can update his/her own walk plan.
   
-- Delete: A user can delete his/her own walk plan
+- Delete: A user can delete his/her own walk plan.
 
 ### 6. Notification(notifications):
 Stores notifications triggered by user interactions on the "Community" Screen.
@@ -147,7 +147,7 @@ Stores alarm date, time and notification ID for each alarm.
 - Connected "spendRecord" collection to Firebase, CRUD can function.
 - Added content to Home/Profile screens and fixed styles across screens.
 - Worked on UI across screens and improved features to ensure the app was user-friendly.
-- Tested iteration 2 & 3 to find bugs, imporve UI and fix bugs. 
+- Tested iterations 2 & 3 to find and fix bugs to ensure the app functions as expected. 
 
 ## Current State
 
@@ -158,11 +158,11 @@ Stores alarm date, time and notification ID for each alarm.
 ### Connected APIs:
 
 1. Google Map API:
--Used for Walk feature
--Track walk route
--Mark the start and end of a walk
--Mark the photo taken location when a photo is taken during a walk
-2. Weather API
+- Used for Walk feature
+- Track walk route
+- Mark the start and end of a walk
+- Mark the photo taken location when a photo is taken during a walk
+2. Weather API:
 - Displays current weather for a user's location
 
 ### The Login feature is working:
@@ -172,7 +172,7 @@ Stores alarm date, time and notification ID for each alarm.
 3. User data are connected to Firebase under the "users" collection.
 4. The user can see his/her profile under the "My Profile" screen.
 5. A user can delete his/her profile using "Delete Profile" on the "My Profile" screen.
-6. A user can sign out on the "My Profile" screen.
+6. Users can sign out on the "My Profile" screen.
 
 
 ### The Spend feature is working:
@@ -198,27 +198,11 @@ Stores alarm date, time and notification ID for each alarm.
 3. On the "My Photos" page, it displays the photos added by the user.
 5. The photos can be deleted when the user long presses a photo.
 
-### Notification is working
-1. User can create their own walk plans on "Community" Screen, it will trigger a local notification when it is time to walk the dog. The user can also edit and delete a walk plan.
-2. A user can choose to join a walk plan created by other users, this will trigger push notifications to allow the plan owner know someone has joined his/her walk plan. 
+### Notification is working:
+1. User can create their own walk plans on the "Community" Screen. This will trigger a local notification when it is time to walk the dog. 
+2. A user can choose to join a walk plan created by other users. This will trigger push notifications to let the plan owner know someone has joined his/her walk plan.
 3. If the walk plan owner updates/deletes a walk plan, the participants who join the walk plan will be notified through push notifications as well.
-3. A participant can also quit the walk plan he/she joined. 
-
-
-## Todo
-
-1. Finish Authentication and Map features.
-- Ensure the user uses a strong password; if not, give a more specific alert.
-- User can only get their data.
-
-2. Work on Notification feature
--Local notification for walk reminders
--Push notifications with weather info
-
-3. Add alerts when a user signs out or deletes their profile on the "My Profile" screen
-4. Keep testing the app and fix bugs
-5. Change the user information display style on the "My Profile" page
-
+4. A participant can also quit the walk plan he/she joined. In this case, the plan creator will be notified. 
 
 ## API Key
 weatherApiKey="8ec483ffe9a4481fa9c212728240504"
