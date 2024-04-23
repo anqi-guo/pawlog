@@ -8,6 +8,9 @@ Our app enhances the lives of dog owners and their furry companions through vari
 
 Experience Pawlog, where every step is cherished, and managing your dog's needs is effortless.
 
+## App Demo
+https://youtu.be/hn8nNHya4NE
+
 ## Iteration 3 has added the following:
 Notification
 
@@ -64,17 +67,26 @@ Store photos taken by the user and potentially with timestamps and GPS coordinat
 
 - Delete: Users can delete photos from their gallery.
 
-### 5. Notification(notifications):
-
-The app includes a feature for notifications.
-- Read: Read notifications when they are displayed to the user. The creation, update, and deletion of notifications might be managed internally by the app's logic or through a third-party service. It might not directly interact with a Firestore collection as other data does.
-
-### 6. Walk Plans (plans):
+### 5. Walk Plans (plans):
 Stores walk plan information including city, location, date and time.
+
 - Create: A user can create walk plans.
+  
 - Read: Walk Plans can be read on the "Community Screen"
+  
 - Update: A user can update his/her own walk plan
+  
 - Delete: A user can delete his/her own walk plan
+
+### 6. Notification(notifications):
+Stores notifications triggered by user interactions on the "Community" Screen.
+- Read: Read notifications when displayed on the "Notification" Screen to the user.
+- Delete: The user can delete a notification from the "Notification" screen.
+  
+### 7. Walk Reminder(alarms):
+Stores alarm date, time and notification ID for each alarm.
+- Read: Read notifications when displayed on the "Notification" Screen to the user.
+- Delete: The user can delete an alarm from the "Notification" screen.
 
 ## Screenshots
 
